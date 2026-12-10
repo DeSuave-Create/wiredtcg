@@ -20,6 +20,7 @@ export type Database = {
           client_key: string
           window_start: string
         }
+        ComputedFields: never
         Insert: {
           attempts?: number
           client_key: string
@@ -45,6 +46,7 @@ export type Database = {
           sort_order: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           card_color?: string
