@@ -1,0 +1,59 @@
+/* Solo reuses the FFA setup/results markup and component styles. */
+:is(#setup,#finish-modal){box-sizing:border-box;color:#e8f8fc;border:1px solid #2c8aa2;border-radius:13px;background:#071a2b;box-shadow:0 0 120px #000e;padding:0;margin:auto;max-height:92dvh;overflow:auto}
+:is(#setup,#finish-modal)::backdrop{background:#020e18ce;backdrop-filter:blur(6px)}
+#setup{max-width:min(92vw,650px)}
+:is(#setup,#finish-modal) .modal-card{box-sizing:border-box;padding:24px;display:flex;flex-direction:column;gap:12px;min-width:0}
+#setup .modal-card{width:100%}
+#setup .modal-logo{width:75px;align-self:center}
+#setup h1{margin:0;color:#c9ffeb}
+#setup p{color:#b8cdda;line-height:1.5;font-size:13px;margin:0}
+#setup label{font-size:11px;font-weight:900;color:#8bdcd8}
+#setup input{box-sizing:border-box;width:100%;color:#fff;background:#0a2b3b;border:1px solid #3b7b8e;padding:10px;border-radius:8px}
+#setup a{color:#91d8ef;text-align:center;font-size:12px}
+/* WIRED TCG v0.74 — FFA result screen uses Solo's original Botnet animation assets.
+   All changes are UI-only. Existing card assets and game engines are preserved. */
+.ffa-results-modal{width:min(740px,94vw);max-width:94vw;max-height:92vh;border:1px solid #316f86;border-radius:20px;background:#06182a;box-shadow:0 22px 90px #000e,0 0 55px #0ca8d120}
+.ffa-results-modal.ffa-lost{border-color:#ec536b;box-shadow:0 28px 115px #000e,0 0 55px #f2335c38}
+.ffa-results-modal.ffa-won{border-color:#16dca3;box-shadow:0 28px 115px #000e,0 0 55px #12dd9c35}
+.ffa-final-results{padding:24px;min-width:0;gap:13px;max-height:90vh;overflow:auto}
+.ffa-results-header{text-align:center}.ffa-results-kicker{display:block;color:#ffa7b5;font-weight:900;letter-spacing:.22em;font-size:12px}
+.ffa-won .ffa-results-kicker{color:#8bffe0}.ffa-final-results #result-title{font-size:clamp(28px,5vw,48px);color:#ff6684;text-shadow:0 0 22px #ff32684c;margin:4px 0}
+.ffa-won .ffa-final-results #result-title{color:#84ffd5;text-shadow:0 0 23px #1cefa660}
+.ffa-final-results #result-subtitle{font-size:clamp(12px,2vw,16px);margin:2px 0 0;color:#b8d0db}
+.ffa-result-animation{position:relative;display:none;overflow:hidden;min-height:190px;border:1px solid #d74a596b;border-radius:16px;align-items:center;justify-content:center;flex-direction:column;background:radial-gradient(circle at 50% 35%,#6e122e88,#190d1c 63%,#080f1d);isolation:isolate}
+.ffa-lost .ffa-loss-animation,.ffa-won .ffa-win-animation{display:flex}
+.ffa-win-animation{background:radial-gradient(circle at 50% 25%,#16534b66,#0a1b27 65%,#071018);border-color:#4ad7ac80}
+.ffa-loss-animation:before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(180deg,transparent 0 5px,#fb38630b 6px 7px);pointer-events:none;z-index:4}
+.ffa-loss-animation .botnet-lightning{position:absolute;inset:0;background:radial-gradient(circle at 50% 35%,#ff276b43,transparent 60%);animation:ffa-botnet-flicker .23s steps(2,end) infinite}
+.ffa-loss-animation .botnet-heads{position:relative;width:min(255px,72vw);height:145px;background:url('assets/animations/botnet-evil-laugh-transparent.gif') center/contain no-repeat;filter:drop-shadow(0 0 16px #ff244b82);z-index:2}
+.ffa-loss-animation .botnet-laugh-text{position:relative;font-weight:1000;font-size:clamp(21px,4vw,33px);letter-spacing:.14em;color:#ff6d83;text-shadow:0 0 13px #ff244b9d;animation:ffa-laugh-words .43s ease-in-out infinite alternate;z-index:3}
+.ffa-loss-animation .botnet-subtitle{font-size:10px;letter-spacing:.18em;font-weight:800;color:#eec2d1;margin:4px 0 12px;z-index:3}
+.ffa-win-animation .botnet-victory-character{height:150px;width:220px;max-width:70%;object-fit:contain;filter:drop-shadow(0 0 14px #ff425866)}
+.ffa-win-animation .botnet-victory-title{font-weight:950;letter-spacing:.15em;color:#7cffe1;font-size:clamp(15px,2vw,23px)}
+.ffa-win-animation .botnet-victory-sub{font-size:10px;font-weight:800;letter-spacing:.16em;color:#b5f2e1;margin:4px 0 8px}
+.ffa-result-replay{display:none;text-align:center}.ffa-lost .ffa-result-replay{display:block}
+.ffa-result-replay button{background:#17384b;border:1px solid #4386a1;border-radius:9px;color:#d5eefc;padding:8px 14px;font-size:12px}
+.ffa-personal-spotlight{border:1px solid #2696c9;background:linear-gradient(115deg,#063049,#102337);border-radius:12px;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:8px;box-shadow:inset 0 0 20px #1d91f017}
+.ffa-personal-spotlight span{font-weight:900;font-size:12px;color:#8bdbff}.ffa-personal-spotlight strong{font-size:clamp(24px,4vw,36px);color:#e8f8ff;white-space:nowrap}.ffa-personal-spotlight small{font-size:13px;color:#80daff}
+.ffa-won .ffa-personal-spotlight{border-color:#2ce9a8;background:linear-gradient(115deg,#063d33,#102b31)}
+.ffa-final-results #result-standings{display:flex;flex-direction:column;gap:2px;max-height:min(35vh,260px);overflow:auto}
+.ffa-final-results .stand-row{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 13px;border-radius:7px;border:1px solid transparent;border-bottom-color:#27485d;min-height:34px}
+.ffa-final-results .stand-row .ffa-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ffa-final-results .stand-row em{font-size:10px;font-style:normal;color:#67d8ff;border:1px solid #4182a1;padding:2px 5px;border-radius:4px;margin-left:5px}
+.ffa-final-results .stand-row.winner{color:#84ffb8;font-weight:900;background:#0c392e50;border-color:#27b77b65}
+.ffa-final-results .stand-row.is-you{background:#10445a9c;border-color:#48c6f0;color:#ebfbff;box-shadow:0 0 12px #16a7db24}
+.ffa-final-results .stand-row.is-you.winner{background:#0b514170;border-color:#72f9bb;color:#b7ffe0}
+.ffa-final-results .stand-row b{white-space:nowrap}
+.ffa-result-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.ffa-result-actions button,.ffa-result-actions a{display:flex;align-items:center;justify-content:center;min-height:42px;padding:10px;border-radius:9px;font-weight:850;font-size:12px;text-decoration:none}
+.ffa-result-actions .ffa-return-menu{grid-column:1/-1;border:1px solid #387692;color:#d7eefe;background:#102f43}
+.ffa-result-actions .ffa-return-menu:hover{background:#164b60}
+@keyframes ffa-laugh-words{from{transform:scale(.93) rotate(-3deg)}to{transform:scale(1.05) rotate(3deg)}}
+@keyframes ffa-botnet-flicker{0%,70%{opacity:.36}72%,100%{opacity:.78}}
+@media(max-height:800px){.ffa-final-results{padding:16px;gap:8px}.ffa-result-animation{min-height:140px}.ffa-loss-animation .botnet-heads{height:105px}.ffa-win-animation .botnet-victory-character{height:115px}.ffa-final-results #result-standings{max-height:25vh}}
+@media(max-width:520px){.ffa-result-actions{grid-template-columns:1fr}.ffa-result-actions .ffa-return-menu{grid-column:1}.ffa-personal-spotlight{flex-wrap:wrap}.ffa-final-results .stand-row{padding:8px 5px}}
+@media(prefers-reduced-motion:reduce){.ffa-loss-animation *, .ffa-win-animation *{animation:none!important}.ffa-loss-animation .botnet-heads{background-image:url('assets/animations/botnet-idle.png')}}
+
+
+#finish-modal .ffa-final-results{min-width:0}
+#finish-modal .ffa-final-results .stand-row b,#finish-modal .ffa-personal-spotlight strong,#finish-modal .ffa-personal-spotlight strong small{color:#f7931a}

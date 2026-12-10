@@ -1,0 +1,15 @@
+/* Approved color identity for each game mode (no game/rule changes). */
+html[data-wired-style="scifi"] .modes .mode,.modes .mode{--mode-ink:#78f541;--mode-rgb:128,240,65;border:1px solid var(--mode-ink)!important;border-image:none!important;
+ box-shadow:0 0 12px rgba(var(--mode-rgb),.25),inset 0 0 12px rgba(var(--mode-rgb),.08)!important;
+ background:linear-gradient(155deg,rgba(var(--mode-rgb),.11),#071d2b 75%)!important;}
+html[data-wired-style="scifi"] .modes .mode.ffa,.modes .mode.ffa{--mode-ink:#ff6078;--mode-rgb:255,94,119}
+html[data-wired-style="scifi"] .modes .mode.lan,.modes .mode.lan{--mode-ink:#57a8ff;--mode-rgb:87,158,255}
+html[data-wired-style="scifi"] .modes .mode.join,.modes .mode.join{--mode-ink:#ffac43;--mode-rgb:255,172,67}
+html[data-wired-style="scifi"] .modes .mode .symbol,.modes .mode .symbol{color:var(--mode-ink)!important;border:1px solid var(--mode-ink)!important;border-image:none!important;
+ background:rgba(var(--mode-rgb),.12)!important;text-shadow:0 0 10px var(--mode-ink);
+ box-shadow:0 0 9px rgba(var(--mode-rgb),.42),inset 0 0 9px rgba(var(--mode-rgb),.12)}
+html[data-wired-style="scifi"] .modes .mode .action,.modes .mode .action{color:var(--mode-ink)!important;text-shadow:0 0 7px rgba(var(--mode-rgb),.6)}
+html[data-wired-style="scifi"] .modes .mode:hover,html[data-wired-style="scifi"] .modes .mode:focus-visible,.modes .mode:hover,.modes .mode:focus-visible{box-shadow:0 0 23px rgba(var(--mode-rgb),.55),inset 0 0 20px rgba(var(--mode-rgb),.14)!important;transform:translateY(-4px)}
+html[data-wired-style="scifi"] .identity .word{color:#7cff42!important;text-shadow:0 0 10px #69fb57bd,0 0 22px #4af42b73!important}
+html[data-wired-style="scifi"] .identity .logo{filter:drop-shadow(0 0 7px #7dff4d) drop-shadow(0 0 17px #65fa2f)}
+@media(prefers-reduced-motion:reduce){.modes .mode{transition:none}}

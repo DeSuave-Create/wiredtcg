@@ -1,0 +1,173 @@
+{
+  "skill-surge": {
+    "file": "skill-surge.webp",
+    "source": "a_clean_high_detail_digital_illustration_sprite_s.png",
+    "kind": "skill sheet crop",
+    "size": [
+      362,
+      362
+    ]
+  },
+  "skill-overheat": {
+    "file": "skill-overheat.webp",
+    "source": "a_clean_high_detail_digital_illustration_sprite_s.png",
+    "kind": "skill sheet crop",
+    "size": [
+      362,
+      362
+    ]
+  },
+  "skill-freeze": {
+    "file": "skill-freeze.webp",
+    "source": "a_clean_high_detail_digital_illustration_sprite_s.png",
+    "kind": "skill sheet crop",
+    "size": [
+      362,
+      362
+    ]
+  },
+  "skill-corruption": {
+    "file": "skill-corruption.webp",
+    "source": "a_clean_high_detail_digital_illustration_sprite_s.png",
+    "kind": "skill sheet crop",
+    "size": [
+      362,
+      362
+    ]
+  },
+  "skill-encryption": {
+    "file": "skill-encryption.webp",
+    "source": "a_clean_high_detail_digital_illustration_sprite_s.png",
+    "kind": "skill sheet crop",
+    "size": [
+      362,
+      362
+    ]
+  },
+  "skill-gravity": {
+    "file": "skill-gravity.webp",
+    "source": "a_clean_high_detail_digital_illustration_sprite_s.png",
+    "kind": "skill sheet crop",
+    "size": [
+      362,
+      362
+    ]
+  },
+  "skill-glitch": {
+    "file": "skill-glitch.webp",
+    "source": "a_clean_high_detail_digital_illustration_sprite_s.png",
+    "kind": "skill sheet crop",
+    "size": [
+      362,
+      362
+    ]
+  },
+  "skill-pulse": {
+    "file": "skill-pulse.webp",
+    "source": "a_clean_high_detail_digital_illustration_sprite_s.png",
+    "kind": "skill sheet crop",
+    "size": [
+      362,
+      362
+    ]
+  },
+  "skill-replication": {
+    "file": "skill-replication.webp",
+    "source": "a_clean_high_detail_digital_illustration_sprite_s.png",
+    "kind": "skill sheet crop",
+    "size": [
+      362,
+      362
+    ]
+  },
+  "skill-recovery": {
+    "file": "skill-recovery.webp",
+    "source": "a_clean_high_detail_digital_illustration_sprite_s.png",
+    "kind": "skill sheet crop",
+    "size": [
+      362,
+      362
+    ]
+  },
+  "skill-null": {
+    "file": "skill-null.webp",
+    "source": "a_clean_high_detail_digital_illustration_sprite_s.png",
+    "kind": "skill sheet crop",
+    "size": [
+      362,
+      362
+    ]
+  },
+  "skill-chrono": {
+    "file": "skill-chrono.webp",
+    "source": "a_clean_high_detail_digital_illustration_sprite_s.png",
+    "kind": "skill sheet crop",
+    "size": [
+      362,
+      362
+    ]
+  },
+  "gear-eternal-power-core": {
+    "file": "gear-eternal-power-core.webp",
+    "source": "a_highly_detailed_fantasy_it_sci_fi_artifact_rend.png",
+    "kind": "approved standalone",
+    "size": [
+      1024,
+      1024
+    ]
+  },
+  "gear-hardened-laptop": {
+    "file": "gear-hardened-laptop.webp",
+    "source": "a_highly_detailed_stylized_2.5d_fantasy_sci_fi_co.png",
+    "kind": "approved standalone",
+    "size": [
+      1024,
+      1024
+    ]
+  },
+  "gear-zero-trust-terminal": {
+    "file": "gear-zero-trust-terminal.webp",
+    "source": "a_high_contrast_ultra_polished_game_asset_showcas.png",
+    "kind": "provisional showcase crop with ambient backdrop",
+    "size": [
+      369,
+      369
+    ]
+  },
+  "gear-titan-compute-cluster": {
+    "file": "gear-titan-compute-cluster.webp",
+    "source": "a_high_contrast_ultra_polished_game_asset_showcas.png",
+    "kind": "provisional showcase crop with ambient backdrop",
+    "size": [
+      383,
+      383
+    ]
+  },
+  "gear-aegis-firewall": {
+    "file": "gear-aegis-firewall.webp",
+    "source": "a_high_contrast_ultra_polished_game_asset_showcas.png",
+    "kind": "provisional showcase crop with ambient backdrop",
+    "size": [
+      279,
+      279
+    ]
+  },
+  "gear-zero-trust-gauntlet": {
+    "file": "gear-zero-trust-gauntlet.webp",
+    "source": "a_high_contrast_ultra_polished_game_asset_showcas.png",
+    "kind": "provisional showcase crop with ambient backdrop",
+    "size": [
+      275,
+      275
+    ]
+  },
+  "gear-enterprise-recovery-suite": {
+    "file": "gear-enterprise-recovery-suite.webp",
+    "source": "wired_the_evolution_gear_concept_sheet.png",
+    "kind": "provisional recovery toolkit concept crop",
+    "size": [
+      256,
+      256
+    ]
+  }
+}

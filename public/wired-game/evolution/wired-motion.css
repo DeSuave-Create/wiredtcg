@@ -1,0 +1,35 @@
+/* v0.99.45: presentation only; no animation drives game state. */
+:root{--wm-fast:180ms;--wm-panel:300ms;--wm-card:350ms;--wm-screen:500ms;--wm-ease:cubic-bezier(.22,1,.36,1);--wm-accent:#70bd46}
+html[data-wired-style=scifi]{--wm-accent:#67d9f4}html[data-wired-style=tron]{--wm-accent:#4ef4ff}html[data-wired-style=space]{--wm-accent:#e9bc67}html[data-wired-style=fantasy]{--wm-accent:#d5b477}html[data-wired-style=astral]{--wm-accent:#b2e8ef}
+html[data-wired-motion=fast]{--wm-fast:100ms;--wm-panel:160ms;--wm-card:180ms;--wm-screen:250ms}
+html[data-wired-motion=reduced]{--wm-fast:0ms;--wm-panel:0ms;--wm-card:0ms;--wm-screen:0ms}
+@keyframes wm-enter{from{opacity:0;translate:0 7px}to{opacity:1;translate:0 0}}
+@keyframes wm-fade{from{opacity:0}to{opacity:1}}
+@keyframes wm-score{from{opacity:.55;scale:.94}to{opacity:1;scale:1}}
+html[data-wired-page] dialog[open]{animation:wm-enter var(--wm-panel) var(--wm-ease) both}
+html[data-wired-page] dialog[open]::backdrop{animation:wm-fade var(--wm-panel) ease both}
+html[data-wired-page] :is(button,a){transition-property:background-color,border-color,box-shadow,color,filter,opacity;transition-duration:var(--wm-fast);transition-timing-function:var(--wm-ease)}
+html[data-wired-page] :is(.score,.gallery-summary,.player-board,.ai-board,.network-side){transition:border-color var(--wm-panel),box-shadow var(--wm-panel)}
+html[data-wired-page] :is(.hand-card,#hand .card){transition:translate var(--wm-fast) var(--wm-ease),box-shadow var(--wm-fast),filter var(--wm-fast)}
+@media(hover:hover){html[data-wired-page] :is(.hand-card,#hand .card):hover{translate:0 -3px}}
+#wm-screen-cover{position:fixed;inset:0;z-index:2147483647;background:#071019;pointer-events:none;opacity:0;transition:opacity var(--wm-screen) ease}
+#wm-screen-cover.on{opacity:1;pointer-events:auto}
+#wm-motion-select{font:inherit;max-width:100%;padding:5px;border-radius:5px;background:#11232b;color:#e7f4f3}
+#wired-v0984-roll .wm-intro{padding:24px 12px;min-height:220px;display:grid;align-content:center;gap:16px;text-align:center;color:#f0f8ff}
+#wired-v0984-roll .wm-intro h2{color:var(--wm-accent);font-size:clamp(20px,3vw,30px);letter-spacing:.16em}
+#wired-v0984-roll .wm-roster{--wm-columns:3;--wm-roster-gap:clamp(8px,2vw,24px);display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:var(--wm-roster-gap);width:100%;max-width:calc(var(--wm-columns)*245px + (var(--wm-columns) - 1)*var(--wm-roster-gap));margin-inline:auto}
+#wired-v0984-roll .wm-roster div{box-sizing:border-box;flex:0 0 calc((100% - (var(--wm-columns) - 1)*var(--wm-roster-gap))/var(--wm-columns));max-width:245px;min-width:0;display:grid;gap:6px;justify-items:center;animation:wm-enter .7s var(--wm-ease) both}
+#wired-v0984-roll .wm-roster img{height:clamp(70px,19vh,180px);width:100%;object-fit:contain;filter:drop-shadow(0 5px 8px #0009)}
+#wired-v0984-roll .wm-roster strong{font-size:clamp(12px,1.5vw,17px);max-width:100%;overflow-wrap:anywhere}
+#wired-v0984-roll .wm-intro button{justify-self:center;background:#10212b;border:1px solid var(--wm-accent);color:#fff}
+#wired-v0984-roll .wm-intro.wm-out{opacity:0;transition:opacity .55s ease}
+#wired-v0984-roll.wm-reveal .wired-roll-shell{animation:wm-enter .85s var(--wm-ease) both}
+#wired-v0984-roll.wm-reveal .wired-roll-seat{animation:wm-enter .65s var(--wm-ease) both}
+#wired-v0984-roll.wm-reveal .wired-roll-seat:nth-child(2n){animation-delay:80ms}
+#wired-v0984-roll.wm-reveal .wired-roll-actions{animation:wm-enter .5s .25s both}
+@media(prefers-reduced-motion:reduce){:root{--wm-fast:0ms;--wm-panel:0ms;--wm-card:0ms;--wm-screen:0ms}html[data-wired-page] :is(button,a,dialog[open],.hand-card,#hand .card){animation:none!important;transition:none!important;translate:none!important}}
+html[data-wired-motion=reduced] :is(dialog[open],.hand-card,#hand .card){animation:none!important;translate:none!important}
+
+#wired-v0984-roll .wm-roster:is([data-player-count="2"],[data-player-count="4"]){--wm-columns:2}
+#wired-v0984-roll .wm-roster:is([data-player-count="4"],[data-player-count="5"],[data-player-count="6"]) img{height:clamp(56px,17vh,165px)}
+@media(max-height:650px){#wired-v0984-roll .wm-intro{padding:12px;gap:8px}#wired-v0984-roll .wm-intro h2{margin:0}#wired-v0984-roll .wm-roster{--wm-roster-gap:8px}#wired-v0984-roll .wm-roster img{height:clamp(48px,15vh,100px)}}

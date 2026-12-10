@@ -1,0 +1,47 @@
+/* WIRED v0.46 — user-approved flowing battlefield and hand-table ambience.
+ * This layer is visual only. Nothing here changes hit targets, dimensions, moves, or rules.
+ * Keep all effects behind cards and respect OS reduced-motion preferences. */
+:root{--wired-flow-period:19s}
+.battleboard>.network-side.yours,.boardgrid>.network:not(.enemy){
+ background-image:linear-gradient(160deg,rgba(15,57,48,.62),rgba(6,29,28,.79)),url("assets/ui/player-energy.svg")!important;
+ background-position:center,center 48%!important;
+ background-size:cover,cover!important;background-repeat:no-repeat!important;
+ background-blend-mode:normal,screen!important;
+}
+.battleboard>.network-side.rival,.boardgrid>.network.enemy{
+ background-image:linear-gradient(160deg,rgba(51,25,42,.66),rgba(27,15,32,.83)),url("assets/ui/opponent-energy.svg")!important;
+ background-position:center,center 48%!important;
+ background-size:cover,cover!important;background-repeat:no-repeat!important;
+ background-blend-mode:normal,screen!important;
+}
+/* Soft passing highlights; these two layers already existed in the ambient system. */
+.battleboard>.network-side:after,.boardgrid>.network:after{
+ top:-30%!important;height:45%!important;
+ background:linear-gradient(to bottom,transparent,rgba(70,244,171,.055),rgba(104,255,200,.026),transparent)!important;
+ animation:wired-panel-sweep var(--wired-flow-period) ease-in-out infinite!important;
+}
+.battleboard>.network-side.rival:after,.boardgrid>.network.enemy:after{
+ background:linear-gradient(to bottom,transparent,rgba(255,91,150,.06),rgba(255,137,175,.025),transparent)!important;
+ animation-delay:-8s!important;
+}
+/* Hand rail is decorative: no change to hand flex sizes, card scale or drag behavior. */
+.handbar{
+ background:linear-gradient(105deg,rgba(5,21,32,.72),rgba(10,36,49,.38),rgba(4,19,31,.73)),url("assets/ui/hand-circuit.svg") center/cover no-repeat!important;
+ border-color:#2b8291!important;
+ box-shadow:inset 0 0 24px rgba(44,181,219,.09),0 5px 25px #0005!important;
+}
+.handbar .hand-row{position:relative;isolation:isolate}
+.handbar .hand-row:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+ background:radial-gradient(ellipse at 52% 95%,rgba(48,207,241,.14),transparent 66%);
+ animation:wired-hand-current 9s ease-in-out infinite;
+}
+.bottom:has(.handbox){
+ background-image:linear-gradient(110deg,rgba(5,18,32,.82),rgba(12,41,56,.48),rgba(5,18,32,.84)),url("assets/ui/hand-circuit.svg")!important;
+ background-size:cover,cover!important;background-position:center!important;
+ border-color:#267991!important;
+}
+.bottom:has(.handbox) .handbox{background:rgba(8,30,45,.25)!important;box-shadow:inset 0 0 30px #43c7f508!important}
+@keyframes wired-hand-current{0%,100%{opacity:.58}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){
+ .battleboard>.network-side:after,.boardgrid>.network:after,.handbar .hand-row:before{animation:none!important}
+}

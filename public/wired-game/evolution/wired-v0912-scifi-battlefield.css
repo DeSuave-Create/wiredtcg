@@ -1,0 +1,235 @@
+/* WIRED TCG v0.91.2 | SCI-FI BATTLEFIELD REMASTER
+ * Presentation-only: no card artwork, gameplay state, hit regions or rules altered.
+ * Classic has zero overrides; only html[data-wired-style="scifi"] is affected.
+ * High contrast industrial titanium, HUD circuitry, beveled edges, emissive accents.
+ */
+html[data-wired-style="scifi"] body{
+ --wired-metal-edge:#91bac6;
+ --wired-cyan:#45f5ff;
+ --wired-frame-shadow:inset 0 1px 0 #e7fdffb5,inset 0 0 0 3px #122c3a, inset 0 0 0 4px #60eaff42, inset 0 -8px 20px #020b14af,0 0 21px #0bcddf56;
+}
+/* Background looks like a digital tabletop, not the Classic green gradient. */
+html[data-wired-style="scifi"] .app{
+ background:
+  linear-gradient(90deg,#16f5f20b 1px,transparent 1px) 0 0 / 48px 48px,
+  linear-gradient(0deg,#16f5f20b 1px,transparent 1px) 0 0 / 48px 48px,
+  radial-gradient(ellipse at 49% 28%,#1666816b 0,transparent 60%),
+  linear-gradient(130deg,#091c2e,#020c19 62%,#061b2c)!important;
+}
+/* Titanium = brighter silver frame rim + visibly machined charcoal interior. */
+html[data-wired-style="scifi"] :is(.player-board,.neutral,.opponents-area,.handbar,.ai-board,.gallery-featured,.gallery-thumbnail,.gallery-summary){
+ border:2px solid #829fac;
+ box-shadow:var(--wired-frame-shadow);
+}
+html[data-wired-style="scifi"] .player-board{
+ background:
+  linear-gradient(110deg,#0b1421e8 0%,#132b38e5 32%,#061623ec 78%),
+  url('assets/ui/player-energy.svg') center/cover,
+  linear-gradient(0deg,#0b2f40,#07131f)!important;
+ border-color:#70eff4!important;
+ box-shadow:inset 0 0 0 2px #254957,inset 0 0 0 4px #4fdaeb41,inset 0 12px 21px #20dcdd24,0 0 18px #03d4e681!important;
+}
+html[data-wired-style="scifi"] .player-board .board-head{
+ background:linear-gradient(180deg,#455c69 0%,#1a3846 7%,#0c202e 65%,#04111a 100%)!important;
+ border-bottom:2px solid #79eefa!important;
+ box-shadow:inset 0 1px 0 #c9edee89,inset 0 -5px 11px #05def922!important;
+}
+html[data-wired-style="scifi"] .player-board .board-sub{
+ color:#9effee!important;
+ background:linear-gradient(90deg,#135469cc,#0e2b40aa 68%,#082030ad)!important;
+ border-bottom:1px solid #44d5e85c;
+ text-shadow:0 0 8px #20f5d7a6;
+}
+html[data-wired-style="scifi"] .player-board .battle-zone{
+ background:
+  repeating-linear-gradient(0deg,transparent 0 32px,#65eff50a 33px 34px),
+  repeating-linear-gradient(90deg,transparent 0 35px,#65eff50a 36px 37px),
+  radial-gradient(ellipse at 52% 38%,#1c576034,transparent 67%);
+}
+html[data-wired-style="scifi"] .player-board .class-dock{
+ background:linear-gradient(180deg,#172e3df2 0%,#081727ee 77%), repeating-linear-gradient(90deg,transparent 0 20px,#49d9f21f 20px 21px)!important;
+ border-top:2px solid #5dc4d8!important;
+ box-shadow:inset 0 3px 12px #20eaf13d,inset 0 -4px 0 #010b13;
+}
+/* Distinct machine housing for the actual Internet and deck, not their art. */
+html[data-wired-style="scifi"] .neutral{
+ background:
+  linear-gradient(117deg,#385668 0%,#0a2538 14%,#071c30 77%,#314b5b 100%)!important;
+ border:2px solid #7eb9ca!important;
+ box-shadow:inset 0 1px 0 #e8faff97,inset 0 0 0 3px #07233a,inset 0 0 35px #00bade67,0 0 15px #0fdcf980!important;
+}
+html[data-wired-style="scifi"] .neutral .n-title{
+ color:#d1fbff;letter-spacing:.15em;text-shadow:0 0 9px #1bf4fbb7;
+}
+html[data-wired-style="scifi"] .ffa-deck-remaining{
+ border-color:#7bc8d8;background:linear-gradient(140deg,#163f4b,#041b2e)!important;
+ box-shadow:inset 0 0 11px #33f7f52b,0 0 11px #47f6ef36;
+}
+/* FFA opponent side now reads as a steel control deck, not the original pink panels. */
+html[data-wired-style="scifi"] .opponents-area{
+ background:linear-gradient(150deg,#354450,#132a39 5%,#061421 85%,#273f4c)!important;
+ border-color:#869fac!important;
+ box-shadow:var(--wired-frame-shadow)!important;
+}
+html[data-wired-style="scifi"] .opponents-toolbar{
+ background:linear-gradient(180deg,#415766 0%,#1b3844 12%,#081d2d 90%)!important;
+ border-bottom:2px solid #5cc6de!important;
+ box-shadow:inset 0 1px #c0e8f2a6;
+}
+html[data-wired-style="scifi"] .opponents-toolbar .opponents-heading{color:#eafcff;text-shadow:0 0 7px #43daff54}
+html[data-wired-style="scifi"] .opponents-toolbar .opponents-heading span{color:#8cfeef}
+html[data-wired-style="scifi"] .gallery-featured{
+ background:
+  repeating-linear-gradient(90deg,transparent 0 39px,#6ce6ff08 40px 41px),
+  repeating-linear-gradient(0deg,transparent 0 38px,#6ce6ff08 39px 40px),
+  radial-gradient(ellipse at 38% 42%,#264053a6,transparent 80%),
+  linear-gradient(140deg,#283a4c,#111926 56%,#151526)!important;
+ border:2px solid #d68da1!important;
+ box-shadow:inset 0 0 0 2px #25313d,inset 0 1px 0 #ffe0e288,0 0 19px #f34d8193!important;
+}
+html[data-wired-style="scifi"] .gallery-feature-head{
+ background:linear-gradient(180deg,#594758,#312e41 10%,#25152d 100%)!important;
+ border-bottom:2px solid #ef6f95!important;
+ box-shadow:inset 0 1px 0 #fff1f36a!important;
+}
+html[data-wired-style="scifi"] .gallery-feature-bottom{
+ background:linear-gradient(180deg,#2e2d3f,#151c2b)!important;
+ border-top:2px solid #b86e8d!important;
+}
+html[data-wired-style="scifi"] .gallery-thumbnail{
+ background:linear-gradient(135deg,#455160,#202839 9%,#120e22 80%)!important;
+ border-color:#997d9a!important;
+ box-shadow:inset 0 1px 0 #f4d8ec75,inset 0 0 0 2px #212b39,0 0 11px #e6488360!important;
+}
+html[data-wired-style="scifi"] .gallery-thumb-head{
+ background:linear-gradient(#604053,#2d2035)!important;
+ border-bottom:1px solid #d986a1!important;
+}
+html[data-wired-style="scifi"] .gallery-summary{
+ background:linear-gradient(145deg,#4e6573 0%,#203a4c 6%,#092134 80%,#162c3f 100%)!important;
+ border-color:#6faebc!important;
+ box-shadow:inset 0 1px 0 #cbeafa7a,inset 0 0 0 2px #0d3042,inset 0 -8px 15px #020a1695,0 0 9px #15e4fa44!important;
+}
+html[data-wired-style="scifi"] .gallery-summary.gallery-active{
+ background:linear-gradient(150deg,#62576a,#302741 9%,#22152e 86%)!important;
+ border-color:#ff78a8!important;
+ box-shadow:inset 0 1px 0 #ffd0e2bd,inset 0 0 0 2px #501b3f,0 0 15px #ff4c9cb8!important;
+}
+html[data-wired-style="scifi"] .ai-board{
+ background:linear-gradient(145deg,#36434f,#171c2c 12%,#12121f 86%)!important;
+ border-color:#b87b9a!important;
+ box-shadow:inset 0 1px 0 #f9e8efab,inset 0 0 0 3px #211728,0 0 10px #ff468b7a!important;
+}
+/* Main hand is an industrial equipment dock; actual 23 card images are unchanged. */
+html[data-wired-style="scifi"] .handbar{
+ background:
+  linear-gradient(0deg,#5be9f318 1px,transparent 2px) center / 100% 26px,
+  linear-gradient(110deg,#374f5e 0%,#112c3c 5%,#061a2c 80%,#314c5b 100%)!important;
+ border:2px solid #8fb6c4!important;
+ box-shadow:inset 0 1px 0 #d9faffb8,inset 0 0 0 3px #092238,inset 0 0 19px #1cf5ef38,0 0 14px #21e1f36d!important;
+}
+html[data-wired-style="scifi"] .handbar .hand-heading{color:#d1ffff;text-shadow:0 0 9px #2ee2f57d}
+html[data-wired-style="scifi"] .move-panel{
+ background:linear-gradient(145deg,#375865,#0e303b 12%,#081b2e 80%)!important;
+ border:2px solid #79f5e6!important;
+ box-shadow:inset 0 1px 0 #edffffa8,inset 0 0 0 3px #174452,inset 0 0 20px #0df5be57,0 0 16px #12edcd7c!important;
+}
+html[data-wired-style="scifi"] .move-panel .num{text-shadow:0 0 12px #5cfcc4b7}
+/* Network node chrome is outside the official image: subtle perimeter treatment only. */
+html[data-wired-style="scifi"] .hand-card{
+ outline:1px solid #83eefa96;outline-offset:1px;
+ filter:drop-shadow(0 0 7px #2fe9f25c);
+}
+html[data-wired-style="scifi"] .hand-card.selected{
+ outline:2px solid #fff2a3;filter:drop-shadow(0 0 12px #eaf26aad);
+}
+html[data-wired-style="scifi"] .battle-svg .connection:not(.dead){stroke:#a2faff;stroke-width:2.9;filter:drop-shadow(0 0 3px #6afdff)}
+/* Solo uses the same industrial metal language, without touching its inline game script. */
+html[data-wired-style="scifi"] body:has(.table-layout){
+ background:radial-gradient(ellipse at 50% 0%,#214758 0%,#091c2c 42%,#020c18 100%)!important;
+}
+html[data-wired-style="scifi"] body:has(.table-layout) header{
+ background:linear-gradient(180deg,#334b5b,#081e2e 83%)!important;
+ border-bottom:2px solid #50e7f4!important;
+ box-shadow:0 3px 13px #21d6e657,inset 0 1px 0 #ebffff76;
+}
+html[data-wired-style="scifi"] :is(.battlefield,.panel.battlefield){
+ background:linear-gradient(150deg,#3b5563,#102638 4%,#071a2b 94%,#345367)!important;
+ border:2px solid #8db1be!important;
+ box-shadow:inset 0 1px 0 #d2efffaf,inset 0 0 0 3px #092f3b,0 0 17px #1addf96c!important;
+}
+html[data-wired-style="scifi"] .battleboard{
+ background:
+  repeating-linear-gradient(0deg,transparent 0 37px,#79e5fa0c 38px 39px),
+  repeating-linear-gradient(90deg,transparent 0 43px,#79e5fa0c 44px 45px),
+  linear-gradient(135deg,#162c3e,#06192a 75%)!important;
+}
+html[data-wired-style="scifi"] .network-side{
+ background:linear-gradient(155deg,#314957,#0f2733 8%,#061b29 90%)!important;
+ border:2px solid #66dce9!important;
+ box-shadow:inset 0 1px 0 #e4fcffc7,inset 0 0 0 3px #13313c,0 0 12px #18cfee62!important;
+}
+html[data-wired-style="scifi"] .network-side.rival{
+ background:linear-gradient(150deg,#514253,#291f30 10%,#140f23 86%)!important;
+ border-color:#db8aa4!important;
+ box-shadow:inset 0 1px 0 #ffe0ec83,inset 0 0 0 3px #3c2239,0 0 13px #fa4d8b7a!important;
+}
+html[data-wired-style="scifi"] .network-heading{
+ background:linear-gradient(180deg,#355565,#0b2836)!important;
+ border-bottom:2px solid #48def0!important;
+}
+html[data-wired-style="scifi"] .network-side.rival .network-heading{
+ background:linear-gradient(180deg,#503e54,#201b30)!important;
+ border-bottom-color:#d66591!important;
+}
+html[data-wired-style="scifi"] :is(.score,.centerhead){
+ background:linear-gradient(150deg,#445463,#132936 9%,#071928 90%)!important;
+ border:2px solid #719aa8!important;
+ box-shadow:inset 0 1px 0 #d8faff80,inset 0 0 0 3px #0d2d37,0 0 12px #15ddf44f!important;
+}
+html[data-wired-style="scifi"] .handbar .panehead{
+ background:linear-gradient(90deg,#254656d4,#112c3cc7)!important;
+ border-bottom:1px solid #58dbe594!important;
+}
+html[data-wired-style="scifi"] .hand .card{
+ outline:1px solid #85f7f39e!important;
+ outline-offset:2px;
+ filter:drop-shadow(0 0 5px #23eaeb6c);
+}
+html[data-wired-style="scifi"] .hand .card.active{outline:2px solid #ffe66a!important;filter:drop-shadow(0 0 10px #ffdc7490)}
+html[data-wired-style="scifi"] :is(.actions.panel,.sidebar .panel){
+ background:linear-gradient(145deg,#263e4c,#081c2c 12%,#081929 90%)!important;
+ border:2px solid #729ead!important;
+ box-shadow:inset 0 1px #e2fcff78,0 0 8px #11d3ec54!important;
+}
+html[data-wired-style="scifi"] :is(.end-turn,.primary,.gallery-expand){
+ border:1px solid #8dfcff!important;
+ background:linear-gradient(145deg,#248a8b,#075d72)!important;
+ box-shadow:inset 0 1px 0 #e6ffff8a,0 0 13px #17defc5b!important;
+}
+/* No additional motion and no layout scaling, preserving input hit-testing. */
+@media(prefers-reduced-motion:reduce){html[data-wired-style="scifi"] :is(.hand-card,.hand .card){transition:none!important}}
+/* Solo's older battlefield-flow.css uses a more-specific !important background-image;
+   override that exact selector so Sci-Fi really changes both the green and red boards. */
+html[data-wired-style="scifi"] .battleboard > .network-side.yours{
+ background-image:
+  repeating-linear-gradient(0deg,transparent 0 33px,#72ddec16 34px 35px),
+  repeating-linear-gradient(90deg,transparent 0 39px,#72ddec13 40px 41px),
+  linear-gradient(145deg,#2f5364db 0%,#102b3def 13%,#071a2bea 80%,#142f40e8 100%),
+  url('assets/ui/player-energy.svg')!important;
+ background-size:auto,auto,cover,cover!important;
+ background-position:center,center,center,center!important;
+ background-repeat:repeat,repeat,no-repeat,no-repeat!important;
+ background-blend-mode:normal,normal,normal,soft-light!important;
+}
+html[data-wired-style="scifi"] .battleboard > .network-side.rival{
+ background-image:
+  repeating-linear-gradient(0deg,transparent 0 33px,#fc95be11 34px 35px),
+  repeating-linear-gradient(90deg,transparent 0 39px,#fc95be0e 40px 41px),
+  linear-gradient(150deg,#624057d7,#2a2739f0 14%,#140f24f0 83%),
+  url('assets/ui/opponent-energy.svg')!important;
+ background-size:auto,auto,cover,cover!important;
+ background-position:center,center,center,center!important;
+ background-repeat:repeat,repeat,no-repeat,no-repeat!important;
+ background-blend-mode:normal,normal,normal,soft-light!important;
+}

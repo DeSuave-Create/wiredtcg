@@ -1,0 +1,7 @@
+
+.shell #wired-v0985-mode-selection .mode .mode-description {
+ display:block; color:#d0e2e8; font-size:clamp(11px, 0.9vw, 14px);
+ font-weight:500; line-height:1.35; text-align:center;
+ max-width:30ch; white-space:normal; overflow-wrap:break-word;
+}
+.shell #wired-v0985-mode-selection .mode {min-height:min-content;}

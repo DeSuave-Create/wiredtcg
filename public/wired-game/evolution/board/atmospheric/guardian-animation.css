@@ -1,0 +1,57 @@
+/* Transparent, registered parts extracted from the approved painting. No whole-card bounce. */
+.guardian-rig{--pose-ms:880ms;position:relative;isolation:isolate;width:100%;height:100%;min-width:0;display:grid;place-items:end center;overflow:visible;pointer-events:none}
+.guardian-puppet{position:relative;height:100%;width:100%;display:grid;place-items:end center;transform-origin:50% 96%}
+.guardian-figure{position:relative;height:100%;max-width:100%;aspect-ratio:1086/1140;transform-origin:50% 98%;transform:scaleX(-1);animation:guardian-breathe 3.2s ease-in-out infinite}
+.guardian-rig .guardian-part,.encounter-combat .guardian-rig .guardian-part{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;display:block;object-fit:fill!important;filter:none;transform:none;translate:none;animation:none!important}
+.guardian-rig .guardian-hammer{transform-origin:28.5% 47%}.guardian-rig .guardian-shield{transform-origin:67% 42%}
+.guardian-ground{position:absolute;left:12%;right:12%;bottom:0;height:9%;border-radius:50%;background:#080604aa;filter:blur(4px)}
+.guardian-core{position:absolute;left:43%;top:45%;width:16%;height:17%;border-radius:50%;background:radial-gradient(ellipse,#ffdf86a8,#ff941a55 36%,transparent 70%);mix-blend-mode:screen;opacity:.18;animation:guardian-core 2.8s ease-in-out infinite}
+.guardian-rig[data-phase="2"] .guardian-core{opacity:.85;animation:guardian-core 1s ease-in-out infinite}
+.guardian-barrier{position:absolute;inset:5% 5% 1%;border-radius:46%;border:2px solid #f2b84c88;box-shadow:inset 0 0 14px #ffb94777,0 0 14px #ffbf4b77;opacity:0;background:repeating-linear-gradient(60deg,transparent 0 14px,#f1b74b22 15px 16px,transparent 17px 30px);z-index:3}
+.guardian-rig[data-barrier="true"] .guardian-barrier{opacity:.64}
+.guardian-wave{position:absolute;width:45%;height:18%;right:5%;bottom:0;border:3px solid #ffd18b;box-shadow:0 0 12px #ef9a31;border-radius:50%;opacity:0;z-index:4}
+.guardian-sparks{position:absolute;inset:25% 25%;background:radial-gradient(circle at 45% 45%,#fff4c9 0 2%,#ff9a2c 3% 5%,transparent 16%);opacity:0;mix-blend-mode:screen}
+.guardian-rig:not([data-pose="idle"]) .guardian-figure{animation:none}
+.guardian-rig[data-pose="hammer"] .guardian-hammer,.encounter-combat .guardian-rig[data-pose="hammer"] .guardian-hammer{animation:guardian-hammer var(--pose-ms) ease-in-out both!important}
+.guardian-rig[data-pose="hammer"] .guardian-puppet{animation:guardian-lunge var(--pose-ms) ease-in-out both}
+.guardian-rig[data-pose="bash"] .guardian-shield,.encounter-combat .guardian-rig[data-pose="bash"] .guardian-shield{animation:guardian-bash var(--pose-ms) ease-in-out both!important}
+.guardian-rig[data-pose="bash"] .guardian-puppet{animation:guardian-lunge var(--pose-ms) ease-in-out both}
+.guardian-rig[data-pose="barrier"] .guardian-shield,.guardian-rig[data-pose="block"] .guardian-shield,.encounter-combat .guardian-rig[data-pose="barrier"] .guardian-shield,.encounter-combat .guardian-rig[data-pose="block"] .guardian-shield{animation:guardian-block var(--pose-ms) ease-in-out both!important}
+.guardian-rig[data-pose="barrier"] .guardian-barrier,.guardian-rig[data-pose="block"] .guardian-barrier{animation:guardian-barrier var(--pose-ms) ease-out both}
+.guardian-rig[data-pose="shockwave"] .guardian-hammer,.encounter-combat .guardian-rig[data-pose="shockwave"] .guardian-hammer{animation:guardian-slam var(--pose-ms) ease-in-out both!important}
+.guardian-rig[data-pose="shockwave"] .guardian-wave{animation:guardian-wave var(--pose-ms) ease-out both}
+.guardian-rig[data-pose="shockwave"] .guardian-core,.guardian-rig[data-pose="exposed"] .guardian-core{animation:guardian-charge var(--pose-ms) ease-out both}
+.guardian-rig[data-pose="hit"] .guardian-puppet{animation:guardian-hit var(--pose-ms) ease-out both}
+.guardian-rig[data-pose="hit"] .guardian-sparks,.guardian-rig[data-pose="block"] .guardian-sparks{animation:guardian-sparks var(--pose-ms) ease-out both}
+.guardian-rig[data-pose="fall"] .guardian-puppet{animation:guardian-collapse var(--pose-ms) ease-in both}
+.guardian-rig[data-pose="fall"] .guardian-hammer,.encounter-combat .guardian-rig[data-pose="fall"] .guardian-hammer{animation:guardian-drop-hammer var(--pose-ms) ease-in both!important}
+.guardian-rig[data-pose="fall"] .guardian-shield,.encounter-combat .guardian-rig[data-pose="fall"] .guardian-shield{animation:guardian-drop-shield var(--pose-ms) ease-in both!important}
+.guardian-rig[data-pose="fall"] .guardian-barrier,.guardian-rig[data-pose="fall"] .guardian-core{opacity:0;animation:none}
+.encounter-combat .guardian-actor.strike,.encounter-combat .guardian-actor.impact,.encounter-combat .guardian-actor.fallen{animation:none!important;opacity:1;filter:none}
+.encounter-combat .guardian-actor .guardian-part{filter:none!important}
+@keyframes guardian-breathe{0%,100%{transform:scaleX(-1) scaleY(1)}50%{transform:scaleX(-1) scaleY(1.014)}}
+@keyframes guardian-core{50%{filter:brightness(1.5);transform:scale(1.15)}}
+@keyframes guardian-hammer{0%,100%{transform:none}28%{transform:rotate(20deg) translate(-1%,-3%)}53%{transform:rotate(-48deg) translate(-3%,5%)}70%{transform:rotate(-38deg) translate(-2%,4%)}}
+@keyframes guardian-bash{0%,100%{transform:none}26%{transform:rotate(-9deg) translate(-3%,1%)}53%{transform:rotate(13deg) translate(8%,-3%)}70%{transform:rotate(9deg) translate(5%,-1%)}}
+@keyframes guardian-block{0%,100%{transform:none}35%,65%{transform:rotate(-8deg) translate(-5%,-5%)}}
+@keyframes guardian-lunge{0%,100%{transform:none}28%{transform:translateX(-4%) rotate(-3deg)}53%,65%{transform:translateX(7%) rotate(3deg)}}
+@keyframes guardian-slam{0%,100%{transform:none}30%{transform:rotate(24deg) translate(0,-4%)}53%,65%{transform:rotate(-58deg) translate(-6%,10%)}}
+@keyframes guardian-wave{0%,50%{opacity:0;transform:scale(.2)}54%{opacity:1;transform:scale(.4)}100%{opacity:0;transform:translateX(90%) scale(2.6)}}
+@keyframes guardian-barrier{0%,20%{opacity:.1;transform:scale(.8)}43%,65%{opacity:1;transform:scale(1)}100%{opacity:.64}}
+@keyframes guardian-charge{0%{opacity:.3;transform:scale(.8)}45%,57%{opacity:1;transform:scale(1.8)}100%{opacity:.6;transform:scale(1)}}
+@keyframes guardian-hit{0%,25%,100%{transform:none}33%{transform:translateX(-4%) rotate(-4deg)}56%{transform:translateX(-2%) rotate(2deg)}}
+@keyframes guardian-sparks{0%,25%,100%{opacity:0}33%{opacity:1;transform:scale(.5)}65%{opacity:.35;transform:scale(1.6)}}
+@keyframes guardian-collapse{0%,20%{transform:none}45%{transform:translateY(4%) rotate(-9deg)}100%{transform:translate(0,6%) rotate(-68deg) scale(.74);filter:brightness(.65)}}
+@keyframes guardian-drop-hammer{0%,40%{transform:none}100%{transform:translate(-8%,12%) rotate(-27deg)}}
+@keyframes guardian-drop-shield{0%,40%{transform:none}100%{transform:translate(7%,10%) rotate(22deg)}}
+.guardian-rig[data-reduced="true"] *,.guardian-rig[data-reduced="true"],html[data-immersion-motion="off"] .guardian-rig *{animation:none!important}
+.guardian-rig[data-reduced="true"][data-pose="fall"] .guardian-puppet,html[data-immersion-motion="off"] .guardian-rig[data-pose="fall"] .guardian-puppet{transform:translateY(6%) rotate(-68deg) scale(.74);filter:brightness(.65)}
+@media(prefers-reduced-motion:reduce){.guardian-rig *{animation:none!important}.guardian-rig[data-pose="fall"] .guardian-puppet{transform:translateY(6%) rotate(-68deg) scale(.74);filter:brightness(.65)}}
+.guardian-puppet{container-type:size}
+.guardian-figure{width:min(100%,95.26cqh);height:auto;max-height:100%;aspect-ratio:1086/1140}
+@keyframes guardian-bash{0%,100%{transform:none}26%{transform:rotate(9deg) translate(3%,1%)}53%{transform:rotate(-13deg) translate(-8%,-3%)}70%{transform:rotate(-9deg) translate(-5%,-1%)}}
+.guardian-rig[data-reduced="true"] .guardian-part,html[data-immersion-motion="off"] .guardian-rig[data-pose] .guardian-part,.encounter-combat .guardian-rig[data-reduced="true"][data-pose] .guardian-part{animation:none!important}
+@media(prefers-reduced-motion:reduce){.encounter-combat .guardian-rig[data-pose] .guardian-part,.guardian-rig[data-pose] .guardian-part{animation:none!important}}
+.guardian-art-error{align-self:center;color:#e1bd80;font-size:12px;text-align:center;padding:8px}
+
+.guardian-rig[data-pose="fall"] .guardian-puppet{transform-origin:50% 60%}

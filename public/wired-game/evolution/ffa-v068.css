@@ -1,0 +1,67 @@
+/* WIRED v0.68 visual refresh: preserves official card graphics and gameplay */
+:root{--wired-cyan:#50e3e1;--wired-green:#12daa9;--wired-red:#f34756;--wired-blue:#318cff;--wired-ink:#061520}
+/* Restrict redesign to the UI, never recolor the source card artwork. */
+.app{background:radial-gradient(ellipse at 43% 36%,#0a43464a,transparent 62%),linear-gradient(#04152237,#05162270),url('assets/ui/screen-background.webp') center/cover}
+.top{background:linear-gradient(100deg,#071c29,#092a39 48%,#061522);border-bottom:1px solid #3188a0;box-shadow:0 3px 20px #01141d99}
+.top .minor,.hand-controls .minor,.end-turn{transition:filter .14s,transform .14s,box-shadow .14s}
+.top .minor:hover,.hand-controls .minor:hover,.end-turn:hover:not(:disabled){filter:brightness(1.2);transform:translateY(-1px)}
+.player-board{border-color:#20d9a9;box-shadow:inset 0 0 26px #0bcfac23,0 0 14px #1dd6af1e}
+.player-board .class-dock{display:flex;justify-content:center;align-items:stretch;grid-template-columns:none;padding:7px 12px;background:linear-gradient(125deg,#0c3d4c,#071d30);border-top:1px solid #36d9d1}
+.player-board .ffa-class-section{width:100%;max-width:440px}
+.player-board .ffa-class-section .dock-label{text-align:center;letter-spacing:.09em;color:#7df5e4}
+.player-board .ffa-class-section .dock-cards{justify-content:center;gap:13px}
+.player-board .ffa-class-section .class-slot{background:#1033486e;border:1px dashed #4bc7d8;border-radius:9px}
+.player-board .ffa-audit-section,.mini-dock .audit{display:none!important}
+/* Unified opponent red, rather than alternating purple/pink/blue/orange boards. */
+.ai-board{--accent:#f34756!important;border-color:#e34c5b;background:linear-gradient(145deg,#2c1522ef,#171525ee),url('assets/ui/opponent-energy.svg') center/cover;box-shadow:inset 0 0 18px #d52c4238}
+.ai-head{background:linear-gradient(100deg,#4a1e27ca,#231322da);border-bottom-color:#e2485b75}
+.ai-board:hover{border-color:#ff8591;box-shadow:inset 0 0 16px #e9426059,0 0 14px #ec43565c}
+.ai-board .mini-dock{border-left-color:#a9465d;background:linear-gradient(120deg,#351c2edb,#151d31eb)}
+.ai-board.prismatic-leader{--accent:#f34756!important}
+.handbar{background:linear-gradient(140deg,#0a3446ee,#071c2eef),url('assets/ui/hand-circuit.svg') center/cover;border-color:#358eab;box-shadow:inset 0 0 18px #19bdca1d}
+.hand-heading{position:relative;display:flex;justify-content:center;align-items:center;min-height:28px;height:28px}
+.hand-heading #hand-title{position:absolute;left:50%;transform:translateX(-50%);font-size:clamp(12px,1.15vw,17px);font-weight:900;letter-spacing:.065em;white-space:nowrap;text-align:center;color:#dffeff;text-shadow:0 0 10px #3ce7eb66}
+.hand-heading #deck-count{position:absolute;right:0;font-size:10px}
+/* Events: Audit = RED, Head Hunter = BLUE. No purple in event chrome. */
+#event-modal{--event-accent:#ff5365;--event-glow:#f5335260;--event-soft:#511725;--event-line:#fa536c;box-sizing:border-box;width:min(1010px,95vw);max-width:min(1010px,95vw);max-height:92dvh;overflow:auto;border:2px solid var(--event-line);border-radius:19px;background:radial-gradient(ellipse at 15% 5%,#60202b5c,transparent 58%),linear-gradient(150deg,#161622,#061825 88%);box-shadow:0 0 40px var(--event-glow),0 24px 80px #000d}
+#event-modal[data-theme=hunter]{--event-accent:#56baff;--event-glow:#2289ff70;--event-soft:#103b67;--event-line:#3da2fa;border-color:var(--event-line);background:radial-gradient(ellipse at 15% 5%,#154a8060,transparent 58%),linear-gradient(150deg,#101f35,#061727 88%);box-shadow:0 0 40px var(--event-glow),0 24px 80px #000d}
+#event-modal::backdrop{background:#020a12c4;backdrop-filter:blur(4px)}
+#event-modal .modal-card{padding:clamp(16px,2vw,30px);gap:13px}
+#event-modal .cinematic-kicker{color:var(--event-accent);font-size:12px;letter-spacing:.13em;font-weight:950}
+#event-modal #event-title{font-size:clamp(24px,3.1vw,43px);letter-spacing:.075em;color:#eafffb;text-shadow:0 0 18px var(--event-glow);border-bottom:2px solid var(--event-line);padding-bottom:11px;margin:4px 0}
+#event-modal .event-visual{border:1px solid var(--event-line);background:linear-gradient(120deg,var(--event-soft),#081e2edc);border-radius:14px;min-height:130px;box-shadow:inset 0 0 20px #0004}
+#event-modal .event-art img{height:120px;width:80px;filter:drop-shadow(0 0 10px var(--event-glow))}
+#event-modal .event-stakes strong{font-size:clamp(16px,1.5vw,22px)}
+#event-modal .event-stakes strong span{color:#ffcf67}
+#event-modal .event-stakes small{font-size:clamp(12px,1vw,15px);color:#c5d8e4}
+#event-modal #event-help{font-size:clamp(13px,1.2vw,17px);color:#d8e9f0;line-height:1.5}
+#event-modal #event-options{max-height:48dvh;overflow-y:auto;align-content:start}
+#event-modal #event-options.event-selection-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;align-items:stretch}
+#event-modal .event-card-choice{position:relative;min-width:0;min-height:180px;background:linear-gradient(150deg,#0c3144,#0a2033);border:1.5px solid #27cce9;border-radius:13px;display:flex;align-items:center;justify-content:center;gap:12px;padding:12px;transition:box-shadow .14s,transform .14s,border-color .14s}
+#event-modal .event-card-choice img{height:clamp(90px,11vw,155px);max-width:47%;object-fit:contain}
+#event-modal .event-card-choice strong{color:#f5fdff;font-size:clamp(11px,1.15vw,16px);overflow-wrap:anywhere}
+#event-modal .event-card-choice .choice-check{display:none;position:absolute;top:4px;right:8px;font-weight:900;color:#0c1c21;background:#ffdf5a;border-radius:100%;padding:1px 6px}
+#event-modal .event-card-choice.picked{border:3px solid #ffdb4d;background:linear-gradient(145deg,#403521,#102734);box-shadow:0 0 7px #ffe462,0 0 20px #ffcb4477,inset 0 0 16px #ffd04730}
+#event-modal .event-card-choice.picked .choice-check{display:block}
+#event-modal .event-action.defend.event-confirm{grid-column:1/-1;background:linear-gradient(110deg,#086a5a,#06b18e);border:1.5px solid #4dffe1;box-shadow:0 0 18px #0ff9c16b;font-size:clamp(14px,1.5vw,20px);min-height:64px}
+#event-modal .event-action.defend.event-confirm:disabled{opacity:.45;box-shadow:none}
+#event-modal .event-action.allow{background:linear-gradient(120deg,#7c3c29,#b66c30);border-color:#f5b663}
+#event-modal[data-theme=hunter] .event-action.allow{background:linear-gradient(110deg,#16436c,#2764a5);border-color:#62baff}
+/* Selection dialogs use existing artwork, tinted to match the event. */
+#target-modal[data-theme=connection]{border-color:#38d0df;background:linear-gradient(150deg,#0b293d,#081b2b);box-shadow:0 0 36px #22d6e44c}
+#target-modal .cinematic-kicker{color:#8be8ed}
+@media(max-width:740px){#event-modal #event-options.event-selection-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#event-modal .event-card-choice{min-height:140px}.hand-heading #hand-title{font-size:12px}}
+@media(prefers-reduced-motion:reduce){#event-modal .event-card-choice{transition:none}}
+
+/* Blue Head Hunter selection dialog, consistent with the approved event color. */
+#target-modal[data-theme=hunter]{width:min(830px,95vw);max-width:min(830px,95vw);border:2px solid #439bff;border-radius:16px;background:radial-gradient(ellipse at 10% 10%,#124e896b,transparent 65%),linear-gradient(150deg,#101f37,#061626);box-shadow:0 0 40px #2e86ff70,0 20px 80px #000d}
+#target-modal[data-theme=hunter] .cinematic-kicker{color:#70c6ff}
+#target-modal[data-theme=hunter] .choice{border:2px solid #3b9dea;border-radius:12px;background:linear-gradient(150deg,#12375e,#0b2237);min-width:138px;min-height:160px;max-width:220px;box-shadow:inset 0 0 17px #3e9ff524}
+#target-modal[data-theme=hunter] .choice img{height:120px;max-width:94px}
+#target-modal[data-theme=hunter] .choice:hover,#target-modal[data-theme=hunter] .choice:focus-visible{border-color:#ffdf62;box-shadow:0 0 19px #ffc64d99;outline:none}
+/* Red expanded opponent stage; player preview remains teal. */
+#inspect-modal .inspect-network{border-color:#ec586c;background:linear-gradient(#301724e9,#071b2b),url('assets/ui/opponent-energy.svg') center/cover}
+#inspect-modal .inspect-network-title{background:#521e2dc7;border-bottom:1px solid #ea4d62}
+#inspect-modal .inspect-top{border-bottom-color:#3ccad3}
+.top .turn.ai{background:linear-gradient(#54212d,#2d1924);border-color:#f06b7a}
+.bonus{border-color:#69c8e6;background:#173c58;color:#d8f5ff}

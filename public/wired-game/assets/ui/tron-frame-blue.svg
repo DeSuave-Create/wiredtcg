@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 216 216" width="216" height="216">
+<defs>
+ <linearGradient id="metal" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#d5eff7"/><stop offset=".2" stop-color="#768c9b"/><stop offset=".48" stop-color="#283b4d"/><stop offset=".82" stop-color="#546979"/><stop offset="1" stop-color="#0a1524"/></linearGradient>
+ <linearGradient id="rail"><stop stop-color="#58aeff" stop-opacity=".15"/><stop offset=".38" stop-color="#58aeff"/><stop offset=".65" stop-color="#dbffff"/><stop offset="1" stop-color="#58aeff" stop-opacity=".12"/></linearGradient>
+</defs>
+<!-- Narrow aluminum rail, with a thin negative-space inner channel -->
+<path d="M44 5H172L211 44V172L172 211H44L5 172V44Z" fill="none" stroke="#050f1a" stroke-width="10"/>
+<path d="M44 6H172L210 44V172L172 210H44L6 172V44Z" fill="none" stroke="url(#metal)" stroke-width="6"/>
+<path d="M44 15H172L201 44V172L172 201H44L15 172V44Z" fill="none" stroke="#102532" stroke-width="5"/>
+<!-- Four hard-surface inset mechanical corner plates -->
+<path d="M7 65V42L41 8H67L55 21H47L20 48V65Z" fill="url(#metal)" stroke="#ccf6fc" stroke-width="1.1"/>
+<path d="M149 8H175L209 42V65H196V48L169 21H161Z" fill="url(#metal)" stroke="#ccf6fc" stroke-width="1.1"/>
+<path d="M7 151V174L41 208H67L55 195H47L20 168V151Z" fill="url(#metal)" stroke="#ccf6fc" stroke-width="1.1"/>
+<path d="M149 208H175L209 174V151H196V168L169 195H161Z" fill="url(#metal)" stroke="#ccf6fc" stroke-width="1.1"/>
+<!-- Tron energy rails with breaks at the corners -->
+<path d="M77 17H139M77 199H139M17 78V138M199 78V138" fill="none" stroke="#58aeff" stroke-width="4" stroke-linecap="round"/>
+<path d="M38 36L57 17M160 17L179 36M17 159L36 179M179 179L160 199" fill="none" stroke="#58aeff" stroke-width="3" stroke-linecap="round"/>
+<path d="M23 58V44L44 23H57M159 23H172L193 44V58M23 158V172L44 193H57M159 193H172L193 172V158" fill="none" stroke="#9ddde8" stroke-width="1.5"/>
+<!-- Rivets -->
+<g fill="#b6d1de" stroke="#172e41" stroke-width="1.2"><circle cx="36" cy="36" r="3.1"/><circle cx="180" cy="36" r="3.1"/><circle cx="36" cy="180" r="3.1"/><circle cx="180" cy="180" r="3.1"/></g>
+</svg>

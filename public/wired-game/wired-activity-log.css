@@ -1,0 +1,30 @@
+/* Keep the existing Internet artwork and deck counter in their original locations. */
+html{--wa-accent:#70bd46;--wa-bg:#0a201bf0;--wa-text:#dcece3}
+html[data-wired-style="scifi"]{--wa-accent:#75dff4;--wa-bg:#071c2df2;--wa-text:#ddf5ff}
+html[data-wired-style="tron"]{--wa-accent:#37eafa;--wa-bg:#06121cf2;--wa-text:#d4fbff}
+html[data-wired-style="space"]{--wa-accent:#9ac3ff;--wa-bg:#111a32f2;--wa-text:#e0eaff}
+html[data-wired-style="fantasy"]{--wa-accent:#ddbc72;--wa-bg:#211b15f2;--wa-text:#f5e7c9}
+html[data-wired-style="astral"]{--wa-accent:#bcafff;--wa-bg:#19152cf2;--wa-text:#ede5ff}
+#wired-activity-panel{position:absolute;z-index:5;left:6px;right:6px;top:var(--activity-top,45px);height:var(--activity-height,100px);display:flex;flex-direction:column;box-sizing:border-box;min-width:0;overflow:hidden;background:var(--wa-bg);border:1px solid var(--wa-accent);border-radius:8px;color:var(--wa-text);box-shadow:0 0 10px color-mix(in srgb,var(--wa-accent) 15%,transparent)}
+.wired-activity-heading{display:flex;align-items:center;justify-content:space-between;gap:3px;flex:none;padding:6px 5px;border-bottom:1px solid color-mix(in srgb,var(--wa-accent) 40%,transparent);color:var(--wa-accent);font:800 clamp(8px,.7vw,12px)/1.1 system-ui,sans-serif;letter-spacing:.035em}
+.wired-activity-heading button,#wired-activity-open{cursor:pointer;color:var(--wa-accent)!important;background:var(--wa-bg)!important;border:1px solid var(--wa-accent)!important;border-radius:5px;padding:3px 5px;font-size:10px!important;white-space:nowrap}
+.wired-activity-list{min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--wa-accent) transparent;flex:1;outline-offset:-2px}
+.wired-activity-entry{padding:5px 6px;border-bottom:1px solid #829ba330;border-left:2px solid var(--event-color,var(--wa-accent));font:500 clamp(10px,.73vw,13px)/1.35 system-ui,sans-serif;overflow-wrap:anywhere;color:var(--wa-text)}
+.wired-activity-entry small{display:block;font-size:8px;letter-spacing:.04em;color:var(--event-color,var(--wa-accent));font-weight:800;margin-bottom:2px}
+.wired-activity-entry[data-kind="discard"]{--event-color:#acb9c5}.wired-activity-entry[data-kind="mining"]{--event-color:#ffd477}.wired-activity-entry[data-kind="attack"]{--event-color:#ff8b9d}.wired-activity-entry[data-kind="repair"],.wired-activity-entry[data-kind="build"]{--event-color:#88e2a3}.wired-activity-entry[data-kind="trade"]{--event-color:#deb6ff}.wired-activity-entry[data-kind="draw"]{--event-color:#95d9ff}
+#wired-activity-open{display:none;position:absolute;z-index:6;left:50%;top:39px;transform:translateX(-50%)}
+.neutral.wired-activity-compact #wired-activity-panel{display:none}.neutral.wired-activity-compact #wired-activity-open{display:block}
+#wired-activity-dialog{box-sizing:border-box;width:min(520px,94vw);height:min(620px,82vh);background:var(--wa-bg);color:var(--wa-text);border:1px solid var(--wa-accent);border-radius:12px;padding:15px}
+#wired-activity-dialog[open]{display:flex;flex-direction:column;gap:8px}#wired-activity-dialog .wired-activity-entry{font-size:14px}#wired-activity-dialog .wired-activity-entry small{font-size:10px}#wired-activity-dialog::backdrop{background:#0009}
+@media(max-width:1499px){#wired-activity-panel{display:none!important}#wired-activity-open{display:block!important;position:static;transform:none;flex:none;order:-1}}
+@media(max-width:700px){.arena>.neutral{max-width:178px!important}#wired-activity-open{font-size:9px!important;padding:4px!important}}
+
+/* HF33: leave the lower column available for action cameos. */
+.wired-neutral-cameo-slot{position:absolute;pointer-events:none;left:4px;right:4px;bottom:8px;top:var(--cameo-top,75%);}
+@media(min-width:1500px){
+ .neutral .uplink{top:calc(50% + var(--neutral-shift,0px));}
+ .neutral .ffa-deck-remaining{top:calc(50% + 112px + var(--neutral-shift,0px));}
+ #wired-activity-open{top:9px;}
+}
+@media(min-width:1500px) and (max-height:790px){.neutral .ffa-deck-remaining{top:calc(50% + 84px + var(--neutral-shift,0px));}}
+@media(max-width:1499px){.wired-neutral-cameo-slot{display:none;}}

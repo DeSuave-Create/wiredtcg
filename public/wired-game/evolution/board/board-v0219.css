@@ -1,0 +1,105 @@
+/* v0.2.19 — merchant/loadout readability pass and golden hover corrections */
+.activity:has(.merchant-layout){grid-template-rows:auto auto minmax(0,1fr) auto auto!important;gap:10px!important}
+.activity:has(.merchant-layout) > h3{font-size:clamp(24px,1.7vw,32px);margin-bottom:0}
+.activity:has(.merchant-layout) > p{font-size:14px;color:#f4e5c5;margin-top:0}
+.merchant-layout{display:grid;grid-template-columns:minmax(180px,25%) minmax(0,1fr);gap:14px!important;align-items:stretch!important;overflow:visible!important}
+.vendor-panel{padding:0!important;background:none!important;border:0!important;box-shadow:none!important;display:block!important}
+.vendor-frame{height:100%;display:grid;grid-template-rows:auto 1fr;gap:10px;padding:14px;border:16px solid transparent;border-image:url("../assets/fantasy-art-v029/frame-legendary.png") 100 52 100 52 / 25px 16px 25px 16px stretch;background:radial-gradient(circle at 50% 6%,#235268,#0b1b24 52%,#081118 100%);box-shadow:0 10px 25px #0008,inset 0 0 0 1px #f2d08d55}
+.vendor-art{display:flex;align-items:flex-end;justify-content:center;min-height:180px!important;height:clamp(180px,32vh,340px)!important}
+.vendor-art img{width:100%;height:100%;object-fit:contain;object-position:bottom center;filter:drop-shadow(0 12px 16px #000c)}
+.vendor-copy{text-align:center;display:grid;gap:6px}
+.vendor-badge{justify-self:center;padding:5px 12px;border:1px solid #d0a45d;border-radius:999px;background:#071219c0;color:#ffe6ac;font-size:12px;font-weight:bold;letter-spacing:.08em}
+.vendor-copy h3{margin:0!important;font-size:clamp(24px,1.7vw,34px)!important}
+.vendor-balance{font-size:clamp(28px,2vw,38px)!important;color:#ffe5a5;text-shadow:0 2px 4px #000,0 0 8px #1be6ce4f}
+.vendor-copy p,.vendor-copy small{margin:0;color:#f4e9d7;line-height:1.45}
+.merchant-stock{display:grid!important;grid-template-rows:auto auto!important;gap:12px!important;overflow:visible!important}
+.merchant-heading{display:flex;align-items:end;justify-content:space-between;gap:8px;margin-bottom:6px;padding:0 2px}
+.merchant-heading h4{margin:0!important;font-size:clamp(20px,1.35vw,28px)!important;color:#ffe4ab}
+.merchant-heading small{font-size:13px;color:#cfe4dc}
+.market-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px!important;align-items:start}
+.market-current{padding:12px!important;border:14px solid transparent;border-image:url("../assets/fantasy-art-v029/frame-core.png") 100 52 100 52 / 22px 14px 22px 14px stretch;background:linear-gradient(180deg,#07151b,#0b2027)!important;box-shadow:0 8px 20px #0007}
+.current-loadout-shell{display:grid;gap:10px}
+.merchant-loadout-row{display:grid;grid-template-columns:minmax(132px,24%) minmax(0,1fr);gap:10px;align-items:start;padding:8px;border:1px solid #8c6b38;border-radius:10px;background:linear-gradient(180deg,#071218d8,#0d2229ea)}
+.merchant-loadout-label{display:grid;gap:2px;align-content:start;padding-top:4px}
+.merchant-loadout-label span{font-size:20px;color:#ffd685}
+.merchant-loadout-label b{font-size:clamp(18px,1.2vw,24px);color:#ffeab6}
+.merchant-loadout-label small{color:#78f0e2;font-size:13px}
+.merchant-slot-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(82px,1fr));gap:8px}
+.merchant-slot-strip.single-slot{grid-template-columns:minmax(120px,180px)}
+.merchant-mini-slot{display:grid;gap:5px;justify-items:center;align-content:start;padding:8px 6px;min-height:122px;text-align:center;}
+.merchant-mini-slot small{font-size:11px;color:#ffdca8;text-transform:uppercase;letter-spacing:.04em}
+.merchant-mini-slot b{font-size:13px;color:#fff1ca;line-height:1.2}
+.merchant-mini-slot span{font-size:12px;color:#9de3f4}
+.merchant-mini-slot .inspect-icon{height:46px!important;}
+.merchant-mini-slot.empty{--rarity:#7f6742;place-items:center;background:linear-gradient(180deg,#11191f,#081017)}
+.merchant-mini-slot.empty span{font-size:24px;color:#ffd48a}
+
+.market-offer,.owned-card:not(.empty-slot){padding:12px 8px 14px!important;}
+.market-offer .offer-head{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.market-offer .offer-head small{font-size:12px;color:#ffe0ab}
+.offer-price{font-size:20px!important;color:#ffe29f!important;text-shadow:0 2px 4px #000}
+.market-offer>b,.owned-card>b{font-size:clamp(15px,1.05vw,19px)!important;line-height:1.2}
+.market-offer p,.owned-card p{font-size:13px!important;line-height:1.45!important;color:#f3ead9}
+.replace-label{display:block;font-size:12px;color:#d9c5a1;margin-top:2px}
+.market-offer button:not(.inspect-icon),.owned-card button:not(.inspect-icon){margin-top:auto!important}
+
+
+.market-comparison{margin-top:0!important;padding:14px!important;border:16px solid transparent;border-image:url("../assets/fantasy-art-v029/frame-common.png") 100 52 100 52 / 22px 14px 22px 14px stretch;background:linear-gradient(180deg,#10272f,#07141c)!important;box-shadow:0 8px 20px #0007}
+.market-comparison h4{font-size:clamp(22px,1.35vw,30px)!important;margin:0 0 10px!important;color:#ffe6ab}
+.comparison-grid{display:grid!important;grid-template-columns:1.45fr 1fr .9fr!important;gap:10px!important}
+.comparison-card{padding:12px;border:1px solid #907040;border-radius:12px;background:linear-gradient(180deg,#0b1921,#102831);box-shadow:inset 0 0 0 1px #fff0bd12}
+.comparison-card-head{display:grid;gap:3px;margin-bottom:8px}
+.comparison-card-head small{font-size:12px;letter-spacing:.04em;color:#82f4e2;text-transform:uppercase}
+.comparison-card-head b{font-size:clamp(18px,1.2vw,24px);color:#fff0c6}
+.comparison-card p{font-size:13px;line-height:1.45;color:#f4ead6;margin:0 0 8px}
+.comparison-inline-slots{display:grid;gap:8px}
+.comparison-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(78px,1fr));gap:7px}
+.comparison-offer-hero{display:grid;grid-template-columns:90px minmax(0,1fr);gap:10px;align-items:center}
+.comparison-offer-hero .inspect-icon{height:88px!important}
+.comparison-stat-list{display:grid;gap:8px}
+.comparison-stat{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px;border:1px solid #7d6944;border-radius:10px;background:#061218c2}
+.comparison-stat span{color:#ffe0ac;font-weight:bold}
+.comparison-stat strong{color:#8df4d2;font-size:18px}
+.loadout-panel{display:grid;gap:12px}
+.loadout-panel-head{display:flex;align-items:end;justify-content:space-between;gap:10px;border-bottom:1px solid #775a32;padding-bottom:6px}
+.loadout-panel-head h3{margin:0!important;font-size:clamp(24px,1.4vw,30px)}
+.loadout-readout{font-size:12px;color:#9be8dc;text-align:right}
+.leader-talent-chip{display:grid;gap:3px;padding:12px;border:1px solid #8b6a38;border-radius:12px;background:linear-gradient(180deg,#0e2028,#0a141a)}
+.leader-talent-chip small{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:#82efe0}
+.leader-talent-chip b{font-size:20px;color:#fff0c8}
+.leader-talent-chip span{font-size:13px;line-height:1.45;color:#f2e8d4}
+.loadout-section{display:grid;gap:8px}
+.loadout-section-header{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.loadout-section-header>div{display:flex;align-items:center;gap:8px}
+.section-icon{font-size:20px;color:#ffd685}
+.loadout-section-header b{font-size:clamp(18px,1.1vw,24px);color:#ffeab6}
+.loadout-group-count{font-size:13px;color:#80f0e0}
+.loadout-grid{display:grid;gap:10px}
+.skill-grid,.gear-grid{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.core-grid{grid-template-columns:minmax(0,1fr)}
+.loadout-slot-card{display:grid;gap:7px;align-content:start;padding:12px;min-height:222px;}
+
+
+
+
+
+
+.loadout-slot-card.empty{background:linear-gradient(180deg,#111920,#081118);place-items:center;text-align:center;}
+.slot-topline{display:flex;justify-content:space-between;gap:8px;align-items:start}
+.slot-label,.slot-rarity{font-size:11px;letter-spacing:.04em;text-transform:uppercase}
+.slot-label{color:#ffe0a9}
+.slot-rarity{color:#8bf2de;text-align:right}
+.slot-name{font-size:clamp(15px,1vw,19px);line-height:1.25;color:#fff1ca}
+.slot-desc{font-size:13px;line-height:1.45;color:#f2e9d6;margin:0}
+.slot-empty{font-size:34px;color:#ffd48a;line-height:1}
+.slot-linked-mods{display:flex;flex-wrap:wrap;gap:5px}
+.slot-linked-mods span{padding:4px 8px;border:1px solid var(--rarity);border-radius:999px;background:#071219c0;font-size:11px;color:#ffe9c7}
+.loadout-mod-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.loadout-mod-chip{display:grid;grid-template-columns:50px minmax(0,1fr);gap:8px;align-items:center;padding:10px;}
+.loadout-mod-chip .inspect-icon{width:50px!important;height:50px!important}
+.loadout-mod-chip small{color:#80f0e0;font-size:11px;text-transform:uppercase}
+.loadout-mod-chip b{display:block;color:#fff0ca;font-size:14px;line-height:1.25}
+.loadout-mod-chip span{display:block;color:#f4e6cf;font-size:12px;line-height:1.35}
+.loadout-footer-note{padding-top:4px;font-size:12px;color:#9fe8db}
+@media(max-width:1220px){.merchant-layout{grid-template-columns:1fr!important}.vendor-art{height:200px!important}.comparison-grid{grid-template-columns:1fr!important}.merchant-loadout-row{grid-template-columns:1fr}.market-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.market-grid{grid-template-columns:1fr}.skill-grid,.gear-grid,.loadout-mod-grid{grid-template-columns:1fr}.merchant-slot-strip,.comparison-strip{grid-template-columns:repeat(2,minmax(0,1fr))}.loadout-panel-head{display:grid}.loadout-readout{text-align:left}}

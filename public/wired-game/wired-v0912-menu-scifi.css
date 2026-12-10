@@ -1,0 +1,163 @@
+/* WIRED TCG v0.91.2 — Live style-responsive MAIN MENU. Classic is untouched. */
+html[data-wired-style="scifi"] body{
+ background:
+  repeating-linear-gradient(90deg,transparent 0 48px,#22dbfb13 49px 50px),
+  repeating-linear-gradient(0deg,transparent 0 48px,#22dbfb0f 49px 50px),
+  radial-gradient(ellipse at 50% 15%,#164d6a,#030d19 72%)!important;
+}
+html[data-wired-style="scifi"] .shell{
+ border:2px solid #81a8b6!important;
+ background:linear-gradient(145deg,#3e5967 0%,#0a1f2e 1.5%,#071624 98.5%,#324b5a 100%)!important;
+ box-shadow:inset 0 1px 0 #eaffffbb,inset 0 0 0 4px #153c4e,0 0 26px #1bdbf78a,0 24px 68px #000d!important;
+}
+html[data-wired-style="scifi"] .head{
+ background:
+  linear-gradient(90deg,transparent 0 84%,#42f6ec25 85% 86%,transparent 87%) top / 45px 100%,
+  linear-gradient(180deg,#405e6b,#162f40 22%,#061b2c 95%)!important;
+ border-bottom:3px solid #53e4ed!important;
+ box-shadow:inset 0 1px 0 #dbffffcc,inset 0 -6px 16px #09d9e94d;
+}
+html[data-wired-style="scifi"] .head .word{
+ color:#f0ffff!important;text-shadow:0 0 11px #3ce8ff88;
+}
+html[data-wired-style="scifi"] .head .sub{color:#74f4fa!important;text-shadow:0 0 10px #29f4fa63;letter-spacing:.14em}
+html[data-wired-style="scifi"] .head .lead{color:#c5e7ed!important}
+html[data-wired-style="scifi"] .body{background:linear-gradient(165deg,#0d2a3caa,#051421ee)!important}
+html[data-wired-style="scifi"] .mode{
+ background:
+  linear-gradient(132deg,#496373 0%,#203e4e 3%,#092132 65%,#122d3b 97%,#496273 100%)!important;
+ border:2px solid #75a5b7!important;
+ box-shadow:inset 0 1px 0 #eaffffa3,inset 0 0 0 2px #072432,inset 0 -9px 19px #020a14,0 0 11px #18cceb56!important;
+}
+html[data-wired-style="scifi"] .mode:hover,html[data-wired-style="scifi"] .mode:focus-visible{
+ border-color:#7bffff!important;
+ box-shadow:inset 0 1px 0 #e7ffff, inset 0 0 0 3px #145667,0 0 17px #34f5ffbd!important;
+}
+html[data-wired-style="scifi"] .mode .symbol{
+ border:2px solid #7af5f4!important;
+ background:linear-gradient(140deg,#245e69,#071e2e)!important;
+ color:#d6ffff!important;box-shadow:inset 0 1px 0 #ddffff90,0 0 12px #19f1eb65;
+}
+html[data-wired-style="scifi"] .mode .action{color:#7ff8ef!important;text-shadow:0 0 9px #30e6ee92}
+html[data-wired-style="scifi"] .wired-v0911-style-picker,
+html[data-wired-style="scifi"] .wired-v091-pick-area{
+ border:2px solid #8eafbd!important;
+ background:linear-gradient(145deg,#365662,#0d2e3d 6%,#061a29 91%)!important;
+ box-shadow:inset 0 1px 0 #d3faffb1,inset 0 0 0 3px #092637,0 0 13px #08e1f570!important;
+}
+html[data-wired-style="scifi"] .wired-v0911-style-heading h2,
+html[data-wired-style="scifi"] .wired-v091-pick-head h2{
+ color:#dcfeff!important;text-shadow:0 0 9px #3af3f885;
+}
+html[data-wired-style="scifi"] .wired-v0911-style-heading small,
+html[data-wired-style="scifi"] .wired-v091-pick-head small{color:#60e5ff!important}
+html[data-wired-style="scifi"] .wired-v0911-style-button{
+ background:linear-gradient(150deg,#405b69,#0c2c40 11%,#05192a 90%)!important;
+ border:2px solid #688e9d!important;
+ box-shadow:inset 0 1px 0 #daffff7f;
+}
+html[data-wired-style="scifi"] .wired-v0911-style-button[aria-pressed=true]{
+ background:linear-gradient(150deg,#2c6470,#0d3649 64%,#041e30)!important;
+ border-color:#80fdff!important;
+ box-shadow:inset 0 1px #daffffdd,0 0 17px #31fffd9b,inset 0 0 11px #1bebfc47!important;
+}
+html[data-wired-style="scifi"] #wired-v0911-style-status{
+ border:2px solid #66f9f0!important;
+ background:linear-gradient(#196077,#103648)!important;
+ color:#e9ffff!important;box-shadow:0 0 9px #31f7f45f;
+}
+html[data-wired-style="scifi"] .wired-v091-launch-choice{
+ border:2px solid #638d9d!important;
+ background:linear-gradient(140deg,#425b68,#103040 12%,#081b2a 92%)!important;
+ box-shadow:inset 0 1px 0 #d9effc9d;
+}
+html[data-wired-style="scifi"] .wired-v091-launch-choice[aria-pressed=true]{
+ border-color:#89fff3!important;
+ background:linear-gradient(145deg,#2e6e72,#092b41)!important;
+ box-shadow:inset 0 1px 0 #eaffffbb,0 0 14px #2cf6efab!important;
+}
+html[data-wired-style="scifi"] .panel{
+ background:linear-gradient(145deg,#3e5662,#092336 7%,#091927 92%)!important;
+ border:2px solid #89a5af!important;
+ box-shadow:inset 0 1px 0 #d4ffffa1,0 0 12px #37e2ee42;
+}
+html[data-wired-style="scifi"] .footer{
+ color:#8bc7d5!important;border-top:1px solid #66f4eb54;
+ background:linear-gradient(180deg,#0a2736,#061525)!important;
+}
+
+
+/* v0.98.6 — stronger TRON-style sci-fi launcher polish */
+html[data-wired-style="scifi"] body{
+ background:
+  radial-gradient(circle at 50% 11%,rgba(51,226,255,.22),transparent 22%),
+  radial-gradient(circle at 12% 82%,rgba(45,151,255,.18),transparent 20%),
+  repeating-linear-gradient(90deg,transparent 0 58px,rgba(77,244,255,.07) 58px 59px),
+  repeating-linear-gradient(0deg,transparent 0 58px,rgba(77,244,255,.05) 58px 59px),
+  linear-gradient(180deg,#020913 0%,#05111c 40%,#03101b 100%)!important;
+}
+html[data-wired-style="scifi"] .shell{
+ border:1px solid #5ee9ff!important;
+ background:
+  linear-gradient(180deg,rgba(19,102,128,.20),transparent 18%),
+  linear-gradient(145deg,#071522 0%,#071c2d 34%,#061321 100%)!important;
+ box-shadow:inset 0 0 0 1px rgba(171,248,255,.28),inset 0 0 40px rgba(20,219,255,.08),0 0 36px rgba(33,233,255,.28),0 20px 80px rgba(0,0,0,.78)!important;
+}
+html[data-wired-style="scifi"] .head{
+ background:
+  linear-gradient(90deg,transparent 0 8%,rgba(72,255,244,.12) 8% 9%,transparent 9% 91%,rgba(72,255,244,.12) 91% 92%,transparent 92% 100%),
+  linear-gradient(180deg,rgba(39,210,255,.10),rgba(4,20,33,.02) 25%),
+  linear-gradient(180deg,#081a29 0%,#071321 100%)!important;
+ border-bottom:1px solid rgba(90,235,255,.70)!important;
+ box-shadow:inset 0 1px 0 rgba(226,255,255,.45),inset 0 -12px 28px rgba(18,220,255,.08)!important;
+}
+html[data-wired-style="scifi"] .head .word{
+ color:#9effff!important;
+ letter-spacing:.2em!important;
+ text-shadow:0 0 8px rgba(120,255,255,.92),0 0 26px rgba(67,221,255,.35)!important;
+}
+html[data-wired-style="scifi"] .head .slashes,
+html[data-wired-style="scifi"] .head .sub,
+html[data-wired-style="scifi"] .head .lead{color:#d6faff!important}
+html[data-wired-style="scifi"] .body{background:linear-gradient(180deg,rgba(5,24,39,.35),rgba(4,14,26,.82))!important}
+html[data-wired-style="scifi"] .mode,
+html[data-wired-style="scifi"] .wired-v0911-style-picker,
+html[data-wired-style="scifi"] .wired-v091-pick-area{
+ border:1px solid rgba(84,237,255,.72)!important;
+ background:
+  linear-gradient(180deg,rgba(76,230,255,.07),transparent 22%),
+  linear-gradient(145deg,#071929 0%,#081a2a 45%,#05111d 100%)!important;
+ box-shadow:inset 0 0 0 1px rgba(171,248,255,.14),inset 0 0 26px rgba(29,213,255,.05),0 0 18px rgba(32,220,255,.17)!important;
+}
+html[data-wired-style="scifi"] .mode:hover,
+html[data-wired-style="scifi"] .mode:focus-visible,
+html[data-wired-style="scifi"] .wired-v0911-style-button:hover,
+html[data-wired-style="scifi"] .wired-v0911-style-button:focus-visible,
+html[data-wired-style="scifi"] .wired-v091-launch-choice:hover,
+html[data-wired-style="scifi"] .wired-v091-launch-choice:focus-visible{
+ transform:translateY(-4px);
+ border-color:#9ef9ff!important;
+ box-shadow:inset 0 0 0 1px rgba(217,255,255,.20),0 0 24px rgba(52,240,255,.35)!important;
+}
+html[data-wired-style="scifi"] .wired-v0911-style-button,
+html[data-wired-style="scifi"] .wired-v091-launch-choice{
+ background:linear-gradient(145deg,#0a1f31,#071420)!important;
+ border:1px solid rgba(84,237,255,.52)!important;
+ box-shadow:inset 0 0 0 1px rgba(171,248,255,.10),0 0 10px rgba(32,220,255,.12)!important;
+}
+html[data-wired-style="scifi"] .wired-v0911-style-button[aria-pressed=true],
+html[data-wired-style="scifi"] .wired-v091-launch-choice[aria-pressed=true]{
+ border-color:#b8feff!important;
+ background:linear-gradient(145deg,rgba(24,93,120,.85),rgba(4,21,34,.96))!important;
+ box-shadow:inset 0 0 0 1px rgba(231,255,255,.22),0 0 24px rgba(72,241,255,.46),inset 0 0 22px rgba(42,232,255,.12)!important;
+}
+html[data-wired-style="scifi"] #wired-v0911-style-status{
+ background:linear-gradient(180deg,#08384d,#072235)!important;
+ border-color:#73f3ff!important;
+ box-shadow:0 0 15px rgba(63,232,255,.28)!important;
+}
+html[data-wired-style="scifi"] .footer{
+ background:linear-gradient(180deg,#05121d,#07131f)!important;
+ border-top:1px solid rgba(90,235,255,.32)!important;
+ color:#9fd5df!important;
+}

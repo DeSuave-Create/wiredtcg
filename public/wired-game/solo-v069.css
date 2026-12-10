@@ -1,0 +1,16 @@
+/* WIRED v0.69 — brighter approved UI direction; visual-only Solo override.
+   game.js, AI, actions, card assets, events, layout and moves are unchanged. */
+:root{--bg:#031522;--panel:#072d41;--panel2:#0c3852;--line:#30c5ec;--txt:#eaffff;--muted:#a4d1df;--green:#24efb6;--red:#ff4a64;--blue:#40afff}
+body{background:radial-gradient(ellipse at 50% 0,#124e6e72,transparent 57%),#031320!important;color:#ebffff}
+header{background:linear-gradient(100deg,#041525,#073455 58%,#041523)!important;border-bottom:1px solid #31d9fa!important;box-shadow:0 3px 25px #03bfe737!important}
+header button,header .solo-header-menu{border:1px solid #35abd2!important;border-radius:11px!important;background:linear-gradient(135deg,#0d4667,#092a44)!important;color:#e7fdff!important;box-shadow:inset 0 0 15px #42e7ff15}
+header button:hover,header .solo-header-menu:hover{border-color:#7df5ff!important;box-shadow:0 0 17px #35eaff55!important}
+.battleboard{background:radial-gradient(ellipse at center,#0a5e6852,transparent 68%),linear-gradient(145deg,#031523,#062a39)!important}
+#side0,.player-network,.you-board{border-color:#26e7bc!important;box-shadow:inset 0 0 22px #0cffbd20,0 0 11px #10e6c42b!important}
+#side1,.opponent-network,.ai-network{border-color:#ff5068!important;box-shadow:inset 0 0 19px #ff315a26,0 0 9px #f42e5340!important}
+.handbar{background:linear-gradient(125deg,#0c3d56,#061d33)!important;border:1.5px solid #32ccee!important;border-radius:13px!important;box-shadow:inset 0 0 24px #28d9ef25,0 0 13px #1cbad32c!important}
+button.primary{background:linear-gradient(120deg,#087764,#05ba91)!important;border-color:#5dffde!important;box-shadow:0 0 17px #1be3bd66!important}
+button:not(:disabled){transition:border-color .15s,box-shadow .15s,filter .15s}
+#auditmodal{box-shadow:0 0 45px #ff456b77,0 25px 90px #000b!important}
+#huntermodal{box-shadow:0 0 45px #3b9fff77,0 25px 90px #000b!important}
+@media(prefers-reduced-motion:reduce){button{transition:none!important}}

@@ -1,0 +1,54 @@
+/* WIRED v0.73 — visual-only outside-card Internet orbit + resolved Audit notice. */
+/* Orbit is attached to the artwork's bounding box, not the neutral panel. */
+.neutral .uplink .ffa-internet-card{
+ position:relative;width:min(73%,95px);display:block;isolation:isolate;
+}
+.neutral .uplink .ffa-internet-card img{
+ width:100%!important;max-width:none;display:block;position:relative;z-index:4;
+}
+.neutral .uplink .ffa-internet-card .wired-neutral-ring{
+ position:absolute;left:50%;top:50%;width:calc(100% + 36px);height:calc(100% + 34px);
+ aspect-ratio:auto;border:1px solid #59d3ff9e;border-radius:50%;z-index:0;
+ transform:translate(-50%,-50%);pointer-events:none;
+ box-shadow:0 0 14px #36c6fa58;animation:ffa-wired-hub-ring 5.8s linear infinite;
+}
+.neutral .uplink .ffa-internet-card .wired-neutral-ring.second{
+ width:calc(100% + 60px);height:calc(100% + 65px);
+ border-style:dashed;border-color:#72d9ff77;animation-duration:11s;animation-direction:reverse;
+}
+.neutral .uplink .ffa-internet-card .wired-neutral-packet{
+ position:absolute;left:50%;top:50%;width:7px;height:7px;z-index:2;
+ border-radius:50%;pointer-events:none;
+ animation:ffa-v073-orbit-dot 6s linear infinite;
+}
+.neutral .uplink .ffa-internet-card .wired-neutral-packet:nth-of-type(2){animation-duration:7s;animation-delay:-2s}
+.neutral .uplink .ffa-internet-card .wired-neutral-packet:nth-of-type(3){animation-duration:8s;animation-delay:-4s}
+@keyframes ffa-v073-orbit-dot{
+ from{transform:rotate(0deg) translateX(clamp(43px,5vw,65px)) rotate(0deg)}
+ to{transform:rotate(360deg) translateX(clamp(43px,5vw,65px)) rotate(-360deg)}
+}
+/* Even where the outer circles approach the narrow neutral-zone edges,
+   original game cards and all interactive panels remain above the orbit. */
+.neutral .uplink .ffa-internet-card .orbit{display:none}
+/* Full-screen modal. All graphic elements are CSS/vector — no new art files. */
+#audit-failed-modal{max-width:min(92vw,680px);width:min(92vw,680px);padding:0;overflow:visible;
+ border:0;background:transparent;box-shadow:none;color:#fff}
+#audit-failed-modal::backdrop{background:rgba(0,8,16,.78);backdrop-filter:blur(6px)}
+.audit-failed-shell{position:relative;text-align:center;padding:72px clamp(20px,5vw,50px) 34px;
+ background:linear-gradient(155deg,#300b18 0%,#150b18 52%,#160911 100%);
+ border:2px solid #ff5065;border-radius:19px;
+ box-shadow:0 0 0 4px #ff30401a,0 0 35px #ff174955,inset 0 0 36px #fa38521c;
+}
+.audit-failed-symbol{position:absolute;top:-46px;left:50%;transform:translateX(-50%);
+ filter:drop-shadow(0 0 18px #ff334a);}
+.audit-failed-eyebrow{font-size:12px;font-weight:900;letter-spacing:.21em;color:#ffadba}
+#audit-failed-title{margin:18px 0 12px;color:#fff;font-size:clamp(32px,5vw,58px);
+ font-weight:1000;letter-spacing:.055em;text-shadow:0 0 19px #ff314d,0 2px 1px #7c1025}
+#audit-failed-message{font-size:clamp(16px,2vw,21px);color:#f2dce1;margin:0 0 30px}
+.audit-failed-continue{display:block;margin:auto;min-width:min(100%,280px);padding:14px 26px;
+ border:1px solid #ff6372;border-radius:10px;background:linear-gradient(180deg,#ba263b,#670b1d);
+ color:white;font-weight:900;font-size:16px;letter-spacing:.04em;
+ box-shadow:0 0 20px #f3314766;cursor:pointer}
+.audit-failed-continue:hover,.audit-failed-continue:focus-visible{
+ outline:2px solid #ffd1d7;outline-offset:3px;filter:brightness(1.2)}
+@media(prefers-reduced-motion:reduce){.ffa-internet-card *{animation:none!important}}

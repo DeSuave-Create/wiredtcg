@@ -1,0 +1,74 @@
+/* WIRED v0.91 — Persistent character avatars (Solo + FFA) / no gameplay or card-art changes. */
+.wired-v091-stand{pointer-events:none!important;user-select:none!important;position:relative;isolation:isolate;display:flex;align-items:center;justify-content:flex-end;flex-direction:column;min-width:0;flex:none;--w091-glow:#36d9d8;overflow:visible}
+.wired-v091-stand img{display:block;width:100%;height:100%;min-width:0;object-fit:contain;object-position:center bottom;pointer-events:none!important;user-select:none!important;-webkit-user-drag:none;filter:drop-shadow(0 3px 7px #0009) drop-shadow(0 0 7px #1ad2d344);transform-origin:bottom center;animation:wired-v091-idle 3.4s ease-in-out infinite alternate}
+.wired-v091-stand span{position:absolute;left:50%;bottom:-1px;transform:translateX(-50%);max-width:100%;min-width:max-content;padding:2px 5px;border-radius:5px;font-size:8px;line-height:1;font-weight:900;white-space:nowrap;text-align:center;color:#e9ffff;background:#062238ea;border:1px solid #38a4aa99;text-shadow:0 1px 2px #000;letter-spacing:.015em}
+.wired-v091-human{--w091-glow:#65f7b9}
+.wired-v091-opponent{--w091-glow:#ff82aa}
+.wired-v091-opponent img{filter:drop-shadow(0 4px 5px #000b) drop-shadow(0 0 6px #e4528255)}
+@keyframes wired-v091-idle{0%{transform:translateY(0) rotate(-1.3deg) scale(1)}48%{transform:translateY(-4px) rotate(0.4deg) scale(1.015)}100%{transform:translateY(-2px) rotate(1.2deg) scale(1.004)}}
+@keyframes wired-v091-attack{0%{transform:translateX(0) scale(1)}35%{transform:translateX(8px) rotate(7deg) scale(1.08)}70%{transform:translateX(-3px) rotate(-4deg)}100%{transform:translateX(0) scale(1)}}
+@keyframes wired-v091-defend{0%,100%{transform:translateX(0) scale(1);filter:drop-shadow(0 0 6px #36faff)}25%,75%{transform:translateX(-4px) scale(1.04);filter:drop-shadow(0 0 16px #59ffec)}50%{transform:translateX(4px) scale(1.08);filter:drop-shadow(0 0 19px #3bf3f8)}}
+@keyframes wired-v091-cheer{0%{transform:translateY(0) scale(1)}40%{transform:translateY(-14px) scale(1.09)}70%{transform:translateY(0) scale(0.98)}100%{transform:translateY(0) scale(1)}}
+@keyframes wired-v091-sad{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(5px) rotate(-7deg)}}
+.wired-v091-stand[data-motion=attack] img{animation:wired-v091-attack .84s ease-in-out 1!important}
+.wired-v091-stand[data-motion=defend] img{animation:wired-v091-defend .96s ease-in-out 1!important}
+.wired-v091-stand[data-motion=score] img,.wired-v091-stand[data-motion=turn] img,.wired-v091-stand[data-motion=win] img{animation:wired-v091-cheer .78s ease-in-out 1!important}
+.wired-v091-stand[data-motion=loss] img{animation:wired-v091-sad .85s ease-in-out 1!important}
+.wired-v091-stand[data-motion=score]::after,.wired-v091-stand[data-motion=defend]::after{content:'✦';position:absolute;top:3px;right:0;color:#ffe69c;font-size:19px;filter:drop-shadow(0 0 8px #ffd650);animation:wired-v091-cheer .7s 1}
+/* Player: stands beside—not over—the hand cards. */
+.hand-content{position:relative!important}
+.hand-content>.wired-v091-human{position:absolute;bottom:2px;left:6px;height:clamp(70px,11vh,124px);width:clamp(56px,6vw,95px);z-index:7}
+.hand-content>.wired-v091-human span{font-size:8px}
+.hand-row{position:relative}
+.hand-row>.wired-v091-human{position:absolute;bottom:0;left:clamp(88px,8.2vw,150px);height:clamp(75px,12vh,132px);width:clamp(53px,6.5vw,96px);z-index:6}
+/* Solo: AI identity occupies its own space beside the enemy overview tile. */
+#score1{position:relative!important;overflow:visible!important;gap:8px}
+#score1>.wired-v091-opponent{width:clamp(46px,5vw,76px);height:clamp(60px,9vh,100px);order:1;margin:-12px 0 -8px 2px;align-self:flex-end}
+#score1>.big{order:2}
+#score1>.wired-v091-opponent span{bottom:2px;font-size:7px}
+/* Gallery right-hand full-height tiles: keep large name / BTC badge unobstructed. */
+.gallery-summary{position:relative!important}
+.gallery-summary>.wired-v091-opponent{position:absolute;right:1px;bottom:3px;width:clamp(46px,6vw,76px);height:clamp(66px,10vh,114px);z-index:3}
+.gallery-summary>.wired-v091-opponent span{display:none}
+.gallery-summary .gallery-summary-classes{padding-right:clamp(42px,5.3vw,65px)!important;justify-content:flex-start}
+.gallery-summary .gallery-summary-classes>.gallery-class-item,.gallery-summary .gallery-summary-classes>.gallery-class-empty{flex:0 1 49%;min-width:0}
+.gallery-summary-head,.gallery-summary-caption{position:relative;z-index:4}
+/* List mode: AI figure on the right of each tile; click and drag remain on the tile. */
+.ai-board{position:relative!important}
+.ai-board>.wired-v091-opponent{position:absolute;right:7px;top:31px;width:clamp(42px,6vw,75px);height:clamp(56px,10vh,109px);z-index:3}
+.ai-board>.wired-v091-opponent span{display:none}
+.ai-board .mini-network{padding-right:clamp(35px,5.4vw,64px)}
+/* Sci-Fi style boosts the outer aura only; the card assets stay original. */
+html[data-wired-style=scifi] .wired-v091-stand img{filter:drop-shadow(0 2px 5px #000b) drop-shadow(0 0 10px #36eaff99)}
+html[data-wired-style=scifi] .wired-v091-human span{background:#064458;border-color:#41eff5;box-shadow:0 0 8px #3be5ff66}
+html[data-wired-style=scifi] .wired-v091-opponent span{background:#341425;border-color:#f85988}
+@media(max-width:1220px){
+ .gallery-summary>.wired-v091-opponent{width:42px;height:63px;right:0}
+ .gallery-summary .gallery-summary-classes{padding-right:37px!important;gap:1px!important}
+ .hand-content>.wired-v091-human{height:69px;width:52px;left:0}
+ .hand-row>.wired-v091-human{height:78px;width:54px;left:100px}
+}
+@media(max-height:760px){
+ .gallery-summary>.wired-v091-opponent{height:55px;width:37px}
+ .gallery-summary .gallery-summary-classes{padding-right:31px!important}
+ .hand-content>.wired-v091-human{height:65px;width:52px}
+ .hand-row>.wired-v091-human{height:65px;width:45px}
+}
+@media(prefers-reduced-motion:reduce){.wired-v091-stand img{animation:none!important;transition:none!important}}
+/* Distinct idle signatures, deliberately light enough for a turn-based tabletop. */
+@keyframes wired-v091-analyze{0%,100%{transform:rotate(-2deg) translateY(0)}46%{transform:rotate(2deg) translateY(-5px)}}
+@keyframes wired-v091-engineer{0%,100%{transform:translateY(0) scale(1)}52%{transform:translateY(-3px) scale(1.025)}}
+@keyframes wired-v091-stride{0%,100%{transform:translateX(-2px) rotate(-2deg)}50%{transform:translateX(3px) translateY(-5px) rotate(2.4deg)}}
+@keyframes wired-v091-recruit{0%,100%{transform:rotate(-1deg) scale(1)}45%{transform:rotate(3deg) scale(1.03)}}
+@keyframes wired-v091-guard{0%,100%{transform:translateY(0) rotate(-.6deg)}40%{transform:translateY(-3px) rotate(1.5deg)}55%{transform:translateY(-3px) rotate(1.5deg)}}
+@keyframes wired-v091-read{0%,100%{transform:translateY(0) rotate(0)}56%{transform:translateY(-3px) rotate(-3deg)}}
+@keyframes wired-v091-parade{0%,100%{transform:rotate(-3deg) translateX(-2px)}50%{transform:rotate(4deg) translate(3px,-5px)}}
+@keyframes wired-v091-seal{0%,100%{transform:rotate(-2deg) translateY(0)}35%{transform:rotate(3deg) translateY(-5px)}75%{transform:rotate(-4deg) translateY(-2px)}}
+.wired-v091-stand[data-motion=idle][data-character=analyst] img{animation:wired-v091-analyze 4s ease-in-out infinite}
+.wired-v091-stand[data-motion=idle][data-character=facilities] img{animation:wired-v091-engineer 3.3s ease-in-out infinite}
+.wired-v091-stand[data-motion=idle][data-character=fieldtech] img{animation:wired-v091-stride 2.9s ease-in-out infinite}
+.wired-v091-stand[data-motion=idle][data-character=hunter] img{animation:wired-v091-recruit 3.3s ease-in-out infinite}
+.wired-v091-stand[data-motion=idle][data-character=security] img{animation:wired-v091-guard 3.6s ease-in-out infinite}
+.wired-v091-stand[data-motion=idle][data-character=supervisor] img{animation:wired-v091-read 3.8s ease-in-out infinite}
+.wired-v091-stand[data-motion=idle][data-character=vendor] img{animation:wired-v091-parade 2.8s ease-in-out infinite}
+.wired-v091-stand[data-motion=idle][data-character=seal] img{animation:wired-v091-seal 3.4s ease-in-out infinite}

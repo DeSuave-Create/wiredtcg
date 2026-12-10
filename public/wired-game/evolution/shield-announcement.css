@@ -1,0 +1,12 @@
+/* WIRED v0.75 blocked attack announcement: shared Solo / FFA */
+.wired-shield-announcement[hidden]{display:none!important}
+.wired-shield-announcement{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;padding:20px;background:rgba(1,12,22,.82);backdrop-filter:blur(7px)}
+.wired-shield-panel{box-sizing:border-box;width:min(690px,94vw);padding:clamp(22px,4vw,42px);text-align:center;color:#e9f6ff;border-radius:22px;border:2px solid #f84a60;background:linear-gradient(145deg,#182235,#090f20 68%);box-shadow:0 0 36px #ec345655,0 28px 90px #000d;font-family:system-ui,Arial,sans-serif}
+.wired-shield-kicker{font-size:13px;letter-spacing:.14em;font-weight:900;color:#ff9fac}
+.wired-shield-emblem{display:grid;place-items:center;margin:24px auto 12px;height:78px;width:78px;border:3px solid #ff6075;border-radius:25px;color:#fff;font-size:46px;font-weight:900;background:#6a182b;box-shadow:0 0 32px #fb314b88}
+.wired-shield-panel h2{font-size:clamp(27px,5vw,43px);margin:14px 0;color:#fff;letter-spacing:.07em;text-shadow:0 0 23px #ef405888}
+.wired-shield-panel p{font-size:clamp(17px,2.6vw,23px);line-height:1.5;margin:10px auto;max-width:580px}
+.wired-shield-panel .wired-shield-note{font-size:14px;color:#aec6d7;margin:16px auto 24px}
+#wired-shield-continue{cursor:pointer;border:1px solid #ff8596;background:linear-gradient(135deg,#db2e48,#912139);color:#fff;padding:15px 32px;border-radius:12px;font-size:16px;font-weight:900;box-shadow:0 0 20px #f14d6170}
+#wired-shield-continue:focus-visible{outline:3px solid #fff;outline-offset:4px}
+@media (prefers-reduced-motion:reduce){.wired-shield-announcement{backdrop-filter:none}}

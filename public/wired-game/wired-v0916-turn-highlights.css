@@ -1,0 +1,73 @@
+/* WIRED v0.91.6 — turn visibility / tied-leader recognition.
+   Applies to BOTH Classic and Sci-Fi; no changes to original card art. */
+:root{--wired-turn-yellow:#ffdd3b}
+/* Player hand ONLY: avoid highlighting discard, controls or Moves Left. */
+.handbar.is-human-turn .hand-content{
+ position:relative;border-radius:12px;
+ outline:3px solid #ffdd3b!important;outline-offset:-3px;
+ box-shadow:0 0 0 1px #fff6a766,0 0 16px #ffd52299,
+   inset 0 0 17px #ffd63f25!important;
+ transition:box-shadow .25s ease; /* yellow outline applies instantly */
+}
+/* Current AI yellow lives on the RIGHT-SIDE summary tile only. */
+#gallery-scoreboard .gallery-summary.is-current-ai{
+ outline:3px solid #ffe359!important;outline-offset:-3px!important;
+ box-shadow:0 0 6px #ffe359e0,0 0 18px #ffd63398,
+  inset 0 0 20px #ffcc2620!important;
+}
+/* Prismatic first-place border: ALL tied leaders, not just a sole leader. */
+#gallery-scoreboard .gallery-summary.gallery-leader,
+#gallery-featured.is-score-leader,
+#gallery-thumbnails .gallery-thumbnail.gallery-leader{
+ position:relative;isolation:isolate;
+}
+#gallery-scoreboard .gallery-summary.gallery-leader::before,
+#gallery-featured.is-score-leader::before,
+#gallery-thumbnails .gallery-thumbnail.gallery-leader::before{
+ content:"";position:absolute;inset:0;z-index:7;pointer-events:none;
+ border-radius:inherit;padding:3px;box-sizing:border-box;
+ background:conic-gradient(from 25deg,#6de9ff,#bd7dff,#ff79cc,#ffde60,#78ffae,#66aaff,#6de9ff);
+ -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+ -webkit-mask-composite:xor;
+ mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude;
+ animation:wired-v0916-rainbow 5s linear infinite;
+}
+/* Keep the existing full-height player-border effect even under TRON Lite. */
+html[data-wired-style="scifi"] .player-board.prismatic-leader::after{
+ content:""!important;animation:wired-v0916-rainbow 5s linear infinite!important;
+ border-image:none!important;
+}
+@keyframes wired-v0916-rainbow{
+ 0%{filter:hue-rotate(0deg) brightness(1)}
+ 50%{filter:hue-rotate(140deg) brightness(1.15)}
+ 100%{filter:hue-rotate(360deg) brightness(1)}
+}
+@media(prefers-reduced-motion:reduce){
+ #gallery-scoreboard .gallery-summary.gallery-leader::before,
+ #gallery-featured.is-score-leader::before,
+ #gallery-thumbnails .gallery-thumbnail.gallery-leader::before,
+ html[data-wired-style="scifi"] .player-board.prismatic-leader::after{animation:none!important}
+}
+/* Solo: keep existing original gameplay script untouched. */
+body.wired-v0916-human-turn #hand{
+ border-radius:12px;outline:3px solid #ffdd3b!important;outline-offset:-3px;
+ box-shadow:0 0 15px #ffe25698,inset 0 0 13px #ffdc4134!important;
+}
+body:not(.wired-v0916-human-turn) #hand{outline:none}
+#score1.wired-v0916-ai-turn{
+ outline:3px solid #ffde38!important;outline-offset:0;
+ box-shadow:0 0 13px #ffda44bd,inset 0 0 13px #ffe75927!important;
+}
+#score0.wired-v0916-solo-leader,#score1.wired-v0916-solo-leader{
+ position:relative;isolation:isolate;
+}
+#score0.wired-v0916-solo-leader::after,#score1.wired-v0916-solo-leader::after{
+ content:"";position:absolute;inset:0;z-index:10;pointer-events:none;
+ border-radius:inherit;padding:3px;box-sizing:border-box;
+ background:conic-gradient(from 10deg,#81ecff,#b987ff,#ff79ca,#ffe76a,#8affc2,#7eafff,#81ecff);
+ -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+ -webkit-mask-composite:xor;
+ mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude;
+ animation:wired-v0916-rainbow 5s linear infinite;
+}
+@media(prefers-reduced-motion:reduce){#score0.wired-v0916-solo-leader::after,#score1.wired-v0916-solo-leader::after{animation:none}}

@@ -1,0 +1,14 @@
+/* Hotfix 56d: engraved optical glass, independent of gameplay and motion. */
+html[data-wired-page][data-wired-style="astral"]:is(html,#hf56d0):is(html,#hf56d1):is(html,#hf56d2):is(html,#hf56d3):is(html,#hf56d4):is(html,#hf56d5):is(html,#hf56d6):is(html,#hf56d7):is(html,#hf56d8){--hf56d-corners:url("assets/ui/materials/hf56d-corner-0.svg"), url("assets/ui/materials/hf56d-corner-1.svg"), url("assets/ui/materials/hf56d-corner-2.svg"), url("assets/ui/materials/hf56d-corner-3.svg");--hf56d-glass:url("assets/ui/materials/hf56d-optical-glass.webp");--hf56d-light-top:url("assets/ui/materials/hf56d-bevel-light.svg");--hf56d-light-bottom:url("assets/ui/materials/hf56d-bevel-light-bottom.svg");--hf56d-rim:inset 0 0 0 1px #e9fcffdf,inset 0 0 0 3px #74cbf899,inset 0 0 0 5px #102d4a,inset 0 0 0 6px #d4f4ff5c,inset 0 0 28px #35baff2e,0 0 8px #35baff66;}
+html[data-wired-page][data-wired-style="astral"]:is(html,#hf56d0):is(html,#hf56d1):is(html,#hf56d2):is(html,#hf56d3):is(html,#hf56d4):is(html,#hf56d5):is(html,#hf56d6):is(html,#hf56d7):is(html,#hf56d8) :is(.battle-zone,.gallery-feature-network,.network-body,.inspect-network,.network){
+ background-image:var(--hf56d-corners),var(--hf56d-light-top),var(--hf56d-light-bottom),url("assets/ui/materials/hf56d-engraved-dial.svg"),var(--hf56d-glass)!important;
+ background-position:left top,right top,left bottom,right bottom,center top,center bottom,center,center!important;
+ background-size:clamp(48px,8vw,136px),clamp(48px,8vw,136px),clamp(48px,8vw,136px),clamp(48px,8vw,136px),100% clamp(18px,4vh,42px),100% clamp(18px,4vh,42px),contain,cover!important;
+ background-repeat:no-repeat!important;box-shadow:var(--hf56d-rim)!important;border-color:#c8f0ff!important;
+}
+html[data-wired-page][data-wired-style="astral"]:is(html,#hf56d0):is(html,#hf56d1):is(html,#hf56d2):is(html,#hf56d3):is(html,#hf56d4):is(html,#hf56d5):is(html,#hf56d6):is(html,#hf56d7):is(html,#hf56d8) :is(.class-dock,.gallery-feature-bottom,.classpanel,.slot-wrap){
+ background-image:var(--hf56d-corners),var(--hf56d-light-top),var(--hf56d-light-bottom),linear-gradient(100deg,#081e3c44,#153e5944 50%,#081e3c44),var(--hf56d-glass)!important;
+ background-position:left top,right top,left bottom,right bottom,center top,center bottom,center,center!important;
+ background-size:clamp(20px,4vw,58px),clamp(20px,4vw,58px),clamp(20px,4vw,58px),clamp(20px,4vw,58px),100% 18px,100% 18px,cover,cover!important;
+ background-repeat:no-repeat!important;box-shadow:var(--hf56d-rim)!important;border-color:#c8f0ff!important;
+}

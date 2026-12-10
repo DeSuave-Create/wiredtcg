@@ -1,0 +1,73 @@
+/* HF28: the original artwork and horizontal attack cards remain intact.
+ * No miniature icons, labels, filled overlays or continuous animation. */
+.wired-attack-effects,.wired-attack-effects *{pointer-events:none!important;animation:none!important;transition:none!important;fill:none!important;stroke-linecap:round;stroke-linejoin:round}
+.wired-attack-effects .wired-attack-hacked{stroke:#ff1744!important;color:#ff1744}
+.wired-attack-effects .wired-attack-outage{stroke:#a4afb9!important;color:#a4afb9}
+.wired-attack-effects .wired-attack-newhire{stroke:#436bff!important;color:#436bff}
+.wired-attack-effects .wired-attack-rim{stroke-width:2.3px!important;filter:drop-shadow(0 0 2px currentColor)!important;opacity:.95}
+.wired-attack-effects .wired-attack-edge{stroke-width:1.55px!important;opacity:.86;filter:none!important}
+.wired-attack-theme{display:none}
+html:not([data-wired-style]) .wired-attack-theme-classic,html[data-wired-style="classic"] .wired-attack-theme-classic,html[data-wired-style="scifi"] .wired-attack-theme-scifi,html[data-wired-style="tron"] .wired-attack-theme-tron,html[data-wired-style="space"] .wired-attack-theme-space,html[data-wired-style="fantasy"] .wired-attack-theme-fantasy,html[data-wired-style="astral"] .wired-attack-theme-astral{display:inline}
+/* HF29: dim only equipment art, leaving all original horizontal attack cards and themed rims colored. */
+[data-wired-offline="true"] .wired-attack-art{filter:grayscale(1) brightness(.72)!important}
+/* Suppress the generic status rim under the segmented rim, not the target hit area. */
+html[data-wired-style] [data-wired-debuffs] .wired-attack-base-frame{stroke:transparent!important;filter:none!important;fill:#14202a!important}
+html:not([data-wired-style]) [data-wired-debuffs] .wired-attack-base-frame{stroke:transparent!important;filter:none!important;fill:#14202a!important}
+/* Selection affordances remain visible independently from the attack treatment. */
+[data-wired-debuffs].target .wired-attack-base-frame,[data-wired-debuffs].drag-target .wired-attack-base-frame{stroke:#ffe17a!important;stroke-width:3px!important}
+/* Style-specific materials, restrained for legibility. */
+html[data-wired-style="classic"] .wired-attack-edge{stroke-linecap:square}
+html[data-wired-style="scifi"] .wired-attack-edge{filter:drop-shadow(0 0 1.5px currentColor)!important}
+html[data-wired-style="tron"] .wired-attack-rim{stroke-width:2.6px!important}
+html[data-wired-style="space"] .wired-attack-edge{stroke-linecap:square;stroke-width:2px!important}
+html[data-wired-style="fantasy"] .wired-attack-edge{stroke-width:1.8px!important}
+html[data-wired-style="astral"] .wired-attack-edge{filter:drop-shadow(0 0 2px currentColor)!important}
+@media(prefers-reduced-motion:reduce){.wired-attack-effects *{filter:none!important}}
+html[data-wired-motion="reduced"] .wired-attack-effects *{filter:none!important}
+
+/* A shutdown uses a restrained steel rim, not an energized neon glow. */
+.wired-attack-effects .wired-attack-rim.wired-attack-outage{filter:none!important}
+
+/* HF31: edge-only effects, no filled overlay and no additional icon or label. */
+.wired-attack-effects .wired-fx-stream{stroke:#ff003c!important;stroke-width:3px!important;stroke-linecap:square;opacity:.34;filter:none!important}
+.wired-attack-effects .wired-fx-particles{stroke:#ff365c!important;stroke-width:1.7px!important;stroke-linecap:square;opacity:.65}
+.wired-attack-effects .wired-attack-edge.wired-attack-outage{opacity:0}
+.wired-attack-effects .wired-fx-hazard-base{stroke:#151515!important;stroke-width:6px!important;stroke-linecap:butt}
+.wired-attack-effects .wired-fx-hazard-stripe{stroke:#ffbf19!important;stroke-width:3.1px!important;stroke-linecap:butt}
+.wired-attack-effects .wired-fx-crash-band{stroke:#1227dd!important;stroke-width:5px!important;stroke-linecap:butt;opacity:.85}
+.wired-attack-effects .wired-fx-diagnostic{stroke:#dce7ff!important;stroke-width:.85px!important;stroke-linecap:square;opacity:.9}
+html[data-wired-style="tron"] .wired-fx-stream{stroke-width:2px!important;opacity:.52}
+html[data-wired-style="fantasy"] .wired-fx-stream{stroke-linecap:round;stroke-width:4px!important;opacity:.3}
+html[data-wired-style="astral"] .wired-fx-diagnostic{stroke-linecap:round;stroke-width:1.8px!important}
+
+/* HF45: style-specific materials; static for the approved smooth movement baseline. */
+.wired-attack-theme-classic .wired-fx-stream{stroke-width:5px!important;opacity:.58}
+.wired-attack-theme-scifi .wired-fx-stream{stroke-width:3px!important;opacity:.72}
+.wired-attack-theme-scifi .wired-fx-particles{stroke-width:2px!important;opacity:.9}
+.wired-attack-theme-tron .wired-fx-stream{stroke-width:2.6px!important;opacity:.88}
+.wired-attack-theme-tron .wired-fx-hazard-base{stroke:#695017!important;stroke-width:5px!important}
+.wired-attack-theme-tron .wired-fx-hazard-stripe{stroke:#ffe34c!important;stroke-width:2.6px!important}
+.wired-attack-theme-space .wired-fx-stream{stroke-width:2.8px!important;opacity:.82}
+.wired-attack-theme-space .wired-fx-hazard-base{stroke:#626a73!important;stroke-width:7px!important}
+.wired-attack-theme-space .wired-fx-hazard-stripe{stroke:#ffc746!important}
+.wired-attack-theme-fantasy .wired-fx-stream{stroke:#da2548!important;stroke-width:4px!important;opacity:.78}
+.wired-attack-theme-fantasy .wired-fx-hazard-base{stroke:#59411c!important;stroke-width:4px!important}
+.wired-attack-theme-fantasy .wired-fx-hazard-stripe{stroke:#ffd079!important;stroke-width:2px!important}
+.wired-attack-theme-fantasy .wired-fx-crash-band{stroke:#2051d3!important;stroke-width:3px!important}
+.wired-attack-theme-fantasy .wired-fx-diagnostic{stroke:#9ee4ff!important;stroke-width:1.5px!important}
+.wired-attack-theme-astral .wired-fx-stream{stroke:#ff426d!important;stroke-width:3.5px!important;opacity:.88}
+.wired-attack-theme-astral .wired-fx-hazard-base{stroke:#8e6d34!important;stroke-width:3px!important}
+.wired-attack-theme-astral .wired-fx-hazard-stripe{stroke:#ffe7a0!important;stroke-width:2.4px!important}
+.wired-attack-theme-astral .wired-fx-crash-band{stroke:#4673ff!important;stroke-width:2.4px!important}
+.wired-attack-theme-astral .wired-fx-diagnostic{stroke:#bce8ff!important;stroke-width:1.6px!important}
+/* Protected pair overlay is attached to existing slots, never affects their sizing. */
+html{--wired-pair-color:#70bd46;--wired-pair-bg:#132a1b;--wired-pair-radius:3px}
+html[data-wired-style="scifi"]{--wired-pair-color:#62e8ff;--wired-pair-bg:#102c42;--wired-pair-radius:4px}
+html[data-wired-style="tron"]{--wired-pair-color:#28f5ff;--wired-pair-bg:#071c28;--wired-pair-radius:0px}
+html[data-wired-style="space"]{--wired-pair-color:#9bd9ff;--wired-pair-bg:#233245;--wired-pair-radius:2px}
+html[data-wired-style="fantasy"]{--wired-pair-color:#f4d084;--wired-pair-bg:#372516;--wired-pair-radius:7px}
+html[data-wired-style="astral"]{--wired-pair-color:#b5e2ff;--wired-pair-bg:#292448;--wired-pair-radius:9px}
+[data-wired-protected-pair="true"]{position:relative;isolation:isolate}
+[data-wired-protected-pair="true"]::before{content:"";position:absolute;inset:1px;z-index:2;border:2px solid var(--wired-pair-color);border-radius:var(--wired-pair-radius);box-shadow:inset 0 0 5px var(--wired-pair-color);pointer-events:none}
+[data-wired-protected-pair="true"]::after{content:"";position:absolute;right:2px;top:2px;width:clamp(11px,22%,19px);aspect-ratio:1;z-index:3;border:1px solid var(--wired-pair-color);border-radius:var(--wired-pair-radius);background:var(--wired-pair-bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 10V7a5 5 0 0 1 10 0v3M6 10h12v10H6zM12 14v3' fill='none' stroke='%23fff' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E") center/84% no-repeat;pointer-events:none}
+.wired-pair-mini{display:inline-flex;flex:0 1 auto;min-width:0;align-items:center;justify-content:center}

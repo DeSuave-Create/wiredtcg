@@ -1,0 +1,76 @@
+/* HF56j — Astral refinement pass:
+   - thinner / calmer astral edge treatment
+   - lower saturation
+   - cloudless classification panels
+   - matching player-name / BTC header treatment
+   - centered AI classification contents */
+html[data-wired-page][data-wired-style="astral"]:is(html,#hf56j0):is(html,#hf56j1):is(html,#hf56j2):is(html,#hf56j3):is(html,#hf56j4):is(html,#hf56j5):is(html,#hf56j6):is(html,#hf56j7):is(html,#hf56j8):is(html,#hf56j9):is(html,#hf56j10):is(html,#hf56j11) :is(.battle-zone,.gallery-feature-network,.network-body,.inspect-network,.inspect-player-network,.network-svg,.network){
+  background-color:#071326!important;
+  background-image:url("assets/ui/materials/hf56j-approved-battlefield.webp")!important;
+  background-size:96.25% 96.25%!important;
+  background-position:center!important;
+  background-repeat:no-repeat!important;
+}
+html[data-wired-page][data-wired-style="astral"]:is(html,#hf56j0):is(html,#hf56j1):is(html,#hf56j2):is(html,#hf56j3):is(html,#hf56j4):is(html,#hf56j5):is(html,#hf56j6):is(html,#hf56j7):is(html,#hf56j8):is(html,#hf56j9):is(html,#hf56j10):is(html,#hf56j11) :is(.class-dock,.gallery-feature-bottom,.classpanel,.slot-wrap,#inspect-player-classes,.inspect-foe-class){
+  background-color:#071326!important;
+  background-image:url("assets/ui/materials/hf56j-classification.webp")!important;
+  background-size:97.25% 90%!important;
+  background-position:center!important;
+  background-repeat:no-repeat!important;
+}
+html[data-wired-page][data-wired-style="astral"]:is(html,#hf56j0):is(html,#hf56j1):is(html,#hf56j2):is(html,#hf56j3):is(html,#hf56j4):is(html,#hf56j5):is(html,#hf56j6):is(html,#hf56j7):is(html,#hf56j8):is(html,#hf56j9):is(html,#hf56j10):is(html,#hf56j11) :is(.hand-content,.hand-row,.lan-hand-row){
+  background-color:#071326!important;
+  background-image:url("assets/ui/materials/hf56j-hand.webp")!important;
+  background-size:97.5% 93.5%!important;
+  background-position:center!important;
+  background-repeat:no-repeat!important;
+}
+html[data-wired-page][data-wired-style="astral"]:is(html,#hf56j0):is(html,#hf56j1):is(html,#hf56j2):is(html,#hf56j3):is(html,#hf56j4):is(html,#hf56j5):is(html,#hf56j6):is(html,#hf56j7):is(html,#hf56j8):is(html,#hf56j9):is(html,#hf56j10):is(html,#hf56j11) :is(.gallery-summary,.ai-board){
+  background-color:#071326!important;
+  background-image:url("assets/ui/materials/hf56j-opponent.webp")!important;
+  background-size:96.5% 96.5%!important;
+  background-position:center!important;
+  background-repeat:no-repeat!important;
+}
+html[data-wired-page][data-wired-style="astral"]:is(html,#hf56j0):is(html,#hf56j1):is(html,#hf56j2):is(html,#hf56j3):is(html,#hf56j4):is(html,#hf56j5):is(html,#hf56j6):is(html,#hf56j7):is(html,#hf56j8):is(html,#hf56j9):is(html,#hf56j10):is(html,#hf56j11) :is(.gallery-thumbnail){
+  background-color:#071326!important;
+  background-image:url("assets/ui/materials/hf56j-miniature.webp")!important;
+  background-size:96.5% 96.5%!important;
+  background-position:center!important;
+  background-repeat:no-repeat!important;
+}
+html[data-wired-page][data-wired-style="astral"]:is(html,#hf56j0):is(html,#hf56j1):is(html,#hf56j2):is(html,#hf56j3):is(html,#hf56j4):is(html,#hf56j5):is(html,#hf56j6):is(html,#hf56j7):is(html,#hf56j8):is(html,#hf56j9):is(html,#hf56j10):is(html,#hf56j11) :is(.board-head,.gallery-feature-head,.gallery-summary-head,.gallery-thumb-head,.ai-head){
+  background-color:#0a1730!important;
+  background-image:url("assets/ui/materials/hf56j-board-head.webp"),linear-gradient(105deg,#0d1b37 0%,#0e2241 55%,#09162c 100%)!important;
+  background-size:100% 100%,cover!important;
+  background-position:center!important;
+  background-repeat:no-repeat!important;
+  border-bottom-color:#b7dfff55!important;
+  box-shadow:inset 0 1px 0 #cbe9ff66,inset 0 -1px 0 #67a9ff2a!important;
+}
+html[data-wired-page][data-wired-style="astral"]:is(html,#hf56j0):is(html,#hf56j1):is(html,#hf56j2):is(html,#hf56j3):is(html,#hf56j4):is(html,#hf56j5):is(html,#hf56j6):is(html,#hf56j7):is(html,#hf56j8):is(html,#hf56j9):is(html,#hf56j10):is(html,#hf56j11) :is(.board-head>.score,.ai-head>.score,.gallery-feature-head>b,.gallery-summary-head>b,.gallery-thumb-head>b,#score0 .big,#score1 .big,#myScore,#enemyScore){
+  text-shadow:0 1px 2px #000,0 0 6px #f7931a2a!important;
+}
+html[data-wired-page][data-wired-style="astral"]:is(html,#hf56j0):is(html,#hf56j1):is(html,#hf56j2):is(html,#hf56j3):is(html,#hf56j4):is(html,#hf56j5):is(html,#hf56j6):is(html,#hf56j7):is(html,#hf56j8):is(html,#hf56j9):is(html,#hf56j10):is(html,#hf56j11) :is(.class-dock .ffa-class-section,.gallery-feature-bottom .gallery-class-section,.gallery-feature-network .battle-svg,.battle-zone .battle-svg,.hand-content #handcards,.gallery-thumb-network,.gallery-summary-classes){
+  background-color:transparent!important;
+  background-image:none!important;
+}
+html[data-wired-page][data-wired-style="astral"]:is(html,#hf56j0):is(html,#hf56j1):is(html,#hf56j2):is(html,#hf56j3):is(html,#hf56j4):is(html,#hf56j5):is(html,#hf56j6):is(html,#hf56j7):is(html,#hf56j8):is(html,#hf56j9):is(html,#hf56j10):is(html,#hf56j11) :is(.battle-zone,.gallery-feature-network,.network-body,.inspect-network,.inspect-player-network,.network-svg,.network,.class-dock,.gallery-feature-bottom,.classpanel,.slot-wrap,#inspect-player-classes,.inspect-foe-class,.hand-content,.hand-row,.lan-hand-row,.gallery-summary,.gallery-thumbnail,.ai-board):not(.drop-target,.is-current-ai,.gallery-leader,.gallery-active){
+  box-shadow:inset 0 0 0 1px #b6dcff55,0 0 5px #2d7fff2a!important;
+}
+html[data-wired-page][data-wired-style="astral"]:is(html,#hf56j0):is(html,#hf56j1):is(html,#hf56j2):is(html,#hf56j3):is(html,#hf56j4):is(html,#hf56j5):is(html,#hf56j6):is(html,#hf56j7):is(html,#hf56j8):is(html,#hf56j9):is(html,#hf56j10):is(html,#hf56j11) #gallery-scoreboard .gallery-summary-classes,
+html[data-wired-page][data-wired-style="astral"]:is(html,#hf56j0):is(html,#hf56j1):is(html,#hf56j2):is(html,#hf56j3):is(html,#hf56j4):is(html,#hf56j5):is(html,#hf56j6):is(html,#hf56j7):is(html,#hf56j8):is(html,#hf56j9):is(html,#hf56j10):is(html,#hf56j11) .gallery-summary .gallery-summary-classes{
+  justify-content:center!important;
+  padding-right:0!important;
+  padding-left:0!important;
+  gap:clamp(2px,.25vw,6px)!important;
+}
+html[data-wired-page][data-wired-style="astral"]:is(html,#hf56j0):is(html,#hf56j1):is(html,#hf56j2):is(html,#hf56j3):is(html,#hf56j4):is(html,#hf56j5):is(html,#hf56j6):is(html,#hf56j7):is(html,#hf56j8):is(html,#hf56j9):is(html,#hf56j10):is(html,#hf56j11) :is(.gallery-class-section,.ffa-class-section,.slot-wrap){
+  align-items:center!important;
+  text-align:center!important;
+}
+@media(min-aspect-ratio: 21/9){
+html[data-wired-page][data-wired-style="astral"]:is(html,#hf56j0):is(html,#hf56j1):is(html,#hf56j2):is(html,#hf56j3):is(html,#hf56j4):is(html,#hf56j5):is(html,#hf56j6):is(html,#hf56j7):is(html,#hf56j8):is(html,#hf56j9):is(html,#hf56j10):is(html,#hf56j11) :is(.class-dock,.gallery-feature-bottom,.classpanel,.slot-wrap,#inspect-player-classes,.inspect-foe-class){
+  background-image:url("assets/ui/materials/hf56j-classification-wide.webp")!important;
+}
+}

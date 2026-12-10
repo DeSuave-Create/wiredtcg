@@ -1,0 +1,23 @@
+/* v0.99.39: explicit Classic button outlines; no pseudo-layer dependency. */
+html[data-wired-style="classic"][data-wired-style] body:has(.shell) #wired-v0985-mode-selection .mode {position:relative!important;clip-path:none!important;border:2px solid var(--mode-color)!important;border-radius:9px!important;background:linear-gradient(145deg,color-mix(in srgb,var(--mode-color) 13%,#12252b),#091820)!important;box-shadow:inset 0 0 18px #0003!important;box-sizing:border-box;}
+html[data-wired-style="classic"][data-wired-style] body:has(.shell) #wired-v0985-mode-selection .mode::before {display:none!important;}
+html[data-wired-style="classic"][data-wired-style] body:has(.shell) #wired-v0985-mode-selection .mode:is([aria-pressed=true],:focus-visible) {border:4px solid var(--mode-color)!important;box-shadow:0 0 13px color-mix(in srgb,var(--mode-color) 65%,transparent),inset 0 0 18px color-mix(in srgb,var(--mode-color) 20%,transparent)!important;outline-offset:3px!important;}
+html[data-wired-style="classic"][data-wired-style] body:has(.shell) #wired-v0985-mode-selection .mode:focus-visible {outline:2px solid #fff!important;}
+#botnet-defeat[data-boss-style]:not([data-boss-style="classic"]) {isolation:isolate;background:radial-gradient(ellipse at 50% 38%,var(--boss-bg),#07111d 75%)!important;border-color:var(--boss-color)!important;}
+#botnet-defeat[data-boss-style]:not([data-boss-style="classic"]) .botnet-heads {width:min(680px,95%)!important;height:clamp(95px,20vh,210px)!important;background-image:var(--boss-art)!important;background-position:center!important;background-repeat:no-repeat!important;background-size:contain!important;filter:drop-shadow(0 0 12px var(--boss-color));animation:var(--boss-motion) 2.4s ease-in-out infinite;}
+#botnet-defeat[data-boss-style]:not([data-boss-style="classic"]) .botnet-laugh-text {font-family:var(--boss-font)!important;color:var(--boss-color)!important;text-shadow:0 0 14px var(--boss-color)!important;letter-spacing:.1em;}
+#botnet-defeat[data-boss-style]:not([data-boss-style="classic"]) .botnet-lightning {background:radial-gradient(ellipse at 50% 38%,var(--boss-bg),transparent 65%)!important;animation:boss-aura 2.4s ease-in-out infinite;}
+#botnet-defeat[data-boss-style]:not([data-boss-style="classic"]) .botnet-subtitle{color:#eef6ff!important;text-align:center;}
+#botnet-defeat.is-still * {animation:none!important;}
+@keyframes boss-mech{0%,100%{transform:translateY(0)}45%{transform:translateY(-3px) scale(1.025)}55%{transform:translateY(1px)}}
+@keyframes boss-glitch{0%,90%,100%{transform:translateX(0)}92%{transform:translateX(4px) skewX(2deg)}95%{transform:translateX(-3px) skewX(-2deg)}}
+@keyframes boss-command{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+@keyframes boss-magic{0%,100%{transform:translateY(0) rotate(-.5deg)}50%{transform:translateY(-4px) rotate(.5deg)}}
+@keyframes boss-crystal{0%,100%{transform:translateY(0);opacity:.92}50%{transform:translateY(-4px) scale(1.02);opacity:1}}
+@keyframes boss-aura{0%,100%{opacity:.45}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){#botnet-defeat[data-boss-style] *{animation:none!important;transform:none!important;}}
+#botnet-defeat[data-boss-style="scifi"]{--boss-color:#76eaff;--boss-bg:#16455c;--boss-font:Trebuchet MS,sans-serif;--boss-motion:boss-mech;--boss-art:url("assets/animations/boss-scifi.webp");}
+#botnet-defeat[data-boss-style="tron"]{--boss-color:#00eaff;--boss-bg:#25326b;--boss-font:monospace;--boss-motion:boss-glitch;--boss-art:url("assets/animations/boss-tron.webp");}
+#botnet-defeat[data-boss-style="space"]{--boss-color:#ffbf65;--boss-bg:#593528;--boss-font:Impact,sans-serif;--boss-motion:boss-command;--boss-art:url("assets/animations/boss-space.webp");}
+#botnet-defeat[data-boss-style="fantasy"]{--boss-color:#d7a3ff;--boss-bg:#43245e;--boss-font:Georgia,serif;--boss-motion:boss-magic;--boss-art:url("assets/animations/boss-fantasy.webp");}
+#botnet-defeat[data-boss-style="astral"]{--boss-color:#efbfff;--boss-bg:#3b476d;--boss-font:Georgia,serif;--boss-motion:boss-crystal;--boss-art:url("assets/animations/boss-astral.webp");}

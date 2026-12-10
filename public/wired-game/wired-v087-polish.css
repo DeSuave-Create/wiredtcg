@@ -1,0 +1,51 @@
+/* WIRED v0.87 — shared event/audio polish; presentation-only. */
+#fx-sound-toggle{display:inline-flex;align-items:center;justify-content:center;
+ min-height:29px;padding:6px 11px;border:1px solid #58aaba;border-radius:9px;
+ background:linear-gradient(125deg,#073349,#092538);color:#d3f6ff;
+ font-size:11px;letter-spacing:.04em;font-weight:850;white-space:nowrap;
+ transition:filter .15s,border-color .15s,box-shadow .15s}
+#fx-sound-toggle:hover,#fx-sound-toggle:focus-visible{border-color:#8cf4e4;box-shadow:0 0 10px #19e7e03e;outline-offset:2px}
+#fx-sound-toggle[aria-pressed=false]{color:#9eb1bf;opacity:.83;border-color:#647687;background:#112436}
+/* Ambient tracer instead of flying duplicate card images (prevents card snapping). */
+.fx-v087-beam{position:fixed;height:3px;transform-origin:0 50%;
+ border-radius:99px;pointer-events:none;
+ background:linear-gradient(90deg,transparent,var(--fx-color),#eafffc,var(--fx-color),transparent);
+ box-shadow:0 0 9px var(--fx-color),0 0 17px var(--fx-color);
+ animation:wired-v087-trace .57s ease-in-out both}
+@keyframes wired-v087-trace{0%{opacity:0;clip-path:inset(0 100% 0 0)}17%{opacity:1}48%{clip-path:inset(0 0 0 0);opacity:.95}100%{opacity:0;clip-path:inset(0 0 0 80%)}}
+#event-modal[open]>.modal-card,#auditmodal[open]>.audit-header,#huntermodal[open]>.audit-header{animation:wired-v087-dialog-enter .3s cubic-bezier(.16,.8,.2,1) both}
+@keyframes wired-v087-dialog-enter{from{opacity:.2;translate:0 10px}to{opacity:1;translate:0 0}}
+#event-modal .event-action:focus-visible,
+#auditmodal .audit-buttons>button:focus-visible,#huntermodal .hunter-buttons>button:focus-visible{outline:3px solid #ffdc69!important;outline-offset:3px}
+#event-modal .event-card-choice:hover:not(:disabled),
+#auditmodal .audit-choices button:hover:not(:disabled),
+#huntermodal .hunter-replace-options button:hover:not(:disabled){filter:brightness(1.13);box-shadow:0 0 17px #43bffb66}
+#event-modal .event-action:not(:disabled):active,
+#auditmodal .audit-buttons>button:not(:disabled):active,
+#huntermodal .hunter-buttons>button:not(:disabled):active{transform:scale(.987)}
+#event-modal[data-theme="audit"] .event-visual{box-shadow:inset 0 0 20px #ff4e6638,0 0 11px #ff4e6622}
+#event-modal[data-theme="hunter"] .event-visual{box-shadow:inset 0 0 20px #338df63d,0 0 11px #338df629}
+#event-modal[open] .event-art img{animation:wired-v087-art-enter .42s ease-out both}
+@keyframes wired-v087-art-enter{from{opacity:.15;scale:.85;rotate:-5deg}to{opacity:1;scale:1;rotate:0}}
+#wired-v087-outcome{position:fixed;z-index:16060;pointer-events:none;top:12%;left:50%;transform:translateX(-50%);
+ display:flex;flex-direction:column;align-items:center;gap:3px;padding:11px 22px;
+ width:max-content;max-width:min(85vw,580px);border:1px solid #54e3bc;border-radius:12px;
+ background:linear-gradient(125deg,#0a3f3edb,#082333ee);box-shadow:0 10px 28px #000a,0 0 18px #36ebad58;text-align:center}
+#wired-v087-outcome[hidden]{display:none!important}
+#wired-v087-outcome[data-theme="audit"]{border-color:#ff6377;background:linear-gradient(110deg,#641c35ed,#271426ed);box-shadow:0 10px 28px #000a,0 0 18px #fc4a7460}
+#wired-v087-outcome[data-theme="hunter"]{border-color:#5db7ff;background:linear-gradient(110deg,#173d73ed,#081c36ed);box-shadow:0 10px 28px #000a,0 0 18px #4ca3fb60}
+#wired-v087-outcome strong{color:#fff;font:900 clamp(15px,1.5vw,22px) Segoe UI,system-ui,sans-serif;letter-spacing:.075em}
+#wired-v087-outcome span{color:#e0f6ff;font:600 12px/1.4 Segoe UI,system-ui,sans-serif;max-width:100%;overflow-wrap:anywhere}
+#wired-v087-outcome.wired-v087-enter{animation:wired-v087-toast 1.9s ease-out both}
+@keyframes wired-v087-toast{0%{opacity:0;translate:0 -8px}16%{opacity:1;translate:0 0}78%{opacity:1}100%{opacity:0;translate:0 -6px}}
+#opponents-area .fx-score-pop .gallery-summary-head b,
+#player-board .fx-score-pop .score{animation:wired-v087-btc-pop .55s ease-out both}
+@keyframes wired-v087-btc-pop{30%{color:#ffd47f;text-shadow:0 0 12px #ffad3f;scale:1.1}100%{color:inherit;scale:1}}
+@media(max-width:1200px){#fx-sound-toggle{padding:5px 7px;font-size:9px;min-height:25px}}
+@media(prefers-reduced-motion:reduce){
+ .fx-v087-beam{display:none!important}
+ #event-modal[open]>.modal-card,#auditmodal[open]>.audit-header,#huntermodal[open]>.audit-header,
+ #event-modal[open] .event-art img,#wired-v087-outcome.wired-v087-enter,
+ #opponents-area .fx-score-pop .gallery-summary-head b,#player-board .fx-score-pop .score{animation:none!important}
+ #event-modal .event-action,#fx-sound-toggle{transition:none!important}
+}

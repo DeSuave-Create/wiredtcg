@@ -1,0 +1,132 @@
+/* WIRED TCG v0.99.46 — Hotfix 56u
+   Tron refresh based on user-approved neon orange/cyan battlefield concept. */
+html[data-wired-style="tron"]{
+  --u-bg:#030913;
+  --u-bg-2:#071423;
+  --u-cyan:#d9fbff;
+  --u-cyan-soft:#73f2ff;
+  --u-orange:#ff9c18;
+  --u-orange-soft:#ffb347;
+  --u-line:#86f4ff;
+  --u-shadow:0 0 18px rgba(80,240,255,.22), inset 0 0 0 1px rgba(217,251,255,.24);
+  --u-shadow-orange:0 0 18px rgba(255,156,24,.28), inset 0 0 0 1px rgba(255,176,70,.22);
+}
+html[data-wired-style="tron"] body{
+  background:
+    radial-gradient(circle at 50% -10%, rgba(255,158,28,.14), transparent 28%),
+    radial-gradient(circle at 50% 110%, rgba(84,238,255,.10), transparent 30%),
+    linear-gradient(180deg,#030913 0%,#05101b 42%,#02070d 100%)!important;
+  color:#effcff;
+}
+html[data-wired-style="tron"] :is(.top,.topbar,body>header,.shell>.head,.shell .head,#wired-v0911-style-choice .panehead,.board-head,.board-sub,.gallery-feature-head,.gallery-summary-head,.gallery-thumb-head,.network-heading,.handbar .panehead,.ai-head,.hf49-company-name,.hf49-info h3,#hand-title,.hand-title){
+  background:
+    linear-gradient(180deg,rgba(2,8,15,.76),rgba(2,8,15,.42)),
+    url("assets/ui/materials/hf56u-tron-header.webp") center/cover no-repeat!important;
+  border-color:rgba(217,251,255,.52)!important;
+  box-shadow:0 0 22px rgba(84,238,255,.16), inset 0 0 0 1px rgba(255,166,44,.18)!important;
+}
+html[data-wired-style="tron"] :is(.player-board,.neutral,.opponents-area,.handbar,.gallery-featured,.gallery-thumbnail,.gallery-summary,.ai-board,.move-panel,.panel.battlefield,.network-side,.battlefield,.class-dock,.gallery-feature-bottom,.classpanel,.slot-wrap,#inspect-player-classes,.inspect-foe-class,.hand-content,.hand-row,.lan-hand-row,.ffa-hand-discard,.discard,.hf49-deck,.ffa-deck-remaining,#ffa-deck-remaining,.hf49-live-score,#wired-activity-panel,.hf49-info,.wired-v0911-style-picker,.wired-v091-pick-area,.wired-v0985-mode-section,.wired-v0985-ready,#wired-v091-character-selection,#wired-menu-names,#wired-v0985-mode-selection,#hostPanel,#joinPanel,.shell .body>section,dialog,.lan-modal-panel,.wired-shield-panel,.lan-results-inner,.lan-encounter-content,.inspect-shell,#lobby,#wired-v0984-roll .wired-roll-shell){
+  background-color:#050d16!important;
+  background-image:
+    linear-gradient(180deg,rgba(2,8,15,.46),rgba(2,8,15,.72)),
+    url("assets/ui/materials/hf56u-tron-panel.webp")!important;
+  background-position:center center,center center!important;
+  background-size:cover,cover!important;
+  background-repeat:no-repeat!important;
+  border:1px solid rgba(217,251,255,.34)!important;
+  border-radius:10px!important;
+  box-shadow:var(--u-shadow)!important;
+}
+html[data-wired-style="tron"] :is(.gallery-summary,.gallery-thumbnail,.ai-board,.opponents-area [class*="summary"],.opponents-area [class*="opponent"],.opponents-area [class*="tile"],.opponents-area [class*="card"]){
+  background-image:
+    linear-gradient(180deg,rgba(2,8,15,.42),rgba(2,8,15,.78)),
+    url("assets/ui/materials/hf56u-tron-side.webp")!important;
+  background-position:center center,center center!important;
+  background-size:cover,cover!important;
+}
+html[data-wired-style="tron"] :is(.battle-zone,.network-body,.inspect-player-network,.network-svg,.network,.gallery-network,.network-stage,.gallery-feature-network,.inspect-network,#player-board .battle-zone){
+  background-color:#020812!important;
+  background-image:
+    linear-gradient(180deg,rgba(1,6,12,.12),rgba(1,6,12,.30)),
+    url("assets/ui/materials/hf56u-tron-battle.webp")!important;
+  background-position:center center,center center!important;
+  background-size:100% 100%,100% 100%!important;
+  background-repeat:no-repeat!important;
+  border-color:rgba(217,251,255,.44)!important;
+  box-shadow:0 0 24px rgba(84,238,255,.16), inset 0 0 0 1px rgba(255,164,38,.18)!important;
+}
+html[data-wired-style="tron"] :is(.battle-zone,.gallery-feature-network,.inspect-network,.network-body,.network,.inspect-player-network){
+  border-radius:16px!important;
+}
+html[data-wired-style="tron"] :is(.class-slot,.gallery-class-item,.gallery-class-empty,.mini-equipment,.gallery-feature-classes>*,.gallery-summary-classes>*,.class-dock .slot,.classpanel .slot){
+  background:linear-gradient(180deg,rgba(2,13,23,.92),rgba(4,10,20,.72))!important;
+  border:1px solid rgba(117,244,255,.52)!important;
+  box-shadow:0 0 12px rgba(80,240,255,.14), inset 0 0 0 1px rgba(255,165,43,.16)!important;
+}
+html[data-wired-style="tron"] :is(.minor,.primary,.end-turn,.gallery-expand,.opponents-switcher button,.wired-v090-style-open,.wired-v0911-style-button,.wired-v091-launch-choice,.hand-actions button,.hand-controls button,#event-options button,#target-options button,#auditmodal button,#huntermodal button,#connectmodal button,button[data-wired-action],#end-turn,#end,.endturn){
+  border:1px solid rgba(217,251,255,.60)!important;
+  border-radius:9px!important;
+  background:linear-gradient(180deg,rgba(8,24,37,.96),rgba(2,11,20,.96))!important;
+  color:#effcff!important;
+  text-shadow:0 0 8px rgba(115,242,255,.35)!important;
+  box-shadow:0 0 14px rgba(80,240,255,.16), inset 0 0 0 1px rgba(255,162,36,.14)!important;
+}
+html[data-wired-style="tron"] :is(.primary,.end-turn,.gallery-expand,#end-turn,#end,.endturn,.wired-v0985-start,.mode[aria-pressed="true"],.wired-v0911-style-button[aria-pressed="true"],.wired-v091-launch-choice[aria-pressed="true"]){
+  background:linear-gradient(180deg,rgba(55,25,0,.96),rgba(19,10,2,.98))!important;
+  border-color:rgba(255,181,74,.88)!important;
+  color:#fff6e6!important;
+  box-shadow:var(--u-shadow-orange)!important;
+}
+html[data-wired-style="tron"] :is(.minor,.primary,.end-turn,.gallery-expand,.opponents-switcher button,.wired-v090-style-open,.wired-v0911-style-button,.wired-v091-launch-choice,.hand-actions button,.hand-controls button,#event-options button,#target-options button,#auditmodal button,#huntermodal button,#connectmodal button,button[data-wired-action],#end-turn,#end,.endturn):hover:not(:disabled){
+  filter:brightness(1.08);
+}
+html[data-wired-style="tron"] :is(.score,.btc,.board-score,.bitcoin-icon,.hf49-score-value,.gallery-summary b,.gallery-feature-head b,.gallery-thumb-head b){
+  color:#ffb347!important;
+  text-shadow:0 0 8px rgba(255,167,51,.36)!important;
+}
+html[data-wired-style="tron"] :is(.gallery-summary.is-current-ai,.wired-current-turn,.wired-v0916-ai-turn,.is-current-ai,.handbar.is-human-turn .hand-content){
+  outline:2px solid rgba(255,176,74,.72)!important;
+  outline-offset:-2px!important;
+  box-shadow:0 0 18px rgba(255,156,24,.24), inset 0 0 0 1px rgba(255,188,92,.28)!important;
+}
+html[data-wired-style="tron"] :is(.gallery-summary.gallery-leader,.gallery-featured.is-score-leader,.gallery-thumbnail.gallery-leader,.prismatic-leader,.gallery-leader,.wired-score-leader){
+  outline:2px solid rgba(115,242,255,.60)!important;
+  outline-offset:-2px!important;
+}
+html[data-wired-style="tron"] .shell .head .word{
+  color:#ffffff!important;
+  letter-spacing:.08em;
+  text-shadow:0 0 14px rgba(217,251,255,.42)!important;
+}
+html[data-wired-style="tron"] .shell .head .sub,
+html[data-wired-style="tron"] .top .sub{
+  color:#ffb347!important;
+}
+html[data-wired-style="tron"] body:has(.shell){
+  background:
+    radial-gradient(circle at 50% 0%, rgba(255,156,24,.20), transparent 22%),
+    linear-gradient(180deg,#030913 0%,#081321 100%)!important;
+}
+html[data-wired-style="tron"] body:has(.shell) .shell{
+  background:linear-gradient(180deg,rgba(1,9,16,.66),rgba(1,7,12,.82))!important;
+}
+html[data-wired-style="tron"] :is(dialog#event-modal,dialog#target-modal,dialog#huntermodal,dialog#auditmodal,dialog#wired-trade-modal,dialog#wired-draw-reveal,dialog#wired-v0984-roll,dialog#wired-v090-style-settings,dialog#guide-modal,dialog#rules,dialog#finish-modal,dialog#audit-failed-modal){
+  border-color:rgba(217,251,255,.56)!important;
+  box-shadow:0 0 26px rgba(80,240,255,.20),0 30px 100px rgba(0,0,0,.70), inset 0 0 0 1px rgba(255,170,46,.16)!important;
+}
+html[data-wired-style="tron"] #wired-v0984-roll .wired-roll-shell,
+html[data-wired-style="tron"] .wired-v098-trade-shell,
+html[data-wired-style="tron"] .action-dialog{
+  background-image:
+    linear-gradient(180deg,rgba(2,8,15,.30),rgba(2,8,15,.62)),
+    url("assets/ui/materials/hf56u-tron-panel.webp")!important;
+}
+html[data-wired-style="tron"] #wired-v0984-roll .wired-roll-die,
+html[data-wired-style="tron"] .wired-roll-seat.is-winner{
+  border-color:rgba(255,176,74,.84)!important;
+  box-shadow:0 0 18px rgba(255,156,24,.24), inset 0 0 0 1px rgba(217,251,255,.18)!important;
+}
+html[data-wired-style="tron"] .wired-v090-options,
+html[data-wired-style="tron"] .wired-v0911-style-picker .wired-v090-options{
+  gap:12px;
+}

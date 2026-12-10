@@ -1,0 +1,39 @@
+/* v0.2.21: targeted board interface restoration; no shared TCG rules. */
+.evo-board .board-shell{perspective:1600px;overflow:visible}
+.evo-board .board{transform:rotateX(8deg) scale(.95);transform-origin:center center;box-shadow:0 9px 0 #513d24,0 12px 0 #1a1614,0 20px 24px #0009,inset 0 0 28px #24c7db22}
+.evo-board .right{grid-template-rows:minmax(0,1fr) minmax(136px,19%)}
+.evo-board .dice-panel{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr) auto auto;gap:3px;padding:7px 10px!important;align-content:center;justify-items:center;overflow:auto}
+.evo-board .dice-panel h3{font-size:clamp(17px,1.25vw,24px);line-height:1.1;margin:0}
+.evo-board .dice-panel .dice{width:100%;height:100%;min-height:40px;gap:10px;padding:0 4px;margin:0;background:radial-gradient(ellipse,#36deee54,transparent 72%)}
+.evo-board .dice-panel .die{width:clamp(40px,3.6vw,70px)!important;height:clamp(44px,3.9vw,77px)!important;max-height:100%;background-size:contain!important;filter:drop-shadow(0 4px 4px #0009) drop-shadow(0 0 8px #f6d47a88)!important}
+.evo-board .dice-panel #roll{width:94%;height:42px!important;min-height:42px!important;max-height:48px!important;font-size:clamp(16px,1.3vw,24px)!important;padding:4px 8px!important;margin:0!important}
+.evo-board .dice-panel .status{font-size:12px;line-height:1.15;margin:0;text-align:center}
+.evo-board .quick-controls{padding:12px!important;gap:10px;align-content:center;align-items:center;overflow:auto}
+.evo-board .quick-controls :is(button,a){display:flex;justify-content:center;align-items:center;gap:8px;width:100%;height:clamp(38px,5vh,58px)!important;min-height:38px!important;margin:0!important;box-sizing:border-box;background:none!important;border:solid transparent!important;border-width:0 24px!important;border-image:var(--premium-bronze) 0 48 fill / 0 24px stretch!important;border-radius:0!important;padding:4px 2px!important;font:bold clamp(14px,1.05vw,20px)/1.1 Georgia,serif!important;color:#fff2ce!important;text-decoration:none;text-align:center;text-shadow:0 2px 3px #000!important;box-shadow:none!important;transition:none!important}
+.evo-board .quick-controls :is(button,a):hover:not(:disabled){filter:drop-shadow(0 0 7px #ffd36e)!important}
+.evo-board .quick-controls :is(button,a):focus-visible{outline:2px solid #ffdc85;outline-offset:2px}
+.evo-board #character{grid-template-rows:repeat(2,minmax(0,1fr));gap:8px}
+.evo-board .party-card{padding:8px;gap:5px;background:radial-gradient(ellipse at 50% 50%,#164b65,#07182b 78%);border-color:#e3b971;box-shadow:inset 0 0 0 2px #422e1a,inset 0 0 14px #40caff20}
+.evo-board .party-card .party-art{flex:1 1 0;min-height:0;display:flex;align-items:flex-end;justify-content:center;padding-bottom:4%}
+.evo-board .party-card .party-art img{display:block;width:100%;height:100%;max-height:none!important;min-height:0;object-fit:contain;object-position:center bottom}
+.evo-board .party-card .support-art-button{display:flex!important;align-items:flex-end;justify-content:center;height:100%!important;min-height:0!important;width:100%!important}
+.evo-board .party-card .party-art:before{bottom:2%;width:76%;height:10%;background:radial-gradient(ellipse,#21d8ee55,transparent 70%);box-shadow:0 0 8px #40d8ff,inset 0 0 10px #38c3ea77}
+.evo-board #loadout .loadout-panel{gap:11px}
+.evo-board #loadout .loadout-panel-head h3{font-size:clamp(17px,1.3vw,25px);text-align:center}
+.evo-board #loadout .loadout-section{padding:7px 5px 10px;border:1px solid #bd9758;border-radius:8px;background:radial-gradient(ellipse at center,#153a51,#081721);box-shadow:inset 0 0 0 2px #5a401e55}
+.evo-board #loadout :is(.skill-grid,.gear-grid){grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:4px}
+.evo-board #loadout .core-grid{grid-template-columns:minmax(0,58%)!important;justify-content:center}
+.evo-board #loadout .loadout-slot-card{display:flex;flex-direction:column;justify-content:flex-start;align-items:center;min-width:0;min-height:92px;gap:4px;padding:5px 2px;text-align:center;}
+.evo-board #loadout .loadout-slot-card.empty{justify-content:center;min-height:78px;background:linear-gradient(145deg,#101e2b,#071018);border-color:#cba15c}
+.evo-board #loadout .slot-topline{width:100%;display:flex;flex-wrap:wrap;justify-content:center;gap:2px}
+.evo-board #loadout :is(.slot-label,.slot-rarity){font-size:clamp(8px,.55vw,11px);line-height:1.1;overflow-wrap:anywhere;letter-spacing:0}
+.evo-board #loadout .loadout-slot-card .inspect-icon{width:100%!important;height:clamp(35px,3vw,64px)!important;min-height:0!important}
+.evo-board #loadout .loadout-slot-card .gearicon{width:100%;height:100%;object-fit:contain;margin:0}
+.evo-board #loadout .slot-name{font-size:clamp(9px,.65vw,13px);line-height:1.15;overflow-wrap:anywhere}
+.evo-board #loadout .slot-desc{font-size:clamp(9px,.58vw,12px);line-height:1.2;overflow-wrap:anywhere}
+.evo-board #loadout .slot-empty{font-size:27px;color:#ffce76;text-shadow:0 0 7px #ffca7055}
+
+.evo-board #loadout .slot-linked-mods{max-width:100%;justify-content:center}.evo-board #loadout .slot-linked-mods span{max-width:100%;overflow-wrap:anywhere;padding:2px;font-size:9px}
+@media(min-width:1151px) and (max-height:800px){.evo-board .right{grid-template-rows:minmax(0,1fr) minmax(128px,21%)}.evo-board .dice-panel #roll{height:36px!important;min-height:36px!important}.evo-board #loadout .loadout-slot-card.empty{min-height:61px}}
+@media(max-width:1150px){.evo-board .right{grid-template-rows:minmax(650px,1fr) 165px}.evo-board .board{transform:rotateX(6deg) scale(.95)}}
+@media(max-width:650px){.evo-board .dice-panel{min-height:165px}.evo-board #character{min-height:310px;grid-template-rows:auto}.evo-board .party-art{height:160px}.evo-board .quick-controls{min-height:112px}.evo-board #loadout .loadout-slot-card{min-height:95px}}

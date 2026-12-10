@@ -1,0 +1,30 @@
+
+#wired-v0914-hunter-loss{max-width:min(500px,93vw);width:min(500px,93vw);padding:0;color:#fff;border:1px solid #ff6188;
+ border-radius:16px;background:linear-gradient(145deg,#2f1024,#071b33 78%);box-shadow:0 0 40px #ff347b88,0 35px 110px #000e;
+ font-family:Segoe UI,system-ui,sans-serif}
+#wired-v0914-hunter-loss::backdrop{background:#01040bd6;backdrop-filter:blur(4px)}
+.wired-v0914-loss-shell{display:flex;flex-direction:column;align-items:center;text-align:center;gap:13px;padding:22px 26px 26px}
+.wired-v0914-loss-kicker{font-size:12px;font-weight:950;color:#ff9abb;letter-spacing:.1em}
+#wired-v0914-hunter-loss h2{font-weight:1000;font-size:clamp(19px,2vw,26px);margin:0;color:#fff}
+#wired-v0914-hunter-loss p{font-size:14px;margin:0;color:#f5d7e4;line-height:1.4}
+.wired-v0914-stolen{display:flex;flex-direction:column;align-items:center;gap:8px;padding:9px 16px;border:1px solid #ff8cba;
+ background:#8c24512e;border-radius:11px;box-shadow:0 0 19px #f53d7370}
+.wired-v0914-stolen img{height:clamp(120px,23vh,175px);width:125px;object-fit:contain}
+.wired-v0914-stolen strong{font-size:17px;color:#fff}
+#wired-v0914-hunter-loss small{font-size:11px;color:#b7cada}
+#wired-v0914-loss-continue{font:inherit;font-weight:900;color:#fff;background:linear-gradient(135deg,#e8376a,#8a1b4d);
+ border:1px solid #ffa3c3;border-radius:9px;padding:13px 20px;cursor:pointer;box-shadow:0 0 12px #ff568a5b}
+#wired-v0914-loss-continue:hover{filter:brightness(1.14)}
+/* FFA embeds the same notice in its current event window. */
+#event-modal .wired-v0914-event-loss{text-align:center;border:1px solid #ff7aa6;background:linear-gradient(140deg,#471331,#140f27);
+ border-radius:12px;box-shadow:0 0 13px #ff59854b;padding:12px;display:flex;flex-direction:column;align-items:center;gap:7px}
+#event-modal .wired-v0914-event-loss img{height:clamp(95px,17vh,160px);object-fit:contain}
+#event-modal .wired-v0914-event-loss strong{font-size:16px;color:#fff}
+#event-modal .wired-v0914-event-loss small{font-size:11px;color:#f8b6ca}
+
+/* Keep the loss result centered with a separate compact confirmation action. */
+#event-modal #event-options.wired-v0914-loss-mode{display:grid!important;grid-template-columns:1fr!important;justify-items:center!important;gap:13px!important;align-content:center}
+#event-modal #event-options.wired-v0914-loss-mode>.wired-v0914-event-loss{width:min(380px,96%);box-sizing:border-box}
+#event-modal #event-options.wired-v0914-loss-mode>.event-action{max-width:350px;width:min(350px,100%);min-height:44px!important;padding:12px 20px!important;flex:0 0 auto!important}
+
+#event-modal #event-options.wired-v0914-loss-mode > *{margin-inline:auto!important}

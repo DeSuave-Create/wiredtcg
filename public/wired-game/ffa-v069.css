@@ -1,0 +1,36 @@
+/* WIRED v0.69 — approved bright cyber interface, PRESENTATION ONLY.
+   No deck, rules, move, event or networking changes. Uses official bundled art. */
+:root{--wired-electric:#26e8f9;--wired-mint:#15f4c1;--wired-alert:#ff455c;--wired-night:#031321}
+body{background:#031321;color:#e6fbff}
+.top{background:linear-gradient(115deg,#041625,#062d4a 55%,#041625)!important;border-bottom:1px solid #17ccef!important;box-shadow:0 1px 0 #4ceffb44,0 5px 30px #06b4fd27!important;min-height:52px}
+.top .brand strong{color:#b0fcff;text-shadow:0 0 15px #28d9e973}
+.top .turn{border:1px solid #37d8ff!important;background:linear-gradient(135deg,#084666,#032b46)!important;color:#e8fdff!important;box-shadow:inset 0 0 12px #18bdeb33,0 0 16px #12c7fc36!important;border-radius:13px!important}
+.top .minor,.hand-controls button{border-radius:11px!important;border-color:#2a9bb6!important;background:linear-gradient(125deg,#0d3753,#062338)!important;color:#e5fcff!important;box-shadow:inset 0 0 12px #22dfff12}
+.top .minor:hover,.hand-controls button:hover:not(:disabled){border-color:#61f4ff!important;box-shadow:0 0 14px #31e5ff55!important}
+.app{background:radial-gradient(ellipse at 33% 5%,#0b51714c,transparent 65%),linear-gradient(180deg,#031320cc,#04182bdf),url('assets/ui/screen-background.webp') center /cover!important}
+.player-board{border:1.6px solid #18e5c5!important;border-radius:14px!important;background:linear-gradient(155deg,#063c3a79,#031b2b85),url('assets/ui/screen-background.webp') center/cover!important;box-shadow:inset 0 0 26px #00dfbb29,0 0 15px #05d6bb24!important}
+.player-board .board-head,.player-board .board-sub{background:linear-gradient(100deg,#064d46c9,#062638d9)!important;border-bottom-color:#34f4dd88!important}
+.player-board .board-sub{color:#a7fff0!important}
+.player-board .battle-zone{background:radial-gradient(ellipse at 50% 45%,#0f75602a,transparent 70%)}
+.neutral{border:1px solid #25cafa!important;border-radius:14px!important;background:linear-gradient(180deg,#073756,#03182b)!important;box-shadow:inset 0 0 18px #1ebbf925,0 0 11px #1bafff24!important}
+.neutral .n-title,.uplink small{color:#7deeff!important}
+.ai-board{--accent:#ff5166!important;border:1.5px solid #ff5166!important;border-radius:13px!important;background:linear-gradient(150deg,#481523e8,#170e21e8),url('assets/ui/opponent-energy.svg') center/cover!important;box-shadow:inset 0 0 22px #e419453a,0 0 13px #ef37573d!important}
+.ai-board .ai-head{background:linear-gradient(98deg,#6e1b35d9,#2b0c21e8)!important;border-bottom:1px solid #ff577488!important}
+.ai-board .mini-network{background:linear-gradient(150deg,#240c1d6c,#1a0a1b3b)!important}
+.ai-board .mini-dock{background:linear-gradient(150deg,#321124,#10192d)!important;border-left-color:#fb597a!important}
+.ai-board .mini-stage-label{color:#ffb3c2!important}
+.ai-board:hover{border-color:#ff95aa!important;box-shadow:inset 0 0 26px #e9214c4d,0 0 22px #ef4a6699!important}
+.player-board .class-dock{background:linear-gradient(120deg,#0d5270dd,#062942f1)!important;border-top-color:#20ebef!important}
+.player-board .class-slot{border-color:#58dffc!important;background:#062b455e!important}
+.handbar{border:1.5px solid #18bde9!important;border-radius:14px!important;background:linear-gradient(150deg,#083850ed,#051e36f5),url('assets/ui/hand-circuit.svg') center/cover!important;box-shadow:inset 0 0 25px #15bffd24,0 0 16px #07b7df2b!important}
+.hand-heading #hand-title{color:#cbffff!important;text-shadow:0 0 12px #1fdfff99!important}
+.hand-controls .end-turn{background:linear-gradient(125deg,#067a68,#05b994)!important;border-color:#60ffdb!important;color:#fff!important;box-shadow:0 0 15px #07e9ba66!important}
+.hand-controls .end-turn:disabled{box-shadow:none!important}
+.move-panel{filter:drop-shadow(0 0 7px #07d7e32f)}
+.notify{border-color:#1bb8dd!important;background:linear-gradient(110deg,#053047,#062338)!important;color:#a8efff!important}
+#inspect-modal .inspect-network{background:linear-gradient(150deg,#411426e8,#0a172de9),url('assets/ui/opponent-energy.svg') center/cover!important;border-color:#ff546d!important}
+#inspect-modal .inspect-top .nav-ai button{border-color:#4fd9ef!important;color:#f2fcff!important;box-shadow:0 0 12px #12c4e72a}
+#inspect-modal .inspect-top .nav-ai button.close{background:#8e243e!important;border-color:#ff6d83!important}
+/* Solo-style floating tiers are computed by ffa-network-layout.js;
+   no styling may move cards away from these calculated positions. */
+@media(prefers-reduced-motion:reduce){.top .minor,.hand-controls button{transition:none!important}}

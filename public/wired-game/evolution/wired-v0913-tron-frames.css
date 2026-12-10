@@ -1,0 +1,163 @@
+/* WIRED TCG v0.91.3 — SCI-FI / TRON FRAME POLISH
+   Cosmetic only. Activated by the existing saved style setting.
+   Decorative SVGs are applied OUTSIDE card image pixels, never replace assets/cards.
+   All pseudo-overlays are pointer-events:none and have zero layout impact.
+   Classic remains unchanged by design. */
+html[data-wired-style="scifi"]{
+ --tron-cyan:#4af4ff;--tron-red:#ff709c;--tron-blue:#6cc6ff;
+ --tron-metal:#91b1be;--tron-glow:rgba(44,236,255,.57);
+}
+/* Hard-surface raised lip; restrained illuminated edge and recess across battlefield. */
+html[data-wired-style="scifi"] :is(.player-board,.neutral,.opponents-area,.handbar,.gallery-featured,.gallery-thumbnail,.gallery-summary,.ai-board,.move-panel,.panel.battlefield,.network-side){
+ border-radius:10px!important;
+ outline:1px solid #9ebfcc7c;
+ outline-offset:-3px;
+}
+/* 9-slice corner geometry holds proportions at any window size. The rendered
+   center is transparent; gameplay content and hitboxes are left untouched. */
+html[data-wired-style="scifi"] :is(.player-board,.neutral,.handbar,.move-panel,.opponents-area,.gallery-featured,.gallery-thumbnail,.gallery-summary,.ai-board){position:relative}
+html[data-wired-style="scifi"] :is(.player-board,.neutral,.handbar,.move-panel,.opponents-area,.gallery-featured,.gallery-thumbnail,.gallery-summary,.ai-board)::after{
+ content:"";position:absolute;inset:0;z-index:9;pointer-events:none;
+ border:21px solid transparent;
+ border-image-source:url('assets/ui/tron-frame-cyan.svg');
+ border-image-slice:46;
+ border-image-width:21px;
+ border-image-repeat:stretch;
+ opacity:.95;
+}
+html[data-wired-style="scifi"] :is(.ai-board,.gallery-featured,.gallery-thumbnail,.gallery-summary)::after{
+ border-image-source:url('assets/ui/tron-frame-red.svg');opacity:.80;
+}
+html[data-wired-style="scifi"] .gallery-summary.gallery-active::after{opacity:1}
+html[data-wired-style="scifi"] .gallery-featured::after{opacity:.88}
+html[data-wired-style="scifi"] .opponents-area::after{opacity:.66}
+html[data-wired-style="scifi"] .move-panel::after{border-image-source:url('assets/ui/tron-frame-green.svg')}
+/* Tron-style glowing, segmented data rails: static apart from a slow low-key pulse. */
+html[data-wired-style="scifi"] :is(.board-head,.board-sub,.gallery-feature-head,.gallery-summary-head,.gallery-thumb-head,.opponents-toolbar,.network-heading,.handbar .panehead){
+ background-image:linear-gradient(90deg,#45f8ff75 0 8%,transparent 8% 13%,#45f8ff35 13% 24%,transparent 24% 76%,#45f8ff35 76% 87%,transparent 87% 92%,#45f8ff75 92% 100%)!important;
+ background-size:100% 2px!important;background-position:bottom!important;background-repeat:no-repeat!important;
+}
+html[data-wired-style="scifi"] :is(.gallery-feature-head,.gallery-summary-head,.gallery-thumb-head){
+ background-image:linear-gradient(90deg,#ff619b80 0 12%,transparent 12% 16%,#ff619b3e 16% 84%,transparent 84% 88%,#ff619b80 88% 100%)!important;
+}
+/* Keep grid readable. Thin cyan traces only in the playable surface, no redraw. */
+html[data-wired-style="scifi"] .player-board .battle-zone{
+ background:linear-gradient(90deg,transparent 0 calc(100% - 1px),#5afdff14 calc(100% - 1px)) 0 0/50px 100%,
+ linear-gradient(0deg,transparent 0 calc(100% - 1px),#5afdff12 calc(100% - 1px)) 0 0/100% 46px!important;
+}
+/* Card shells: card FACE remains the exact original official image. */
+html[data-wired-style="scifi"] :is(.hand-card,.hand .card){
+ position:relative!important;isolation:isolate;
+ overflow:visible!important;
+ filter:drop-shadow(0 0 4px #46edff5c);
+}
+html[data-wired-style="scifi"] :is(.hand-card,.hand .card)::after{
+ content:"";position:absolute;inset:-3px;z-index:2;pointer-events:none;
+ border:13px solid transparent;
+ border-image-source:url('assets/ui/tron-frame-cyan.svg');
+ border-image-slice:46;border-image-width:11px;border-image-repeat:stretch;
+ opacity:.68;
+}
+html[data-wired-style="scifi"] :is(.hand-card,.hand .card):hover::after,
+html[data-wired-style="scifi"] :is(.hand-card.selected,.hand .card.active)::after{opacity:1}
+html[data-wired-style="scifi"] :is(.hand-card.selected,.hand .card.active){
+ filter:drop-shadow(0 0 12px #ffe477c9)!important;
+}
+/* Attack faces gain RED emissive corners but never replace or recolor the image. */
+html[data-wired-style="scifi"] :is(.hand-card,.hand .card):has(img[src*="hacked"],img[src*="outage"],img[src*="newhire"],img[src*="audit"],img[src*="hunter"],img[src*="seal"])::after{
+ border-image-source:url('assets/ui/tron-frame-red.svg');
+}
+/* Resolution/utility face edges remain cyan or green. */
+html[data-wired-style="scifi"] :is(.class-slot,.gallery-class-item,.gallery-class-empty,.mini-equipment,.gallery-feature-classes>*,.gallery-summary-classes>*){
+ border-color:#63c9df96;
+ box-shadow:inset 0 0 7px #40ecff23,0 0 6px #25deff30;
+}
+html[data-wired-style="scifi"] :is(.class-slot,.gallery-class-item,.mini-equipment){position:relative}
+html[data-wired-style="scifi"] :is(.class-slot,.gallery-class-item,.mini-equipment)::after{
+ content:"";position:absolute;inset:0;pointer-events:none;z-index:2;
+ border:8px solid transparent;border-image:url('assets/ui/tron-frame-cyan.svg') 46 / 8px / 0 stretch;
+ opacity:.62;
+}
+/* SVG battlefield nodes: stroke/glow only, no extra overlays, transforms or hit areas. */
+html[data-wired-style="scifi"] .battle-svg g.card rect,
+html[data-wired-style="scifi"] .network-svg .node-svg .node-frame{
+ stroke:#9ceffe;stroke-width:2.5px;
+ filter:drop-shadow(0 0 4px #50e7ffad);
+}
+html[data-wired-style="scifi"] .battle-svg g.card.has-issues rect,
+html[data-wired-style="scifi"] .network-svg .node-svg.offline .node-frame{stroke:#ff829f;filter:drop-shadow(0 0 4px #ff709ca0)}
+/* Metallic inset press surfaces with the familiar button meaning and color intact. */
+html[data-wired-style="scifi"] :is(.minor,.primary,.end-turn,.gallery-expand,.opponents-switcher button,.wired-v090-style-open,
+  .wired-v0911-style-button,.wired-v091-launch-choice,.hand-actions button,.hand-controls button,
+  #event-options button,#target-options button,#auditmodal button,#huntermodal button,#connectmodal button){
+ border-width:1.5px!important;border-style:solid!important;
+ border-color:#89d8e9!important;
+ border-radius:6px!important;
+ box-shadow:inset 0 1px 0 #e7ffffb0,inset 0 0 0 2px #0b3045,0 3px 0 #030e16,0 0 12px #45edff48!important;
+ text-shadow:0 0 6px #34ddff69;
+}
+html[data-wired-style="scifi"] :is(.primary,.end-turn,.gallery-expand):not(:disabled){border-color:#75ffde!important;box-shadow:inset 0 1px 0 #eaffffce,inset 0 0 0 2px #063e3e,0 3px 0 #041c21,0 0 14px #33ffb85d!important}
+html[data-wired-style="scifi"] :is(.minor,.primary,.end-turn,.gallery-expand,.opponents-switcher button):hover:not(:disabled){filter:brightness(1.16)}
+html[data-wired-style="scifi"] :is(.minor,.primary,.end-turn,.gallery-expand,.opponents-switcher button):focus-visible{outline:2px solid #e6ffff!important;outline-offset:3px}
+/* Event windows and guided connection: metallic HUD with red Audit and blue Hunter. */
+html[data-wired-style="scifi"] :is(#event-modal,#target-modal,#connectmodal,#auditmodal,#huntermodal,#finish-modal,#guide-modal){
+ border:2px solid #86b6c9!important;
+ background:linear-gradient(140deg,#385365,#08192c 7%,#061322 94%,#284959)!important;
+ box-shadow:inset 0 1px 0 #e2ffffc5,inset 0 0 0 4px #153341,0 0 35px #3beeff6b,0 25px 90px #000e!important;
+}
+html[data-wired-style="scifi"] :is(#event-modal,#target-modal,#connectmodal,#auditmodal,#huntermodal,#finish-modal,#guide-modal)::after{
+ content:"";position:absolute;inset:0;z-index:8;pointer-events:none;
+ border:22px solid transparent;border-image:url('assets/ui/tron-frame-cyan.svg') 46 / 22px / 0 stretch;
+}
+html[data-wired-style="scifi"] :is(#auditmodal,#event-modal[data-theme="audit"],#audit-failed-modal){
+ border-color:#fd7893!important;box-shadow:inset 0 1px 0 #ffdfebbb,inset 0 0 0 4px #48263e,0 0 30px #ff668a83,0 25px 90px #000d!important;
+}
+html[data-wired-style="scifi"] :is(#auditmodal,#event-modal[data-theme="audit"])::after{border-image-source:url('assets/ui/tron-frame-red.svg')}
+html[data-wired-style="scifi"] :is(#huntermodal,#event-modal[data-theme="hunter"]){
+ border-color:#7fbfff!important;box-shadow:inset 0 1px 0 #e5f4ffbb,inset 0 0 0 4px #142b50,0 0 30px #4aaaff82,0 25px 90px #000d!important;
+}
+html[data-wired-style="scifi"] :is(#huntermodal,#event-modal[data-theme="hunter"])::after{border-image-source:url('assets/ui/tron-frame-blue.svg')}
+/* Add rails without moving or clipping title/text and the user controls. */
+html[data-wired-style="scifi"] :is(.modal-card,.audit-content,.connect-dialog .connect-content){
+ background-image:linear-gradient(90deg,transparent 12%,#20efff44 12% 32%,transparent 32% 67%,#20efff44 67% 87%,transparent 87%)!important;
+ background-size:100% 2px!important;background-repeat:no-repeat!important;background-position:bottom!important;
+}
+@keyframes wired-tron-corner-pulse{0%,100%{opacity:.78;filter:brightness(1)}50%{opacity:1;filter:brightness(1.20)}}
+html[data-wired-style="scifi"] .player-board::after{animation:wired-tron-corner-pulse 4.5s ease-in-out infinite}
+html[data-wired-style="scifi"] .gallery-summary.gallery-active::after{animation:wired-tron-corner-pulse 5.1s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){html[data-wired-style="scifi"] :is(.player-board,.gallery-summary.gallery-active)::after{animation:none!important}}
+@media(max-width:1050px){html[data-wired-style="scifi"] :is(.player-board,.neutral,.gallery-featured,.gallery-summary,.handbar)::after{border-image-width:15px}}
+
+/* Solo's network sections already use ::after for ambient effects. A 9-slice
+   border-image decorates their EXISTING border instead, so that animation stays intact. */
+html[data-wired-style="scifi"] .battleboard > .network-side.yours{
+ border-image-source:url('assets/ui/tron-frame-cyan.svg')!important;
+ border-image-slice:46!important;border-image-width:20px!important;border-image-repeat:stretch!important;
+}
+html[data-wired-style="scifi"] .battleboard > .network-side.rival{
+ border-image-source:url('assets/ui/tron-frame-red.svg')!important;
+ border-image-slice:46!important;border-image-width:20px!important;border-image-repeat:stretch!important;
+}
+/* Main-menu mode tiles and outer shell share the same design vocabulary.
+   This is cosmetic only; Classic's main menu remains pixel-identical. */
+html[data-wired-style="scifi"] body:has(.shell) .shell,
+html[data-wired-style="scifi"] body:has(.shell) .mode{position:relative}
+html[data-wired-style="scifi"] body:has(.shell) :is(.shell,.mode)::after{
+ content:"";position:absolute;inset:0;pointer-events:none;z-index:6;
+ border:21px solid transparent;border-image:url('assets/ui/tron-frame-cyan.svg') 46 / 21px / 0 stretch;
+ opacity:.88;
+}
+html[data-wired-style="scifi"] body:has(.shell) .mode::after{
+ border-image-width:16px;opacity:.70;
+}
+/* Preserve game-action meaning: red for Audit, blue for Head Hunter,
+   amber to allow/pass and green to counter/confirm. The raised metal stays. */
+html[data-wired-style="scifi"] :is(#auditmodal .audit-buttons>button:not(.primary),#event-modal[data-theme="audit"] .event-action.allow){border-color:#e9b17d!important}
+html[data-wired-style="scifi"] :is(#huntermodal .hunter-buttons>button:not(.primary),#event-modal[data-theme="hunter"] .event-action.allow){border-color:#8ecbff!important}
+html[data-wired-style="scifi"] :is(#auditmodal .audit-buttons>button.primary,#huntermodal .hunter-buttons>button.primary,#event-modal .event-action.defend){border-color:#79ffdc!important}
+/* Opponent names and BTC scores must not disappear under a decorative corner
+   at smaller desktop resolutions. Decoration always loses to legibility. */
+@media(max-width:1400px){
+ html[data-wired-style="scifi"] :is(.gallery-summary,.gallery-thumbnail,.ai-board)::after{border-image-width:12px!important}
+ html[data-wired-style="scifi"] :is(.hand-card,.hand .card)::after{border-image-width:8px!important}
+}

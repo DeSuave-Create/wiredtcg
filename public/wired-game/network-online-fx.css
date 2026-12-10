@@ -1,0 +1,16 @@
+/* WIRED v0.44 — first full-connection activation (cosmetic only). */
+.wired-network-just-online{animation:wired-board-online 1.85s ease-out;isolation:isolate}
+.wired-network-just-online .netlink:not(.offline){animation:wired-circuit-stream .45s linear 4;stroke:#7affbb!important;filter:drop-shadow(0 0 7px #5dff9c)}
+.wired-network-just-online .node-svg.online,.wired-network-just-online .svg-node:has(.svg-status.status-online){animation:wired-card-energize .65s ease-out 2;filter:drop-shadow(0 0 9px #63fdb0)}
+@keyframes wired-board-online{0%{box-shadow:inset 0 0 0 0 #59ffab00}22%{box-shadow:inset 0 0 35px 3px #5cff9a55}100%{box-shadow:inset 0 0 0 0 #59ffab00}}
+@keyframes wired-circuit-stream{from{stroke-dasharray:13 9;stroke-dashoffset:22}to{stroke-dasharray:13 9;stroke-dashoffset:0}}
+@keyframes wired-card-energize{0%,100%{opacity:1}45%{opacity:.76}}
+.wired-activation{position:fixed;z-index:9997;pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:4px;transform:translate(-50%,-50%);color:#8bffbf;text-shadow:0 0 13px #005c32,0 2px 7px #001e18;font-family:system-ui,sans-serif;white-space:nowrap;animation:wired-activation-appearance 2.25s forwards}
+.wired-activation strong{font-size:clamp(17px,2.1vw,29px);font-weight:900;letter-spacing:.13em}
+.wired-activation small{font-size:10px;font-weight:800;letter-spacing:.2em;color:#e1fff1}
+.wired-activation-icon{font-size:27px;font-weight:900;color:#fff}
+.wired-activation-ring{position:absolute;width:130px;height:130px;border:2px solid #8bffbf;border-radius:50%;box-shadow:0 0 25px #38dd8d66;animation:wired-activation-ring 1.35s ease-out both;top:-45px}
+.wired-activation-ring.second{animation-delay:.23s}
+@keyframes wired-activation-ring{0%{transform:scale(.3);opacity:.9}100%{transform:scale(3.7);opacity:0}}
+@keyframes wired-activation-appearance{0%{opacity:0;transform:translate(-50%,-43%) scale(.85)}13%,76%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-60%) scale(1.06)}}
+@media(prefers-reduced-motion:reduce){.wired-network-just-online,.wired-network-just-online *,.wired-activation,.wired-activation *{animation:none!important}.wired-activation.reduced{opacity:1}}

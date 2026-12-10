@@ -1,0 +1,34 @@
+/* Phase 5: presentation only; never changes game rules. */
+html[data-immersion] {background:#100e0c;color-scheme:dark}
+html[data-immersion-cover] body {opacity:0!important;pointer-events:none!important}
+html[data-immersion-cover] dialog[open] {opacity:0!important;pointer-events:none!important}
+html[data-immersion-cover] dialog[open]::backdrop {background:#100e0c!important;backdrop-filter:none!important}
+#immersion-veil {position:fixed;inset:0;z-index:2147483647;display:grid;place-content:center;text-align:center;background:radial-gradient(ellipse at 52% 35%,#30251b 0%,#15110e 45%,#100e0c 85%);color:#e3c699;font:16px Georgia,serif;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .38s ease,visibility 0s linear .38s;}
+#immersion-veil strong{font-size:clamp(24px,2vw,64px);letter-spacing:.16em;color:#d8b67d}#immersion-veil span{margin-top:14px;color:#bfa88b}#immersion-veil button{margin:18px auto 0;background:#302319;color:#e4c799;border:1px solid #977449;padding:10px 24px;font:inherit;cursor:pointer}#immersion-veil button[hidden]{display:none!important}
+html[data-immersion-cover] #immersion-veil {opacity:1;visibility:visible;pointer-events:auto;transition:none}
+html[data-immersion] .immersion-dialog-pending{opacity:0!important;pointer-events:none!important;animation:none!important}
+html[data-immersion] .immersion-dialog-pending::backdrop{background:#100e0ce8!important;backdrop-filter:blur(10px)!important}
+html[data-immersion] .immersion-dialog-arrive{animation:immersion-modal-arrive .34s cubic-bezier(.18,.75,.25,1) both!important}
+@keyframes immersion-modal-arrive{from{opacity:0}to{opacity:1}}
+html[data-immersion] .immersion-scene-pending>*{opacity:0!important;pointer-events:none!important}
+html[data-immersion] .immersion-scene-pending{background-color:#16120e!important}
+html[data-immersion] .immersion-scene-arrive{animation:immersion-scene-arrive .32s ease-out both}
+@keyframes immersion-scene-arrive{from{opacity:0}to{opacity:1}}
+html[data-immersion] .contract[data-match-loading] iframe{visibility:hidden!important}
+#immersion-match-loading{position:absolute;inset:48px 0 0;display:grid;place-content:center;text-align:center;background:radial-gradient(ellipse at center,#30251b,#100e0c 72%);z-index:5;color:#dfbf8c;font:18px Georgia,serif;gap:12px}
+#immersion-match-loading[hidden]{display:none!important}#immersion-match-loading button{justify-self:center;padding:9px 20px;color:#e5c799;background:#34271c;border:1px solid #9d7a49}
+#immersion-ambient{position:fixed;inset:0;z-index:2;pointer-events:none;overflow:hidden;opacity:.48}#immersion-ambient:before{content:'';position:absolute;inset:-15%;background:radial-gradient(ellipse at 70% 8%,#d7b27d0e,transparent 48%),radial-gradient(ellipse at 24% 70%,#b4a18b0c,transparent 45%);animation:immersion-haze 18s ease-in-out infinite alternate;will-change:transform}#immersion-ambient i{position:absolute;width:2px;height:2px;background:#d7b784;border-radius:50%;opacity:0;animation:immersion-drift var(--duration) linear infinite;animation-delay:var(--delay)}
+@keyframes immersion-haze{from{transform:translate3d(-2%,0,0)}to{transform:translate3d(3%,-3%,0)}}@keyframes immersion-drift{0%{opacity:0;transform:translate3d(0,12px,0)}30%{opacity:.6}75%{opacity:.35}100%{opacity:0;transform:translate3d(26px,-70px,0)}}
+html[data-immersion] .immersion-missing-art{visibility:hidden!important}
+html[data-immersion-motion="off"] #immersion-ambient,html[data-immersion-motion="off"] .ambient-dust{display:none!important}
+html[data-immersion-motion="off"] :is(.party-art img,.combatant img,.encounter-stage::before,.encounter-emblem img,.stone-dust,.evo-stone-dust,.dust-puff){animation:none!important}
+html[data-immersion-motion="off"] :is(#immersion-veil,.immersion-dialog-arrive,.immersion-scene-arrive){animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){#immersion-ambient,.ambient-dust{display:none!important}#immersion-veil,.immersion-dialog-arrive,.immersion-scene-arrive{animation:none!important;transition:none!important}}
+
+/* Do not restart legacy entry animations once the new readiness gate finishes. */
+html[data-immersion] :is(#merchantModal,#secondaryModal,#itemInspect,#supportInspect,#adventureMenu)[open]:not(.immersion-dialog-arrive){animation:none!important}
+html[data-immersion] #activity.immersion-scene-pending::after{content:'Preparing encounter…';position:absolute;inset:0;display:grid;place-items:center;background:#16120f;z-index:100;color:#c9ac80;pointer-events:auto;font:clamp(13px,1vw,26px) Georgia,serif}
+html[data-immersion] #activity.immersion-scene-pending{position:relative}
+html[data-immersion] #immersion-failure{position:fixed;inset:0;margin:auto;width:min(560px,88vw);height:auto;padding:28px;background:#211a14;color:#e5c799;border:2px solid #957248;border-radius:4px;box-shadow:0 20px 70px #000;text-align:center;font:17px/1.5 Georgia,serif;opacity:1!important;pointer-events:auto!important;animation:none!important}
+html[data-immersion] #immersion-failure::backdrop{background:#100e0c!important;backdrop-filter:none!important}#immersion-failure button{background:#382a1d;color:#e7c99a;border:1px solid #a38050;padding:12px 24px;font:inherit;margin-top:8px}
+html[data-immersion-motion="off"] .immersion-dialog-arrive{animation:none!important}

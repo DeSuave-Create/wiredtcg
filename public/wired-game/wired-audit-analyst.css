@@ -1,0 +1,115 @@
+/* WIRED Audit Analyst cut-in: cosmetic only. Uses the *existing* Classic/Sci-Fi
+   analyst.webp assets; leaves card artwork, Audit UI/actions and gameplay untouched. */
+#event-modal[data-theme="audit"][open],
+#auditmodal[open]{
+  /* Let the decorative sprite sit to the left of the existing dialog. */
+  overflow:visible!important;
+  translate:clamp(38px,5vw,80px) 0;
+}
+#event-modal[data-theme="audit"]>.wired-audit-analyst,
+#auditmodal>.wired-audit-analyst{
+  --analyst-width:clamp(195px,22vw,340px);
+  box-sizing:border-box;
+  position:absolute;
+  width:var(--analyst-width);
+  height:100%;
+  left:calc(-1 * var(--analyst-width) - 9px);
+  top:0;
+  z-index:1;
+  pointer-events:none;
+  user-select:none;
+  isolation:isolate;
+}
+.wired-audit-analyst[hidden]{display:none!important}
+.wired-audit-analyst::before{
+  content:"";
+  position:absolute;
+  left:5%;right:5%;top:8%;bottom:4%;
+  z-index:-1;
+  border-radius:48%;
+  background:radial-gradient(ellipse at 50% 66%,#5bffb94d 0%,#1ee9dc30 34%,#0affcc09 65%,transparent 80%);
+  filter:blur(17px);
+  animation:wired-audit-breathe 3.5s ease-in-out infinite alternate;
+}
+.wired-audit-analyst::after{
+  content:"";
+  position:absolute;
+  inset:1%;
+  z-index:1;
+  background:
+    radial-gradient(circle at 17% 16%,#e3fffd 0 2px,transparent 4px),
+    radial-gradient(circle at 82% 27%,#95ffdc 0 1px,transparent 4px),
+    radial-gradient(circle at 8% 56%,#f2ffde 0 2px,transparent 5px),
+    radial-gradient(circle at 87% 79%,#b1feff 0 1.5px,transparent 4px),
+    radial-gradient(circle at 30% 87%,#fdfff4 0 1px,transparent 4px);
+  background-repeat:no-repeat;
+  filter:drop-shadow(0 0 8px #83fff8);
+  animation:wired-audit-sparkle 3.4s ease-in-out infinite;
+}
+.wired-audit-analyst-ribbon{
+  position:absolute;inset:15% 9% 8% 8%;z-index:-1;
+  border:2px solid transparent;border-left-color:#7cfde8a8;
+  border-bottom-color:#29ffc3a0;border-radius:56% 45% 54% 40%;
+  transform:rotate(-24deg);
+  filter:drop-shadow(0 0 8px #54ffe9) drop-shadow(0 0 16px #30e8ff);
+  animation:wired-audit-ribbon 5s ease-in-out infinite alternate;
+}
+.wired-audit-analyst-ribbon::after{
+  content:"";position:absolute;inset:5% -5% 5% 5%;
+  border:2px solid transparent;border-top-color:#91fff19c;
+  border-right-color:#92ccffab;border-radius:60% 40% 55% 36%;
+  transform:rotate(28deg);
+  filter:drop-shadow(0 0 8px #4af5ff);
+}
+@keyframes wired-audit-ribbon{from{opacity:.55;rotate:-2deg}to{opacity:.9;rotate:2deg}}
+.wired-audit-analyst img{
+  position:absolute;
+  inset:0;
+  z-index:0;
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  object-position:center bottom;
+  filter:drop-shadow(0 0 11px #5ef5d56f) drop-shadow(0 12px 20px #000b);
+}
+/* Sci-Fi keeps the exact same chibi identity but loads the approved Sci-Fi asset
+   through WiredV090's original character style resolver. */
+html[data-wired-style="scifi"] .wired-audit-analyst::before{
+  background:radial-gradient(ellipse at 50% 66%,#73aaff60 0%,#40f6ff43 32%,#ab4bff1a 61%,transparent 80%);
+}
+html[data-wired-style="scifi"] .wired-audit-analyst img{
+  filter:drop-shadow(0 0 15px #62ecff95) drop-shadow(0 12px 20px #000b);
+}
+/* Existing v0.89's 6-second cameo is hidden only if it duplicates this Audit
+   Analyst; unrelated character moments and other events stay untouched. */
+#event-modal[data-theme="audit"] #wired-v089-character-moment[data-character="analyst"],
+#auditmodal #wired-v089-character-moment[data-character="analyst"]{display:none!important}
+@keyframes wired-audit-breathe{from{opacity:.75;transform:scale(.97)}to{opacity:1;transform:scale(1.03)}}
+@keyframes wired-audit-sparkle{0%,100%{opacity:.55}50%{opacity:1}}
+@media(max-width:1450px){
+  #event-modal[data-theme="audit"][open],#auditmodal[open]{
+    width:min(930px,67vw)!important;max-width:min(930px,67vw)!important;
+  }
+  #event-modal[data-theme="audit"]>.wired-audit-analyst,
+  #auditmodal>.wired-audit-analyst{--analyst-width:clamp(170px,19vw,265px)}
+}
+@media(max-width:1100px){
+  #event-modal[data-theme="audit"][open],#auditmodal[open]{
+    width:min(760px,69vw)!important;max-width:min(760px,69vw)!important;
+    translate:clamp(28px,4vw,48px) 0;
+  }
+  #event-modal[data-theme="audit"]>.wired-audit-analyst,
+  #auditmodal>.wired-audit-analyst{--analyst-width:clamp(125px,16vw,180px)}
+}
+@media(max-width:760px){
+  /* Prioritize all event choices and buttons at cramped resolutions. */
+  #event-modal[data-theme="audit"][open],#auditmodal[open]{
+    width:94vw!important;max-width:94vw!important;translate:0 0;
+  }
+  #event-modal[data-theme="audit"]>.wired-audit-analyst,
+  #auditmodal>.wired-audit-analyst{display:none!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .wired-audit-analyst::before,.wired-audit-analyst::after,.wired-audit-analyst-ribbon{animation:none!important}
+}

@@ -1,0 +1,63 @@
+/* Compact territory recap only. Other secondary screens retain their own sizes. */
+body.atmospheric-board #secondaryModal.compact-recap{width:min(53vw,980px)!important;height:min(62dvh,590px)!important;min-width:min(88vw,540px);--sec-font:clamp(12px,1.12vw,19px);padding:clamp(12px,1.2vw,22px)!important;}
+#secondaryModal.compact-recap .recap-columns{grid-template-columns:minmax(0,1fr) minmax(0,1.65fr);}
+#secondaryModal.compact-recap .secondary-art{background:radial-gradient(ellipse at 50% 65%,#c49d543d,transparent 65%),linear-gradient(#221b13,#100d0a);}
+#secondaryModal.compact-recap .secondary-detail{justify-content:center;overflow:auto;}
+#secondaryModal.compact-recap .secondary-footer button{background:linear-gradient(#345746,#13271e);border-color:#c4a16c;box-shadow:inset 0 1px 1px #dbc39b50,0 3px 7px #0007;}
+/* Familiar spaces reused for ambient travel; no gameplay or board camera motion. */
+.travel-scene .travel-layer{position:absolute;inset:16% 0 22%;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:0;}
+.travel-scene .travel-layer img{height:78%;max-width:55%;object-fit:contain;position:relative;z-index:1;filter:drop-shadow(0 7px 5px #000a);animation:travel-breathe 4s ease-in-out infinite;}
+.travel-ground{position:absolute;bottom:15%;left:30%;width:40%;height:12%;background:radial-gradient(ellipse,#000b,transparent 72%);}
+.travel-layer small{position:absolute;bottom:0;left:0;right:0;text-align:center;color:#e1c18e;font-size:clamp(10px,2.4cqw,18px);text-shadow:0 2px 3px #000;}
+.travel-scene.travel-hall{background-image:linear-gradient(#15110d99,transparent 30%,#15110d6a),url(../../assets/fantasy-art-v0213/hall.webp);}
+.travel-scene.travel-chamber{background-image:linear-gradient(#17120e55,transparent 50%,#17120eaa),url(setup-4k.webp);}
+.travel-scene .encounter-heading,.travel-scene .encounter-outcome{z-index:2;}
+.travel-scene .encounter-outcome{margin-bottom:var(--enc-gap);background:linear-gradient(#221a12d9,#100d0af2);}
+@keyframes travel-breathe{0%,100%{transform:translateY(0) scaleY(1)}50%{transform:translateY(-2%) scaleY(1.016)}}
+/* More useful space for combat. No board geometry or damage formulas changed. */
+#battleArena{width:min(94vw,1880px);height:min(89dvh,1060px);grid-template-columns:minmax(0,1fr) minmax(210px,19%);}
+#battleArena[open]{grid-template-rows:auto minmax(0,1fr) auto;gap:8px;}
+#battleArena .arena-header{grid-column:1/-1;grid-row:1;}
+#battleArena .combat-stage{grid-column:1;grid-row:2;min-height:0;box-shadow:inset 0 0 25px #0008,0 4px 9px #0007;}
+#battleArena .arena-scene{isolation:isolate;}
+#battleArena .arena-scene::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 30% 74%,color-mix(in srgb,var(--arena-aura) 16%,transparent),transparent 42%),radial-gradient(ellipse at 75% 68%,#d7b67a20,transparent 47%),linear-gradient(0deg,#100d0970,transparent 26%,transparent 72%,#110d0955);pointer-events:none;z-index:0;}
+#battleArena .combatant .fighter-sprite{filter:drop-shadow(3px 7px 4px #000b) drop-shadow(-1px -1px 1px #e7be8648);}
+#battleArena .arena-footer{grid-column:1;grid-row:3;display:flex;flex-direction:column;align-items:stretch;gap:5px;padding:7px 9px;background:var(--dim-panel);border:1px solid #785c38;box-shadow:inset 0 1px 0 #be9b6044,0 3px 8px #0008;border-radius:4px;}
+#battleArena .arena-build-heading{display:flex;justify-content:space-between;align-items:baseline;gap:6px;}
+#battleArena .arena-build-heading b{color:#e5c18a;letter-spacing:.03em;}
+#battleArena .arena-build-heading small{font-size:.75em;color:#bda887;}
+#battleArena .arena-skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;}
+#battleArena .arena-skill{--edge:9px;max-width:none;min-height:78px;grid-template-columns:clamp(35px,4.5cqw,72px) minmax(0,1fr);padding:7px 9px;align-items:center;}
+#battleArena .arena-skill .gearicon{border:none;background:radial-gradient(ellipse,#be9c6530,transparent 72%);}
+#battleArena .arena-skill-copy{min-width:0;display:grid;gap:2px;align-content:center;}
+#battleArena .arena-skill-copy p{margin:0;color:#ded0b1;font-size:.77em;line-height:1.15;}
+#battleArena .arena-skill-copy small{font-size:.74em;line-height:1.1;}
+#battleArena .arena-evolution{color:#e4ba74!important;}
+#battleArena .arena-link{color:#a5cda9!important;}
+#battleArena .arena-mods{display:flex;gap:4px;min-height:0;}
+#battleArena .arena-mods span{display:grid;place-items:center;width:20px;height:20px;background:#17140e;border:1px solid #907343;border-radius:3px;}
+#battleArena .arena-mods .gearicon{height:18px;width:18px;object-fit:contain;}
+#battleArena .arena-build-summary{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:.76em;color:#b9cda7;min-height:1em;}
+#battleArena .arena-build-summary small{color:#bda887;}
+#battleArena .arena-feed{grid-column:2;grid-row:2/4;display:grid;grid-template-rows:auto minmax(0,1fr) auto;min-height:0;min-width:0;padding:9px;gap:8px;border:1px solid #8a6d44;border-radius:5px;background:var(--dim-panel);box-shadow:var(--dim-raised);}
+#battleArena .arena-feed header{padding:3px 5px 8px;border-bottom:1px solid #8a6b44;}
+#battleArena .arena-feed header small{font-size:.7em;letter-spacing:.12em;color:#bfa780;}
+#battleArena .arena-feed h3{font-size:1.3em;margin:2px 0;color:#efcea0;}
+#battleArena .arena-feed .log{height:auto;min-height:0;max-height:none;overflow-y:auto;padding:4px 5px;background:#100e0bc9;white-space:normal;scrollbar-width:thin;scrollbar-color:#927347 #18130e;}
+#battleArena .arena-log-entry{border-left:2px solid currentColor;border-bottom:1px solid #83653b26;padding:.55em .5em;margin:2px 0;color:#d2c4ac;overflow-wrap:anywhere;background:#ab936309;}
+#battleArena .arena-log-entry.hardware{color:#e3b279}#battleArena .arena-log-entry.energy{color:#91cde2}#battleArena .arena-log-entry.corruption{color:#c9a2e5}#battleArena .arena-log-entry.heal{color:#9bd3a4}#battleArena .arena-log-entry.shield{color:#94bce8}#battleArena .arena-log-entry.proc{color:#f0cf83;background:#ca9c4015;}
+#battleArena .arena-feed .arena-controls{justify-content:center;flex-wrap:wrap;gap:5px;}
+#battleArena .arena-feed .arena-controls span{width:100%;text-align:center;font-size:.8em;}
+#battleArena .arena-feed .arena-controls button{flex:1;min-width:34px;}
+@media(max-width:1050px){#battleArena{grid-template-columns:minmax(0,1fr) minmax(154px,21%)}#battleArena .arena-skill{grid-template-columns:35px minmax(0,1fr);padding:6px;min-height:62px;}#battleArena .arena-build-heading small{display:none;}#battleArena .arena-skill-copy p{font-size:.72em;}}
+@media(max-width:700px){#battleArena{grid-template-columns:minmax(0,1fr);height:95dvh;overflow:auto;}#battleArena[open]{grid-template-rows:auto minmax(230px,1fr) auto minmax(125px,26vh);}#battleArena .arena-feed{grid-column:1;grid-row:4;}#battleArena .arena-feed .arena-controls{flex-wrap:nowrap;}#battleArena .arena-feed .arena-controls span{width:auto;}#battleArena .arena-skill{grid-template-columns:minmax(0,1fr);text-align:center;}#battleArena .arena-skill>.gearicon{max-width:36px;justify-self:center;}#battleArena .arena-mods{justify-content:center;}body.atmospheric-board #secondaryModal.compact-recap{width:94vw!important;height:66dvh!important;min-width:0;}}
+@media(max-height:700px){#battleArena .arena-skill{min-height:62px;}#battleArena .arena-footer{padding:4px 7px;gap:3px;}#battleArena .arena-mods span{width:16px;height:16px;}#battleArena .arena-mods .gearicon{width:14px;height:14px;}}
+@media(prefers-reduced-motion:reduce){.travel-layer img{animation:none!important;}}
+html[data-immersion-motion=off] .travel-layer img{animation:none!important;}
+/* Shadows remain anchored to the actor; lighting follows actual attacks. */
+#battleArena .combatant:not(.boss-combatant)::before{background:radial-gradient(ellipse,#080604c9,transparent 72%);filter:blur(2px);height:7%;width:78%;}
+#battleArena .combatant[data-party-pose=strike]::before{animation:weighted-shadow var(--party-ms) ease-in-out both;}
+@keyframes weighted-shadow{0%,100%{scale:1;opacity:.9}20%{scale:1.04 .8;opacity:.85}53%{scale:.88 .65;opacity:.6}75%{scale:1.08 1;opacity:1}}
+#battleArena .arena-skill.cast-flash{box-shadow:inset 0 0 0 1px #eed39c,0 0 9px #c7ab6a66!important;}
+@media(prefers-reduced-motion:reduce){#battleArena .combatant::before{animation:none!important;}}
+html[data-immersion-motion=off] #battleArena .combatant::before{animation:none!important;}

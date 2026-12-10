@@ -1,0 +1,53 @@
+/* WIRED v0.44 — ambient network motion. Decorative only: never changes match state. */
+:root { --wired-ambient-speed: 1; }
+.battleboard > .network-side,.boardgrid > .network { position:relative; isolation:isolate; overflow:hidden; }
+.battleboard > .network-side:before,.boardgrid > .network:before {
+ content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+ background-image:linear-gradient(to right,rgba(129,236,213,.045) 1px,transparent 1px),linear-gradient(to bottom,rgba(129,236,213,.045) 1px,transparent 1px);
+ background-size:40px 40px;opacity:.7;mask-image:linear-gradient(to bottom,transparent 3%,#000 28%,#000 84%,transparent 100%);
+ animation:wired-grid-drift 22s linear infinite;
+}
+.battleboard > .network-side.rival:before,.boardgrid > .network.enemy:before {
+ background-image:linear-gradient(to right,rgba(255,123,152,.055) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,123,152,.055) 1px,transparent 1px);
+}
+.battleboard > .network-side:after,.boardgrid > .network:after {
+ content:"";position:absolute;left:0;right:0;top:-15%;height:30%;z-index:0;pointer-events:none;
+ background:linear-gradient(to bottom,transparent,rgba(90,231,193,.042),transparent);
+ animation:wired-panel-sweep 13s ease-in-out infinite;
+}
+.battleboard > .network-side.rival:after,.boardgrid > .network.enemy:after { background:linear-gradient(to bottom,transparent,rgba(255,106,142,.05),transparent);animation-delay:-6s; }
+.battleboard > .network-side > *,.boardgrid > .network > * { position:relative;z-index:1; }
+.battleboard > .network-side.yours,.boardgrid > .network:first-child { box-shadow:inset 0 0 38px rgba(30,213,133,.09),0 0 19px rgba(30,213,133,.035); }
+.battleboard > .network-side.rival,.boardgrid > .network.enemy { box-shadow:inset 0 0 38px rgba(250,79,113,.09),0 0 19px rgba(250,79,113,.035); }
+@keyframes wired-grid-drift { to { background-position:40px 40px; } }
+@keyframes wired-panel-sweep { 0%,18% { transform:translateY(-25%);opacity:0 } 35% {opacity:1} 75%,100% { transform:translateY(420%);opacity:0 } }
+/* Three-column neutral control room; ignores pointer events so card placement keeps working. */
+.internet-spine.wired-ambient-net,.boardgrid>.spine.wired-ambient-net{
+ overflow:hidden;isolation:isolate;
+ background:radial-gradient(ellipse at 50% 43%,#174d67 0%,#0c2a40 39%,#091927 100%)!important;
+}
+.internet-spine.wired-ambient-net:before,.boardgrid>.spine.wired-ambient-net:after {
+ content:""!important;display:block!important;position:absolute!important;inset:0!important;
+ width:auto!important;height:auto!important;transform:none!important;pointer-events:none!important;
+ background:repeating-linear-gradient(0deg,transparent 0 30px,rgba(65,164,221,.055) 31px 32px),repeating-linear-gradient(90deg,transparent 0 30px,rgba(65,164,221,.055) 31px 32px)!important;
+ box-shadow:none!important;animation:wired-grid-drift 26s linear infinite;opacity:.9;
+}
+.internet-spine.wired-ambient-net:after{content:'NEUTRAL ZONE'!important;z-index:2;pointer-events:none!important}
+.boardgrid>.spine.wired-ambient-net:before{z-index:2;pointer-events:none!important}
+.wired-neutral-core{position:relative;display:flex;flex-direction:column;align-items:center;gap:12px;isolation:isolate;z-index:1;pointer-events:none;margin:auto 0}
+.wired-neutral-core img{width:clamp(60px,7vw,110px)!important;max-height:160px;object-fit:contain;z-index:2;position:relative;filter:drop-shadow(0 0 16px rgba(78,216,255,.48))!important;animation:wired-hub-breathe 3.4s ease-in-out infinite}
+.wired-neutral-ring{position:absolute;top:43%;left:50%;width:clamp(125px,14vw,210px);aspect-ratio:1;border:1px solid rgba(83,198,255,.38);border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 14px rgba(47,175,244,.12),inset 0 0 18px rgba(47,175,244,.09);animation:wired-hub-ring 5.8s linear infinite}
+.wired-neutral-ring.second{width:clamp(175px,20vw,286px);border-style:dashed;border-color:rgba(109,200,252,.19);animation-duration:11s;animation-direction:reverse}
+.wired-neutral-packet{position:absolute;top:43%;left:50%;width:8px;height:8px;background:#78e5ff;border-radius:50%;box-shadow:0 0 12px #55d5ff;z-index:3;animation:wired-packet-orbit 5s linear infinite}
+.wired-neutral-packet:nth-of-type(2){background:#70ecad;box-shadow:0 0 12px #70ecad;animation-delay:-1.7s;animation-duration:7s}
+.wired-neutral-packet:nth-of-type(3){background:#ff89a6;box-shadow:0 0 12px #ff89a6;animation-delay:-3.3s;animation-duration:6.3s}
+.wired-neutral-label{font:900 10px/1.3 system-ui,sans-serif;letter-spacing:.19em;color:#a0eaff;text-align:center;text-shadow:0 0 12px #47a5d2;z-index:2}
+.wired-neutral-caption{font:700 10px/1.4 system-ui,sans-serif;color:#7fa9c4;letter-spacing:.12em;text-align:center;z-index:2}
+.wired-neutral-heartbeat{width:min(67%,200px);height:24px;position:relative;z-index:2;border-top:1px solid #4bafe055;border-bottom:1px solid #4bafe055;background:linear-gradient(90deg,transparent,#50d2ff26,transparent);overflow:hidden}
+.wired-neutral-heartbeat:before{content:"";position:absolute;inset:5px 0;background:linear-gradient(90deg,transparent 0%,transparent 34%,#84edff 35%,#84edff 36%,transparent 37%,transparent 42%,#84edff 43%,#84edff 44%,transparent 46%,transparent 100%);transform:translateX(-130%);animation:wired-packet-flow 4.2s linear infinite}
+@keyframes wired-hub-breathe{0%,100%{transform:translateY(0);filter:drop-shadow(0 0 11px #3acaff66)}50%{transform:translateY(-6px);filter:drop-shadow(0 0 24px #3acaffbb)}}
+@keyframes wired-hub-ring{from{transform:translate(-50%,-50%) rotate(0deg)}to{transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes wired-packet-orbit{from{transform:rotate(0deg) translateX(clamp(65px,7vw,105px)) rotate(0deg)}to{transform:rotate(360deg) translateX(clamp(65px,7vw,105px)) rotate(-360deg)}}
+@keyframes wired-packet-flow{to{transform:translateX(160%)}}
+@media(max-width:900px){.wired-neutral-ring.second{display:none}.wired-neutral-label{font-size:9px}.wired-neutral-caption{font-size:8px}.wired-neutral-heartbeat{width:85%}}
+@media(prefers-reduced-motion:reduce){.wired-ambient-net *, .wired-neutral-core *, .battleboard>.network-side:before,.battleboard>.network-side:after,.boardgrid>.network:before,.boardgrid>.network:after{animation:none!important}}

@@ -1,0 +1,14 @@
+/* Keep all menu controls in their original positions, above persistent artwork. */
+body.selection{isolation:isolate;position:relative}
+.selection .select-shell{position:relative;z-index:1}
+.selection-scenes{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;opacity:0;transition:opacity 650ms ease-in-out}
+.selection-scene{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;filter:brightness(.62)}
+.selection-scene.fantasy-scene{opacity:0;transition:opacity 650ms ease-in-out}
+.selection-scenes::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,#07100c35,#04090cd9),linear-gradient(0deg,#060b0c88,transparent 60%)}
+.selection[data-preview="classic"] .selection-scenes,.selection[data-preview="fantasy"] .selection-scenes{opacity:1}
+.selection[data-preview="fantasy"] .fantasy-scene{opacity:1}
+.selection .game-choice{transition:border-color 200ms,box-shadow 200ms,filter 200ms}
+.selection .game-choice:hover,.selection .game-choice:focus-visible{transform:none;filter:brightness(1.1);box-shadow:0 12px 35px #0008,0 0 28px #70bd4660;outline:2px solid #a5dd89;outline-offset:3px}
+.selection .game-choice.fantasy:is(:hover,:focus-visible){box-shadow:0 12px 35px #0008,0 0 28px #d4a36a70;outline-color:#e8c58f}
+.selection[data-motion="reduced"] :is(.selection-scenes,.fantasy-scene,.game-choice){transition:none}
+@media(prefers-reduced-motion:reduce){.selection :is(.selection-scenes,.fantasy-scene,.game-choice){transition:none}}

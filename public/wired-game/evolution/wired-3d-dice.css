@@ -1,0 +1,27 @@
+/* Six genuine CSS 3D faces; visual-only, no dependency on WebGL or RNG. */
+#wired-v0984-roll {
+ --wd-body:linear-gradient(145deg,#fff,#f2f2f2 45%,#b4b8bb);--wd-edge:#f1f1f1;--wd-pip:#16191c;--wd-glow:transparent;--wd-pip-shadow:inset 1px 2px 3px #000b,0 1px 1px #fff;--wd-radius:15%;--wd-trim:transparent;
+}
+#wired-v0984-roll[data-style=scifi]{--wd-body:linear-gradient(140deg,#7896a7,#173d52 23%,#091e31 72%,#3b6476);--wd-edge:#92becd;--wd-pip:#8ef9ff;--wd-glow:#32d9ff;--wd-pip-shadow:0 0 6px #2aeaff,inset 0 0 2px white;--wd-radius:11%;--wd-trim:#4c92a7}
+#wired-v0984-roll[data-style=tron]{--wd-body:repeating-linear-gradient(90deg,#081820 0 9px,#123340 10px,#081820 11px);--wd-edge:#fc9840;--wd-pip:#c3ffff;--wd-glow:#ff8318;--wd-pip-shadow:0 0 7px #09eaff;--wd-radius:3%;--wd-trim:#25dce8}
+#wired-v0984-roll[data-style=space]{--wd-body:linear-gradient(145deg,#a79b83,#383f4c 20%,#141c2a 75%,#6b6358);--wd-edge:#d6a960;--wd-pip:#ffe4ab;--wd-glow:#d69a45;--wd-pip-shadow:0 0 6px #ffaf41,inset 0 0 2px white;--wd-radius:10%;--wd-trim:#88632e}
+#wired-v0984-roll[data-style=fantasy]{--wd-body:radial-gradient(ellipse at 25% 20%,#9960e2,#482078 35%,#200d42 72%,#54178b);--wd-edge:#e7b85c;--wd-pip:#ffda8d;--wd-glow:#ad54ff;--wd-pip-shadow:0 0 7px #ffae36,inset 0 0 2px #fff;--wd-radius:13%;--wd-trim:#c49844}
+#wired-v0984-roll[data-style=astral]{--wd-body:conic-gradient(from 35deg at 30% 40%,#bcfaff,#6a7bd9,#c5a0fb,#334da2,#47e2df,#e1fdff,#bcfaff);--wd-edge:#d9fcff;--wd-pip:#fff5cc;--wd-glow:#70cfff;--wd-pip-shadow:0 0 7px #f8e8ff,inset 0 0 3px #fff;--wd-radius:7%;--wd-trim:#c9eeff}
+#wired-v0984-roll .wd3-die{--size:clamp(26px,min(7.4vh,8vw),60px);position:relative;display:block;flex:0 0 auto;width:calc(var(--size)*1.42);height:calc(var(--size)*1.42);perspective:calc(var(--size)*6);filter:drop-shadow(0 7px 4px #0008);}
+#wired-v0984-roll .wd3-camera,#wired-v0984-roll .wd3-spin,#wired-v0984-roll .wd3-cube{position:absolute;inset:0;display:block;transform-style:preserve-3d;}
+#wired-v0984-roll .wd3-camera{transform:rotateX(-17deg) rotateY(-22deg);}
+#wired-v0984-roll .wd3-cube{transform:var(--result-turn);}
+#wired-v0984-roll .wd3-face{position:absolute;display:grid;place-items:center;box-sizing:border-box;width:var(--size);height:var(--size);left:50%;top:50%;margin:calc(var(--size)*-.5);transform:var(--face-turn) translateZ(calc(var(--size)*.5));backface-visibility:hidden;border:2px solid var(--wd-edge);border-radius:var(--wd-radius);background:var(--wd-body);box-shadow:inset 0 0 0 2px var(--wd-trim),inset 2px 2px 5px #ffffff55,inset -3px -3px 6px #0005,0 0 5px var(--wd-glow);}
+#wired-v0984-roll .wd3-face[data-face="3"],#wired-v0984-roll .wd3-face[data-face="5"]{filter:brightness(.86)}
+#wired-v0984-roll .wd3-pips{width:69%;height:69%;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);place-items:center;}
+#wired-v0984-roll .wd3-pips i{visibility:hidden;width:66%;aspect-ratio:1;border-radius:50%;background:var(--wd-pip);box-shadow:var(--wd-pip-shadow)}
+#wired-v0984-roll .wd3-pips i.on{visibility:visible}
+#wired-v0984-roll .is-unrolled .wd3-pips i{visibility:hidden}
+#wired-v0984-roll .is-unrolled .wd3-face::after{content:'?';position:absolute;font-size:calc(var(--size)*.38);font-weight:850;color:var(--wd-pip);}
+#wired-v0984-roll.wired-roll-rolling .wired-roll-seat:not(.is-out) .wd3-spin{animation:wd3-tumble var(--wired-dice-roll-ms,540ms) cubic-bezier(.22,.65,.4,1) both;}
+#wired-v0984-roll.wired-roll-rolling .wired-roll-seat:not(.is-out) .is-unrolled .wd3-pips i.on{visibility:visible}
+#wired-v0984-roll.wired-roll-rolling .wired-roll-seat:not(.is-out) .is-unrolled .wd3-face::after{content:none}
+@keyframes wd3-tumble{0%{transform:rotateX(0) rotateY(0)}45%{transform:translateY(-8px) rotateX(390deg) rotateY(230deg)}100%{transform:rotateX(720deg) rotateY(720deg)}}
+@media(prefers-reduced-motion:reduce){#wired-v0984-roll .wd3-spin{animation:none!important}}
+html[data-wired-motion=reduced] #wired-v0984-roll .wd3-spin{animation:none!important}
+@media(max-width:700px){#wired-v0984-roll .wd3-die{--size:clamp(23px,7vw,46px)}}

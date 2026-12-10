@@ -1,0 +1,91 @@
+/* WIRED TCG 0.91.8 — event character art uses original Classic/Sci-Fi
+   asset selection. All effects are behind the original sprite and outside
+   the interactive choices/buttons. */
+#huntermodal[open],
+#event-modal[data-theme="hunter"][open],
+#wired-v0914-hunter-loss[open],
+#wired-draw-reveal[open],
+#wired-v0918-audit-success[open]{
+  overflow:visible!important;
+  translate:clamp(65px,9vw,145px) 0;
+}
+#huntermodal[open],
+#event-modal[data-theme="hunter"][open]{max-width:min(740px,68vw)}
+#wired-draw-reveal[open]{width:min(850px,67vw);max-width:min(850px,67vw)}
+#wired-draw-reveal .wired-draw-shell{max-height:87vh;overflow-y:auto;border-radius:16px}
+.wired-v0918-event-hero{
+  position:absolute;box-sizing:border-box;--wired-hero-width:clamp(220px,28vw,440px);
+  left:calc(-1 * var(--wired-hero-width) - 12px);top:0;width:var(--wired-hero-width);height:100%;
+  pointer-events:none;user-select:none;z-index:1;isolation:isolate;
+}
+.wired-v0918-event-hero[hidden]{display:none!important}
+.wired-v0918-event-hero img{
+  position:absolute;inset:0;width:100%;height:100%;display:block;
+  object-fit:contain;object-position:center bottom;z-index:1;
+  filter:drop-shadow(0 0 10px #75e5bd80) drop-shadow(0 13px 14px #000c);
+}
+.wired-v0918-event-hero-glow{
+  position:absolute;inset:3%;z-index:0;
+  background:radial-gradient(ellipse at 50% 68%,#70bd465d 0%,#42e2bd3b 33%,#4bfb9a0a 65%,transparent 78%);
+  filter:blur(13px);border-radius:50%;
+  animation:wired-v0918-pulse 3.6s ease-in-out infinite alternate;
+}
+.wired-v0918-event-hero::after{
+  content:"";position:absolute;inset:3%;z-index:2;
+  background:radial-gradient(circle at 25% 17%,#f2fff5 0 1.8px,transparent 4px),
+    radial-gradient(circle at 88% 38%,#81ffe2 0 1.6px,transparent 4px),
+    radial-gradient(circle at 16% 69%,#baffd4 0 1.3px,transparent 4px),
+    radial-gradient(circle at 80% 84%,#ebfff7 0 1.6px,transparent 4px);
+  filter:drop-shadow(0 0 6px #42eecf);
+  animation:wired-v0918-pulse 3s ease-in-out infinite alternate;
+}
+html[data-wired-style="scifi"] .wired-v0918-event-hero-glow{
+  background:radial-gradient(ellipse at 50% 65%,#2dcfff76 0%,#43e7fb32 31%,#8b50fd19 62%,transparent 78%);
+}
+html[data-wired-style="scifi"] .wired-v0918-event-hero img{
+  filter:drop-shadow(0 0 15px #46dfff8c) drop-shadow(0 14px 16px #000d);
+}
+@keyframes wired-v0918-pulse{from{opacity:.65;transform:scale(.96)}to{opacity:1;transform:scale(1.03)}}
+/* Preserve Audit/Head Hunter choice click targets, and original card art. */
+#wired-v0918-audit-success{
+  box-sizing:border-box;width:min(850px,68vw);max-width:min(850px,68vw);
+  color:#eafff8;border:1px solid #46dba6;border-radius:16px;padding:0;
+  background:linear-gradient(145deg,#0b2d33,#061524 75%);
+  box-shadow:0 0 35px #2dffc54a,0 28px 95px #000c;
+}
+#wired-v0918-audit-success::backdrop{background:#020e1bcc;backdrop-filter:blur(6px)}
+.wired-v0918-success-shell{padding:clamp(17px,2.7vw,30px);max-height:85vh;overflow-y:auto}
+.wired-v0918-success-kicker{font-size:12px;letter-spacing:.13em;font-weight:900;color:#8eeec1}
+.wired-v0918-success-stakes{border:1px solid #ca365c99;border-radius:12px;
+  padding:12px;display:flex;align-items:center;gap:18px;background:linear-gradient(115deg,#601a3055,#0b294344);margin-top:15px}
+.wired-v0918-success-stakes img{width:66px;height:100px;object-fit:contain}
+.wired-v0918-success-stakes strong{display:block;font-size:clamp(15px,2vw,24px);margin-bottom:8px;color:#f2faff}
+.wired-v0918-success-stakes small{color:#b1cfdf;font-size:13px}
+#wired-v0918-success-title{text-transform:uppercase;color:#b1ffe1;font-size:clamp(27px,3.5vw,43px);margin:20px 0 8px;letter-spacing:.06em}
+.wired-v0918-success-description{font-size:clamp(14px,1.8vw,19px);color:#d5f0f5;margin:0 0 17px}
+.wired-v0918-success-cards{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;margin:14px 0}
+.wired-v0918-success-cards img{height:clamp(105px,19vh,155px);width:100px;object-fit:contain}
+.wired-v0918-success-cards span{font-weight:900;color:#b4ffcd}
+.wired-v0918-success-continue{display:block;width:100%;padding:14px 16px;margin-top:13px;border:1px solid #68ffcf;border-radius:10px;
+  background:linear-gradient(95deg,#08665a,#049f80);color:#fff;font-weight:900;font-size:16px;cursor:pointer}
+.wired-v0918-success-continue:hover{filter:brightness(1.15)}
+html[data-wired-style="classic"] #wired-v0918-audit-success{border-color:#70bd46;box-shadow:0 0 34px #70bd4645,0 28px 95px #000c}
+html[data-wired-style="classic"] #wired-v0918-success-title{color:#b4f59b}
+html[data-wired-style="scifi"] #wired-v0918-audit-success{border-color:#42dfff;box-shadow:0 0 35px #42dfff48,0 28px 95px #000c}
+html[data-wired-style="scifi"] #wired-v0918-success-title{color:#c7faff}
+@media(min-width:1101px) and (max-width:1450px){
+ #huntermodal[open],#event-modal[data-theme="hunter"][open],#wired-draw-reveal[open],
+ #wired-v0914-hunter-loss[open],#wired-v0918-audit-success[open]{translate:clamp(70px,8vw,110px) 0}
+ .wired-v0918-event-hero{--wired-hero-width:clamp(220px,24vw,345px)}
+}
+@media(max-width:1100px){
+ #huntermodal[open],#event-modal[data-theme="hunter"][open],#wired-draw-reveal[open],
+ #wired-v0914-hunter-loss[open],#wired-v0918-audit-success[open]{max-width:70vw;width:70vw;translate:clamp(22px,3vw,42px) 0}
+ .wired-v0918-event-hero{--wired-hero-width:clamp(110px,17vw,210px)}
+}
+@media(max-width:760px){
+ #huntermodal[open],#event-modal[data-theme="hunter"][open],#wired-draw-reveal[open],
+ #wired-v0914-hunter-loss[open],#wired-v0918-audit-success[open]{max-width:94vw;width:94vw;translate:0 0}
+ .wired-v0918-event-hero{display:none!important}
+}
+@media(prefers-reduced-motion:reduce){.wired-v0918-event-hero-glow,.wired-v0918-event-hero::after{animation:none}}

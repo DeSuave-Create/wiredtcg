@@ -1,0 +1,75 @@
+/* WIRED TCG v0.99.02 — full-view launcher layout. Keep the whole main menu visible on one screen without page scrolling. */
+html,body{height:100%}
+body{overflow:hidden;padding:8px 0}
+.shell{width:min(1180px,calc(100vw - 20px));max-height:calc(100vh - 16px);display:flex;flex-direction:column}
+.head{padding:18px 28px 14px}
+.word{font-size:clamp(30px,4vw,44px)}
+.logo{width:56px;height:56px}
+.slashes{font-size:30px}
+.sub{margin-top:2px;font-size:10px}
+.lead{font-size:14px;margin:10px 0 0}
+.body{padding:14px 18px 12px;display:flex;flex-direction:column;gap:12px;overflow:hidden}
+.footer{padding:0 18px 12px;font-size:10px}
+.note{margin-top:0;font-size:11px;line-height:1.42}
+.wired-v0911-style-picker,.wired-v091-pick-area,.wired-v0985-mode-section,.wired-v0985-ready,.panel{margin-top:0!important;padding:12px 14px}
+.wired-v0911-style-heading,.wired-v091-pick-head,.wired-v0985-section-head{margin-bottom:9px}
+.wired-v0911-style-heading h2,.wired-v091-pick-head h2,.wired-v0985-section-head h2{font-size:17px;margin:2px 0 3px}
+.wired-v0911-style-heading p,.wired-v091-pick-head p,.wired-v0985-section-head p{font-size:10px;line-height:1.3}
+#wired-v0911-style-status,#wired-v091-picked{font-size:10px;padding:5px 8px}
+.wired-v0911-style-options{gap:8px}
+.wired-v0911-style-button{padding:8px 5px;gap:5px;border-radius:9px}
+.wired-v0911-style-button img{width:76px;height:76px}
+.wired-v0911-style-button strong{font-size:12px}
+.wired-v0911-style-button small{font-size:8px;line-height:1.22}
+.wired-v091-launch-cards{gap:6px}
+.wired-v091-launch-choice{min-height:102px;padding:4px 2px 5px;gap:2px}
+.wired-v091-launch-choice img{height:68px}
+.wired-v091-launch-choice span{font-size:8px}
+.wired-v091-pick-foot{margin-top:8px;font-size:9px}
+.wired-v0985-mode-section .modes{gap:10px}
+.wired-v0985-mode-section .mode,.mode{min-height:156px;padding:12px 12px;gap:8px;border-radius:12px}
+.wired-v0985-mode-section .symbol,.symbol{width:42px;height:42px;font-size:22px;border-radius:12px}
+.wired-v0985-mode-section .name,.name{font-size:17px}
+.wired-v0985-mode-section .detail,.detail{font-size:11px;line-height:1.4}
+.wired-v0985-mode-section .action,.action{font-size:11px}
+.wired-v0985-options{gap:10px;margin:8px 0}
+.wired-v0985-options label{gap:5px;font-size:10px}
+.wired-v0985-options input,.wired-v0985-options select{padding:9px 10px;font-size:12px}
+.wired-v0985-info,.wired-v0985-hint,#wired-v0985-summary{font-size:11px}
+.wired-v0985-go{margin-top:8px;padding-top:8px}
+.wired-v0985-start{padding:11px 28px;font-size:14px}
+.panel h2{font-size:14px;margin-bottom:5px}
+.panel p,.status{font-size:12px}
+@media (max-height:1100px){
+  .shell{width:min(1180px,calc(100vw - 16px));max-height:calc(100vh - 10px)}
+  .head{padding:16px 24px 12px}
+  .body{padding:12px 16px 10px;gap:10px}
+  .wired-v0911-style-picker,.wired-v091-pick-area,.wired-v0985-mode-section,.wired-v0985-ready,.panel{padding:11px 12px}
+  .wired-v0911-style-button img{width:72px;height:72px}
+  .wired-v091-launch-choice{min-height:96px}
+  .wired-v091-launch-choice img{height:62px}
+  .mode{min-height:146px}
+}
+@media (max-height:1000px){
+  .head{padding:13px 20px 10px}
+  .word{font-size:clamp(28px,3.6vw,38px)}
+  .logo{width:48px;height:48px}
+  .slashes{font-size:26px}
+  .lead{font-size:13px;margin-top:8px}
+  .wired-v0911-style-picker,.wired-v091-pick-area,.wired-v0985-mode-section,.wired-v0985-ready,.panel{padding:10px 11px}
+  .wired-v0911-style-heading h2,.wired-v091-pick-head h2,.wired-v0985-section-head h2{font-size:16px}
+  .wired-v0911-style-button img{width:66px;height:66px}
+  .wired-v091-launch-choice{min-height:90px}
+  .wired-v091-launch-choice img{height:58px}
+  .mode{min-height:136px;padding:10px 10px;gap:7px}
+  .symbol{width:38px;height:38px;font-size:20px}
+  .name{font-size:16px}
+  .detail{font-size:10px}
+  .wired-v0985-start{padding:10px 24px;font-size:13px}
+  .footer{padding:0 14px 10px}
+}
+@media(max-width:1040px){
+  body{overflow:auto}
+  .shell{max-height:none}
+  .body{overflow:visible}
+}

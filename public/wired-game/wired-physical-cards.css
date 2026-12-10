@@ -1,0 +1,18 @@
+.wired-physical-flight{position:fixed!important;z-index:1200!important;pointer-events:none!important;object-fit:contain!important;transform-origin:center!important;border-radius:4px;will-change:transform;user-select:none;max-width:none!important;max-height:none!important;margin:0!important;animation:none!important}
+@media(prefers-reduced-motion:reduce){.wired-physical-flight{display:none!important}}html[data-wired-motion=reduced] .wired-physical-flight{display:none!important}
+
+/* The authoritative SVG remains interactive; its prior visual is held until landing. */
+.wired-impact-pending{opacity:0!important}.wired-pre-impact{z-index:6!important;pointer-events:none!important;animation:none!important;opacity:1!important;max-width:none!important;max-height:none!important}.wired-pre-impact *{pointer-events:none!important;animation:none!important}.wired-physical-flight{filter:drop-shadow(0 6px 5px #0008);}
+
+/* HF22: a held board is visual only; prevent clicks on not-yet-landed equipment. */
+.wired-impact-pending{pointer-events:none!important}.wired-impact-pending *{pointer-events:none!important}.wired-pre-impact{overflow:hidden!important;box-sizing:border-box!important}
+
+/* Equipment flights only animate composited translation/scale, not per-frame shadows. */
+.wired-equipment-flight{filter:none!important;box-shadow:0 5px 12px #0006;will-change:transform;}
+/* A moving network should not have a second independent bobbing transform. */
+html[data-wired-page=ffa] .battle-svg .online-card{animation:none!important;}
+
+/* HF34: direct, stationary equipment placement in every desktop mode. */
+.wired-impact-host{position:relative!important}
+.wired-equipment-flight{box-shadow:none!important;border-radius:0!important;transition:none!important;opacity:1!important;}
+html[data-wired-page] :is(.battle-svg .online-card,.network-svg .node-svg.online,.lan-net-svg .svg-node.wired-online,.battle-svg .powered-platform,.mini-equipment.powered){animation:none!important;transition:none!important;}

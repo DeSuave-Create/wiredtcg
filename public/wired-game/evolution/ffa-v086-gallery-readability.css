@@ -1,0 +1,153 @@
+/* WIRED v0.86 — Gallery opponent names and BTC readability.
+   Presentation-only refinement. Preserve card art, game data, target locks,
+   AI panels and the five-player board structure. */
+
+/* Keep a useful share of the Gallery's width for scores/classifications. */
+.opponents-area[data-view="gallery"] .gallery-layout {
+  grid-template-columns:minmax(0,1fr) clamp(170px,29%,238px);
+}
+
+/* Featured AI: an actual nameplate and high-contrast BTC readout. */
+.gallery-feature-head {
+  min-height:44px;
+  padding:6px 11px;
+  background:linear-gradient(90deg,#6e1831,#2c1025 78%,#170d20);
+}
+.gallery-feature-head strong {
+  color:#fff;
+  font-size:clamp(14px,1.12vw,18px);
+  font-weight:950;
+  line-height:1.12;
+  text-shadow:0 1px 3px #000b;
+}
+.gallery-feature-head>span { color:#e3cbd5;font-size:11px;font-weight:700; }
+.gallery-feature-head>b {
+  color:#fff;
+  font-size:clamp(20px,1.55vw,24px);
+  font-weight:950;
+  line-height:1;
+  font-variant-numeric:tabular-nums;
+  background:#081624c9;
+  border:1px solid #e760868a;
+  border-radius:7px;
+  padding:6px 8px;
+  text-shadow:0 0 9px #ff77965e;
+}
+.gallery-feature-head>b small{font-size:11px;font-weight:850;color:#fff1f4}
+
+/* Full-height opponent sidebar: don't force the name and BTC onto one
+   illegibly tiny line. Give each a clear line above the real card art. */
+.gallery-summary { padding:7px 8px; }
+.gallery-summary.gallery-active { padding:6px 7px; }
+.gallery-summary-head {
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  justify-content:flex-start;
+  gap:4px;
+  min-height:51px;
+  flex:0 0 auto;
+  padding:1px 2px 3px;
+}
+.gallery-summary-head strong {
+  display:block;
+  width:100%;
+  color:#fff;
+  font-size:clamp(13px,.94vw,16px);
+  font-weight:950;
+  line-height:1.14;
+  white-space:normal;
+  overflow-wrap:anywhere;
+  overflow:visible;
+  text-overflow:clip;
+  text-shadow:0 1px 3px #000b;
+}
+.gallery-summary-head b {
+  display:inline-flex;
+  align-items:baseline;
+  align-self:flex-start;
+  margin:0;
+  gap:3px;
+  color:#fff;
+  font-size:clamp(18px,1.25vw,22px);
+  font-weight:950;
+  line-height:1;
+  font-variant-numeric:tabular-nums;
+  padding:3px 7px 4px;
+  background:#0a1b2ddc;
+  border:1px solid #54bfd3a8;
+  border-radius:6px;
+  box-shadow:inset 0 0 5px #28bbdb15;
+}
+.gallery-summary-head b small {font-size:10px;font-weight:900;color:#e4f7ff}
+.gallery-summary.gallery-active .gallery-summary-head b {
+  border-color:#ff8eac;
+  background:#4d192fe3;
+}
+.gallery-summary-caption {
+  margin-top:2px;
+  color:#dbfaff;
+  font-size:10px;
+  font-weight:900;
+  letter-spacing:.015em;
+}
+.gallery-summary-classes{padding:2px 0 1px}
+
+/* Even the three mini-previews need legible IDs and scores. */
+.gallery-thumb-head {
+  display:flex;
+  flex-wrap:wrap;
+  align-content:center;
+  align-items:center;
+  min-height:39px;
+  padding:4px 7px;
+  gap:2px;
+  background:linear-gradient(110deg,#6b1d37,#301024);
+}
+.gallery-thumb-head strong {
+  width:100%;
+  color:#fff;
+  font-size:clamp(11px,.78vw,13px);
+  font-weight:900;
+  line-height:1.1;
+  white-space:normal;
+  overflow-wrap:anywhere;
+  overflow:visible;
+  text-overflow:clip;
+  text-shadow:0 1px 2px #000b;
+}
+.gallery-thumb-head b {
+  color:#fff;
+  font-size:clamp(13px,1vw,16px);
+  font-weight:950;
+  line-height:1;
+  font-variant-numeric:tabular-nums;
+}
+.gallery-thumb-head b small{font-size:10px;font-weight:800;color:#f8dce7}
+
+@media(max-width:1220px){
+ .opponents-area[data-view="gallery"] .gallery-layout {
+  grid-template-columns:minmax(0,1fr) clamp(145px,32%,205px);
+ }
+ .gallery-feature-head{padding:5px 7px}
+ .gallery-feature-head strong{font-size:14px}
+ .gallery-feature-head>b{font-size:19px;padding:4px 5px}
+ .gallery-summary{padding:5px}
+ .gallery-summary.gallery-active{padding:4px}
+ .gallery-summary-head{min-height:49px;gap:2px}
+ .gallery-summary-head strong{font-size:13px}
+ .gallery-summary-head b{font-size:18px;padding:2px 5px}
+ .gallery-summary-classes{gap:3px}
+ .gallery-thumb-head{min-height:37px;padding:3px 4px}
+ .gallery-thumb-head strong{font-size:11px}
+}
+@media(max-height:760px){
+ .gallery-summary-head{min-height:42px;gap:2px;padding:0 1px 2px}
+ .gallery-summary-head strong{font-size:13px;line-height:1.07}
+ .gallery-summary-head b{font-size:17px;padding:2px 5px}
+ .gallery-summary-caption{font-size:9px;padding-top:2px;margin-top:0}
+ .gallery-thumb-head{min-height:34px}
+ .gallery-thumb-head strong{font-size:11px;line-height:1}
+ .gallery-thumb-head b{font-size:12px}
+ .gallery-feature-head{min-height:34px}
+}

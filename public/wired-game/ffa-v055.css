@@ -1,0 +1,138 @@
+/* v0.55 — expanded tactical AI engagement, responsive hand, cinematic events */
+.arena{position:relative}
+#inspect-modal[hidden]{display:none!important}
+#inspect-modal.inspect-overlay{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:1px solid #4ecdf5;border-radius:10px;background:linear-gradient(110deg,#071d30f5,#120f2bee);box-shadow:inset 0 0 40px #0494c829,0 0 24px #00cfff38;z-index:20;overflow:hidden;color:#efffff;display:block}
+#inspect-modal .inspect-shell{width:100%;height:100%;padding:10px;gap:8px;display:flex;flex-direction:column}
+#inspect-modal .inspect-top{padding:0 3px 8px;gap:9px;flex-wrap:nowrap}
+#inspect-modal #inspect-name{font-size:clamp(12px,1.25vw,19px);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#inspect-modal #inspect-name small{display:block;font-size:9px;color:#76dcef;letter-spacing:.12em}
+#inspect-modal .inspect-body{min-height:0;flex:1;display:grid;grid-template-columns:minmax(120px,19%) minmax(0,1fr) minmax(130px,18%);gap:9px}
+#inspect-modal .inspect-player{background:linear-gradient(#0b443a,#07252edb);border:1px solid #33d7a6;border-radius:9px;display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden;padding:9px;box-shadow:inset 0 0 20px #26ff9d24}
+#inspect-modal .inspect-player h3{font-size:12px;margin:0;color:#8bffd9;letter-spacing:.08em}
+#inspect-modal .inspect-player p{font-size:10px;color:#a8d9d6;margin:4px 0}
+#inspect-modal .inspect-player-network{min-height:0;flex:1;border:1px solid #287d68;border-radius:6px;position:relative;background:linear-gradient(#00352a80,#07202a)}
+#inspect-modal .inspect-player-network .battle-svg{height:100%;width:100%}
+#inspect-modal #inspect-player-classes{padding-top:6px;min-height:105px;display:flex;flex-direction:column;gap:4px}
+#inspect-modal #inspect-player-classes strong{font-size:9px;color:#a8f9ff}
+#inspect-modal .inspect-class-slots{display:flex;justify-content:center;gap:6px;align-items:center;min-height:72px;flex:1}
+#inspect-modal .inspect-class-slots .class-slot{height:75px;width:56px;min-width:40px;font-size:9px}
+#inspect-modal .inspect-class-slots img{height:72px;max-width:54px}
+#inspect-modal .inspect-network{position:relative;background:linear-gradient(#2d1532c9,#081a2bdc),url('assets/ui/opponent-energy.svg') center/cover;box-shadow:inset 0 0 22px #ff448836;display:flex;flex-direction:column;min-height:0}
+#inspect-modal .inspect-network-title{font-size:11px;font-weight:900;letter-spacing:.08em;color:#ffc4e9;background:#3b1531;border-bottom:1px solid #df528d;padding:8px 10px;display:flex;align-items:center;justify-content:space-between;gap:5px}
+#inspect-modal .inspect-network-title span{font-size:9px;color:#d7a7c6}
+#inspect-modal .inspect-network .battle-svg{flex:1;min-height:0;height:0}
+#inspect-modal .inspect-info{padding:10px;overflow:auto}
+#inspect-modal .inspect-info b{font-size:11px;color:#7edff9}
+#inspect-modal .inspect-info p{font-size:10px;line-height:1.5}
+#inspect-modal .inspect-foe-classes{display:flex;gap:6px;flex-wrap:wrap;margin:7px 0}
+#inspect-modal .inspect-foe-class{border:1px solid #db80ff;border-radius:5px;background:#181637;min-height:75px;cursor:crosshair}
+#inspect-modal .inspect-foe-class:hover{box-shadow:0 0 14px #ea6dff}
+#inspect-modal .inspect-foe-classes img{height:76px;max-width:55px;object-fit:contain;margin:3px}
+#inspect-modal .inspect-footnote{border-top:1px solid #296c81;padding-top:5px;color:#88e4f4;text-align:center;font-size:10px;letter-spacing:.08em}
+#inspect-modal .drop-target,#inspect-modal .drop-target .battle-svg{outline:2px solid #61ffd2;outline-offset:-2px;box-shadow:inset 0 0 24px #3cffa744}
+#inspect-modal .nav-ai .minor{padding:7px 8px}
+/* Cinematic event prompts: keep true card rules, differentiate defend vs allow */
+#event-modal{width:min(740px,94vw);max-width:min(740px,94vw);border:1px solid #fb547b;background:radial-gradient(ellipse at 10% 0%,#78213b70,transparent 60%),linear-gradient(155deg,#180b1c,#061b30);box-shadow:0 0 60px #e9285b6b,0 25px 110px #000e}
+#event-modal[data-theme=hunter]{border-color:#2dbbfa;background:radial-gradient(ellipse at 10% 0%,#106bbb75,transparent 60%),linear-gradient(155deg,#091c38,#091824);box-shadow:0 0 60px #208dfb6b,0 25px 110px #000e}
+#event-modal .modal-card{min-width:0;padding:22px;gap:13px}
+.cinematic-kicker{color:#8bdff9;font-size:10px;letter-spacing:.18em;font-weight:1000;text-transform:uppercase}
+#event-modal .cinematic-kicker{color:#ffacbc}
+#event-modal[data-theme=hunter] .cinematic-kicker{color:#8cddff}
+#event-title{font-size:clamp(22px,3vw,34px);letter-spacing:.07em;text-shadow:0 0 24px #f7647a}
+#event-modal[data-theme=hunter] #event-title{text-shadow:0 0 24px #56beff}
+.event-visual{display:flex;align-items:center;gap:16px;padding:10px;border:1px solid #fa6a855c;border-radius:9px;background:#170d2188;overflow:hidden;min-height:115px;position:relative}
+.event-visual:before{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(125deg,transparent 32%,#ffffff0d 48%,transparent 65%);animation:wired-event-scan 3s ease-in-out infinite}
+@keyframes wired-event-scan{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+.event-art img{height:102px;width:70px;object-fit:contain;filter:drop-shadow(0 0 9px #fc3761)}
+#event-modal[data-theme=hunter] .event-art img{filter:drop-shadow(0 0 9px #2bceff)}
+.event-stakes{display:flex;flex-direction:column;gap:7px}
+.event-stakes strong{font-size:16px}
+.event-stakes strong span{color:#ffb45a;padding:0 4px}
+.event-stakes small{color:#bed5df;font-size:12px}
+.event-stakes em{color:#ffc166;border:1px solid #edbb54;border-radius:4px;padding:4px;font-size:10px;font-style:normal;font-weight:900}
+#event-modal #event-options{max-height:35vh}
+.event-action{min-height:62px;flex:1 1 195px;max-width:none;border-radius:9px;color:white;font-size:15px;letter-spacing:.05em;font-weight:900;padding:12px 15px;transition:filter .14s,transform .14s,box-shadow .14s;border:1px solid #aaa}
+.event-action.defend{background:linear-gradient(120deg,#08654f,#08a97c);border-color:#54f8ce;box-shadow:0 0 19px #04fbc266,inset 0 0 15px #55ffd139}
+.event-action.allow{background:linear-gradient(120deg,#644027,#ae6c22);border-color:#ffcc76;box-shadow:0 0 13px #ff9c3466}
+.event-action:hover:not(:disabled),.choice:hover:not(:disabled),.primary:hover:not(:disabled){filter:brightness(1.16);transform:translateY(-2px)}
+.event-action:focus-visible,.choice:focus-visible{outline:3px solid #e6fcff;outline-offset:2px}
+.counter-warning{font-size:11px;color:#ffb46c;padding:8px 0}
+#target-modal{border:1px solid #35d8f8;background:linear-gradient(155deg,#0a2e47,#0b172e);box-shadow:0 0 55px #18aafd45}
+#target-modal[data-theme=connection]{border-color:#b46aff;background:radial-gradient(ellipse at 80% 0%,#693aa04f,transparent 55%),linear-gradient(160deg,#13162d,#071f30);box-shadow:0 0 55px #a44bff55}
+#target-modal .cinematic-kicker{color:#bfaaff}
+#target-modal h2{font-size:23px;letter-spacing:.03em;color:#dbf8ff}
+#target-modal .choice{border:1px solid #5199c2;background:linear-gradient(160deg,#13405b,#0c2238);box-shadow:inset 0 0 15px #2cd4fe22;transition:transform .15s,box-shadow .15s}
+#target-modal[data-theme=connection] .choice{border-color:#9169db;background:linear-gradient(155deg,#30315c,#14213e)}
+#target-modal .choice:hover{border-color:#5bffdc;box-shadow:0 0 16px #6dfde778}
+#target-modal .choice:first-child:not(:disabled){border-color:#4bffce;box-shadow:0 0 12px #17e9b83c}
+#target-modal .target-options{max-height:48vh}
+@media (prefers-reduced-motion:reduce){.event-visual:before{animation:none}.event-action,.choice,.primary{transition:none!important}}
+@media(max-width:1050px){#inspect-modal .inspect-body{grid-template-columns:130px minmax(0,1fr) 140px}#inspect-modal .inspect-network-title span{display:none}#inspect-modal .inspect-shell{padding:7px}}
+@media(max-height:740px){#inspect-modal .inspect-top{padding-bottom:4px}#inspect-modal .inspect-player p{display:none}#inspect-modal .inspect-footnote{font-size:8px}#inspect-modal .inspect-player h3{font-size:10px}}
+
+/* Guided Cable chooser — Switch and Computer selections visible simultaneously. */
+#target-modal:has(.guided-cable-options){width:min(840px,95vw);max-width:min(840px,95vw)}
+#target-modal .guided-cable-options{display:flex;flex-direction:column;flex-wrap:nowrap;max-height:56vh;overflow-y:auto;gap:10px}
+.guided-group{border:1px solid #6d56a1;border-radius:10px;background:#1a1e3b9e;padding:10px;display:flex;gap:8px;flex-wrap:wrap}
+.guided-group h3{margin:0 0 4px;width:100%;font-size:12px;color:#a6e8ff;letter-spacing:.08em}
+#target-modal .guided-card{flex:0 0 108px;max-width:128px;min-width:95px;min-height:116px}
+#target-modal .guided-card img{height:73px}
+#target-modal .guided-card.picked{border:2px solid #6bffdb;background:#10564c;box-shadow:0 0 15px #36ffc87c}
+#target-modal .no-upstream{font-size:30px;color:#d4a9ff}
+.guided-actions .event-action{flex:1;min-width:160px}
+.guided-group .choice small{font-size:9px}
+
+/* v0.56: clear, non-blocking result of a defeated player-initiated AUDIT. */
+.notify.audit-blocked{border-color:#ff647e;background:linear-gradient(110deg,#471626,#241222);color:#fff2f5;font-size:clamp(14px,1.6vw,20px);font-weight:1000;letter-spacing:.085em;justify-content:center;text-align:center;box-shadow:0 0 22px #fc527a55;animation:audit-block-notice .38s ease-out}
+@keyframes audit-block-notice{from{filter:brightness(1.8)}to{filter:brightness(1)}}
+@media(prefers-reduced-motion:reduce){.notify.audit-blocked{animation:none}}
+
+/* v0.59: in-place spatial connection selection mirrors the FFA battlefield. */
+#target-modal:has(.guided-board-options){width:min(930px,96vw);max-width:min(930px,96vw)}
+#target-modal .guided-board-options{display:flex;flex-direction:column;flex-wrap:nowrap;max-height:62vh;overflow-y:auto;gap:9px}
+.guided-board{background:linear-gradient(120deg,#10323e,#092235);border:1px solid #326c80;border-radius:9px;padding:8px;min-height:0}
+.guided-board-heading{color:#83dace;font-size:10px;letter-spacing:.1em;font-weight:900;margin:3px 5px 7px}
+.guided-board-scroll{width:100%;overflow:auto;max-height:44vh;display:flex;justify-content:center}
+.guided-board-map{display:block;width:100%;height:auto;max-height:42vh;min-height:220px;overflow:visible}
+.guided-position{outline:none}.guided-position.guided-selectable{cursor:pointer}
+.guided-position .guided-frame{fill:#132d3e;stroke:#4b6978;stroke-width:1.4}
+.guided-position.guided-ineligible{opacity:.53}
+.guided-position.guided-selectable .guided-frame{fill:#143d36;stroke:#49efb0;stroke-width:2.7}
+.guided-position.guided-selectable:hover .guided-frame,.guided-position.guided-selectable:focus .guided-frame{stroke:#b6ffdc;stroke-width:4}
+.guided-position.picked .guided-frame{fill:#155f50;stroke:#89ffe0;stroke-width:4}
+.guided-position .guided-status-bar{fill:#193746}
+.guided-position.guided-selectable .guided-status-bar{fill:#17624e}
+.guided-position.picked .guided-status-bar{fill:#168a65}
+.guided-position .guided-status-text{fill:#e8fff9;font-size:9px;font-weight:bold;pointer-events:none}
+.guided-summary{margin:0!important;color:#a0e5e2!important;font-size:12px!important;font-weight:800}
+.guided-board-actions{display:flex;gap:9px;flex-wrap:wrap}
+.guided-board-actions .event-action{flex:1;min-width:200px}
+@media(max-width:720px){.guided-board-map{min-height:180px}.guided-board-actions .event-action{min-width:140px}}
+
+/* v0.63: selected guided-connection cards have a conspicuous yellow glow.
+   SVG group filter outlines the ORIGINAL card artwork without replacing it. */
+.guided-position.guided-selectable.picked{
+ filter:drop-shadow(0 0 4px #ffe241) drop-shadow(0 0 11px #ffc400) drop-shadow(0 0 16px #ffd43c);
+}
+.guided-position.guided-selectable.picked .guided-frame{
+ fill:#695014;stroke:#ffe84a;stroke-width:5;
+}
+.guided-position.guided-selectable.picked .guided-status-bar{fill:#8c6a00}
+.guided-position.guided-selectable.picked .guided-status-text{fill:#fffce2}
+@media(prefers-reduced-motion:reduce){.guided-position.guided-selectable.picked{filter:drop-shadow(0 0 8px #ffdc39)}}
+
+/* v0.67: make expanded AI navigation/close controls clearly discoverable. */
+#inspect-modal .nav-ai{display:flex;align-items:center;gap:10px;flex-shrink:0}
+#inspect-modal .nav-ai button{font-size:clamp(12px,1vw,15px);font-weight:900;letter-spacing:.045em;min-height:45px;min-width:112px;padding:10px 16px;border-radius:9px;border:2px solid #57d7ff;background:linear-gradient(180deg,#1b5c7b,#0b304c);color:#fff;box-shadow:0 0 12px #38caff54,inset 0 1px 0 #b5f5ff40;cursor:pointer;transition:background .15s,box-shadow .15s,transform .15s}
+#inspect-modal .nav-ai button:hover,#inspect-modal .nav-ai button:focus-visible{background:linear-gradient(180deg,#257b9e,#105078);box-shadow:0 0 18px #54dfff8c;transform:translateY(-1px);outline:2px solid #dcffff;outline-offset:2px}
+#inspect-modal .nav-ai button.close{min-width:50px;width:50px;min-height:46px;padding:6px;font-size:22px;background:linear-gradient(180deg,#9e3657,#5e203c);border-color:#ff8eaa;box-shadow:0 0 14px #ff608a66}
+#inspect-modal .nav-ai button.close:hover,#inspect-modal .nav-ai button.close:focus-visible{background:#b63b5e;box-shadow:0 0 22px #ff7baaab}
+@media(max-width:840px){#inspect-modal .nav-ai{gap:5px}#inspect-modal .nav-ai button{min-width:83px;font-size:11px;padding:8px}#inspect-modal .nav-ai button.close{min-width:42px;width:42px}}
+
+/* v0.76: Guided Connection must show actual issue cards, even for floating
+   or currently ineligible equipment. Selected-card gold glow stays intact. */
+.guided-position .wired-attached-issues{filter:drop-shadow(0 0 4px #ff385a);pointer-events:none}
+.guided-position .wired-issue-layer{opacity:.98;pointer-events:none}
+.guided-position .guided-issue-caption{fill:#ff9aab;font-size:7px;font-weight:800;pointer-events:none}
+.guided-position.guided-has-issues:not(.picked) .guided-frame{stroke:#ff637a}
+.guided-position.guided-selectable.picked .guided-frame{stroke:#ffdc39}

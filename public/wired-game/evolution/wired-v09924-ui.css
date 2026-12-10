@@ -1,0 +1,23 @@
+/* 0.99.24: dedicated hand portrait track, scroll-safe cards and compact events. */
+body:has(#handcards) .hand-content{display:grid!important;grid-template-columns:minmax(0,clamp(62px,9vw,145px)) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:4px 6px;min-height:0;min-width:0;padding:5px;box-sizing:border-box;overflow:hidden!important}
+body:has(#handcards) .hand-heading{grid-column:1/-1;grid-row:1;min-width:0;height:auto;flex-wrap:wrap}
+body:has(#handcards) .hand-content>.wired-v091-human{grid-column:1;grid-row:2;position:relative!important;inset:auto!important;align-self:stretch;justify-self:stretch;width:100%!important;height:100%!important;max-height:100%;min-width:0;min-height:0;padding:4px 4px 12px;box-sizing:border-box;overflow:hidden}
+body:has(#handcards) .hand-content>.wired-v091-human img{min-height:0;max-height:100%;object-fit:contain;flex:1 1 0}
+body:has(#handcards) .hand-content>.wired-v091-human span{min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+body:has(#handcards) #handcards{grid-column:2;grid-row:2;min-height:0;min-width:0;max-width:100%;padding:8px 6px!important;box-sizing:border-box;justify-content:safe center!important;overflow-x:auto!important;overflow-y:hidden!important;scrollbar-width:thin;align-items:center}
+body:has(#handcards) #handcards>.hand-card{flex:0 0 auto!important;height:min(100%,170px)!important;width:auto!important;aspect-ratio:678/1054;max-height:100%;box-sizing:border-box}
+body:has(#handcards) #handcards>.hand-card img{object-fit:contain;max-width:100%;max-height:100%}
+body.wired-solo-09909 .hand-row>.wired-v091-human img{min-height:0;max-height:100%;flex:1 1 0;object-fit:contain}
+body.wired-solo-09909 #hand{scrollbar-gutter:stable;padding:8px!important}
+body.wired-solo-09909 #hand>.card{height:min(var(--solo-card-h),100%)!important;flex-shrink:0!important}
+body:has(#handcards) .hand-controls{min-height:0;align-content:center}
+body:has(#handcards) .hand-controls button{overflow-wrap:anywhere;white-space:normal;min-width:0}
+:is(body.wired-solo-09909,body:has(#handcards)) button:focus-visible{outline:2px solid #efffcf;outline-offset:-3px}
+/* Keep the event character visible inside the dialog at compact widths; scroll the whole dialog. */
+@media(max-width:1100px), (max-height:650px){
+ :is(body.wired-solo-09909,body:has(#handcards)) dialog[open]{max-width:calc(100vw - 24px)!important;max-height:calc(100dvh - 24px)!important;box-sizing:border-box;overflow:auto!important;overscroll-behavior:contain}
+ :is(#huntermodal,#event-modal[data-theme="hunter"],#wired-draw-reveal,#wired-v0914-hunter-loss,#wired-v0918-audit-success)[open]{translate:none!important;width:min(740px,calc(100vw - 24px))!important;margin:auto!important}
+ dialog[open]>.wired-v0918-event-hero:not([hidden]){display:block!important;position:relative!important;inset:auto!important;width:100%!important;height:clamp(74px,19dvh,150px)!important;margin:0 auto;overflow:hidden}
+ #wired-draw-reveal .wired-draw-shell,.wired-v0918-success-shell{max-height:none!important;overflow:visible!important}
+}
+@media(max-width:700px){body:has(#handcards) .hand-content{grid-template-columns:minmax(0,54px) minmax(0,1fr);gap:3px;padding:3px}body:has(#handcards) .hand-controls button{min-height:30px}}

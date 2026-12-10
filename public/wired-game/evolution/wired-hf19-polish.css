@@ -1,0 +1,28 @@
+/* Dice actions: static high contrast, with themed surface details and no flashing. */
+#wired-v0984-roll[data-style] .wired-roll-shell :is(.wired-roll-cancel,.wired-roll-primary){--dice-edge:#9ce48c;--dice-top:#286b35;--dice-base:#12391f;min-height:48px!important;min-width:clamp(120px,17vw,220px)!important;padding:10px 20px!important;font:800 clamp(14px,1.65vw,18px)/1.25 'Segoe UI',sans-serif!important;letter-spacing:.035em!important;color:#fff!important;text-shadow:0 1px 2px #000!important;border:2px solid var(--dice-edge)!important;background:linear-gradient(180deg,var(--dice-top),var(--dice-base))!important;box-shadow:inset 0 1px 0 #ffffff40,0 4px 8px #0008!important;opacity:1!important;transition:none!important;}
+#wired-v0984-roll[data-style] .wired-roll-shell .wired-roll-cancel{--dice-edge:#ff8994;--dice-top:#963244;--dice-base:#511b28}
+#wired-v0984-roll[data-style=tron] .wired-roll-shell :is(.wired-roll-cancel,.wired-roll-primary){border-radius:2px!important;box-shadow:inset 0 0 0 2px #05101c,0 3px 7px #0008!important}
+#wired-v0984-roll[data-style=fantasy] .wired-roll-shell :is(.wired-roll-cancel,.wired-roll-primary){border:3px double var(--dice-edge)!important;border-radius:14px 5px!important}
+#wired-v0984-roll[data-style=space] .wired-roll-shell :is(.wired-roll-cancel,.wired-roll-primary){border-radius:5px!important}
+#wired-v0984-roll[data-style=astral] .wired-roll-shell :is(.wired-roll-cancel,.wired-roll-primary){background:linear-gradient(135deg,var(--dice-top),var(--dice-base) 65%,#162439)!important;border-radius:12px!important}
+#wired-v0984-roll[data-style] .wired-roll-shell :is(.wired-roll-cancel,.wired-roll-primary):disabled{opacity:.5!important;cursor:wait!important;box-shadow:none!important}
+#wired-v0984-roll[data-style] .wired-roll-shell :is(.wired-roll-cancel,.wired-roll-primary):focus-visible{outline:3px solid #fff!important;outline-offset:3px!important}
+#wired-v0984-roll .wired-roll-actions{flex-wrap:wrap;gap:12px}
+html[data-wired-style][data-wired-style] :is(#wired-trade-open,#lanTradeBtn).wired-trade-locked{background:linear-gradient(155deg,#533b19,#272419)!important;border:1px solid #e7bd68!important;color:#ffe5ab!important;opacity:1!important;font-size:clamp(10px,.85vw,13px)!important;letter-spacing:0!important;white-space:normal!important;line-height:1.2!important;cursor:help!important;box-shadow:none!important}
+#wired-trade-lock-notice{box-sizing:border-box;width:min(500px,92vw);max-height:90dvh;overflow:auto;text-align:center;padding:clamp(18px,3vw,32px);color:#edf8ff;border:2px solid #d5b066;border-radius:14px;background:#10212d;box-shadow:0 18px 56px #000b}
+#wired-trade-lock-notice::backdrop{background:#020910b5}
+#wired-trade-lock-notice .wtl-kicker{font-size:11px;letter-spacing:.11em;font-weight:800;color:#e7c985}
+#wired-trade-lock-notice .wtl-lock{display:block;font-size:36px;margin:16px 0 8px}
+#wired-trade-lock-notice h2{font-size:clamp(23px,3vw,30px);margin:8px 0 18px}
+#wired-trade-lock-notice .wtl-trigger{padding:14px 8px;border:1px solid #b99249;border-radius:9px;background:#0004;display:grid;gap:7px;overflow-wrap:anywhere}
+#wired-trade-lock-notice .wtl-trigger b{color:#ffe1a1;font-size:24px}
+#wired-trade-lock-notice p{font-size:15px;line-height:1.55;margin:18px 0;color:#e9f2f8}
+#wired-trade-lock-notice button{width:100%;min-height:46px;font-weight:900;font-size:15px}
+
+html[data-wired-style][data-wired-style] :is(#setup,header) .wired-back-mode{display:flex!important;align-items:center;justify-content:center;box-sizing:border-box;width:100%;min-height:46px;padding:10px 14px;margin-top:8px;border:2px solid #ff8994!important;border-radius:9px;background:linear-gradient(#963244,#511b28)!important;color:#fff!important;text-decoration:none!important;font-weight:800;text-shadow:0 1px 2px #000;box-shadow:inset 0 1px #ffffff40,0 4px 8px #0008!important;animation:none!important;transform:none!important}
+html[data-wired-style=tron] :is(#setup,header) .wired-back-mode{border-radius:2px}html[data-wired-style=fantasy] :is(#setup,header) .wired-back-mode{border-style:double!important;border-radius:14px 5px}html[data-wired-style=astral] :is(#setup,header) .wired-back-mode{border-radius:12px}:is(#setup,header) .wired-back-mode:focus-visible{outline:3px solid white;outline-offset:3px}
+
+html[data-wired-style][data-wired-style] header .wired-back-mode.wired-header-back{display:inline-flex!important;width:auto!important;min-height:34px;padding:6px 12px;margin:0;flex:0 0 auto!important;font-size:clamp(10px,.85vw,13px);white-space:nowrap;flex-shrink:0}
+/* Player-win audio replay, independent from the defeat replay button. */
+#botnet-victory .wired-victory-replay{position:relative;z-index:3;align-self:center;max-width:95%;margin:3px auto 9px;padding:8px 16px;min-height:34px;border:1px solid #70bd46;border-radius:8px;background:linear-gradient(180deg,#345d35,#183421);color:#fff;font:inherit;font-size:12px;font-weight:800;letter-spacing:.03em;cursor:pointer;box-shadow:0 2px 5px #0006;white-space:normal}
+#botnet-victory .wired-victory-replay:focus-visible{outline:2px solid #fff;outline-offset:2px}

@@ -1,0 +1,4 @@
+/* Keep the pedestal, arrows, name and menu layout stationary. */
+.wired-character-slide-layer{position:absolute;inset:0;overflow:hidden;z-index:3;pointer-events:none;contain:paint}
+.wired-character-slide-layer .wired-character-slide-image{pointer-events:none!important;animation:none!important;transition:none!important;will-change:transform}
+#wired-showcase-img.wired-character-slide-covered{visibility:hidden!important}

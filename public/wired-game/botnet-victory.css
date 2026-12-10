@@ -1,0 +1,13 @@
+/* WIRED v0.44: cosmetic Botnet power-down sequence on human victory. */
+.botnet-victory{display:none;position:relative;margin:0 22px 8px;min-height:225px;overflow:hidden;align-items:center;justify-content:center;flex-direction:column;border:1px solid #4ad7ac80;border-radius:14px;background:radial-gradient(ellipse at 50% 25%,#16534b66 0%,#0a1b27 65%,#071018 100%);isolation:isolate}
+.match-results.botnet-win .botnet-victory{display:flex}
+.botnet-victory-character{height:158px;width:220px;max-width:70%;object-fit:contain;filter:drop-shadow(0 0 14px #ff425866)}
+.botnet-victory-title{font-weight:950;letter-spacing:.15em;color:#7cffe1;font-size:clamp(15px,2vw,23px);text-shadow:0 0 15px #29eaba66;z-index:2}
+.botnet-victory-sub{font-size:10px;font-weight:750;letter-spacing:.16em;color:#b5f2e1;margin:4px 0 8px;z-index:2}
+.botnet-victory:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,#14f7b005 0 2px,transparent 2px 8px);pointer-events:none}
+.match-results.botnet-win{border-color:#35dba0;box-shadow:0 28px 110px #000e,0 0 54px #13da8744}
+.match-results.botnet-win .results-header h2{color:#a5ffca}
+.match-results.botnet-win .botnet-match-stats>summary{display:list-item;cursor:pointer;margin:0 22px 12px;padding:9px 15px;border:1px solid #315468;border-radius:8px;color:#acc8d4;font-size:12px}
+.match-results.botnet-win .botnet-match-stats .results-metrics{max-height:190px;overflow:auto;padding-top:0}
+@media(max-height:730px){.botnet-victory{min-height:167px}.botnet-victory-character{height:103px}}
+@media(prefers-reduced-motion:reduce){.botnet-victory-character{animation:none!important}}

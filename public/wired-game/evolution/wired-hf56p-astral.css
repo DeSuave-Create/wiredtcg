@@ -1,0 +1,207 @@
+/* WIRED TCG 0.99.46 — Hotfix 56p
+   Astral menu + popup integration.
+   Goal: extend the approved astral battlefield language across menu, dialogs,
+   dice roll, results and LAN overlays without changing gameplay behavior. */
+
+html[data-wired-style="astral"]{
+  --astral-frame:url('assets/ui/materials/hf56r-popup.webp');
+  --astral-frame-wide:url('assets/ui/materials/hf56r-popup-wide.webp');
+  --astral-deep:#071124;
+  --astral-panel:#091a32;
+  --astral-panel-2:#0e2442;
+  --astral-line:#89c7ff;
+  --astral-gold:#f0d6a0;
+  --astral-glow:#b8e8ff;
+  --astral-soft:#dceeff;
+  --astral-green:#70BD46;
+  --astral-blue:#69b8ff;
+  --astral-red:#cc6b88;
+  --astral-orange:#bf8b42;
+  --astral-purple:#9a80c8;
+}
+
+/* Menu geometry deliberately delegated to the original responsive launcher.
+   HF56q owns menu materials only. */
+
+/* ========== GENERIC POPUP LANGUAGE ========== */
+html[data-wired-style="astral"] :is(dialog:not(#wired-v09933-unused),.lan-modal-panel,.wired-shield-panel,#lan-results .lan-results-inner){
+  color:#edf6ff;
+}
+html[data-wired-style="astral"] :is(dialog:not(#wired-v0984-roll):not(#wired-v09933-unused),.lan-modal-panel,.wired-shield-panel,.lan-results-inner){
+  position:relative;
+  border:1px solid #d3e9ff88 !important;
+  border-radius:18px !important;
+  background:
+    linear-gradient(180deg,#06172d80,#040d18b8),
+    url('assets/ui/materials/hf56r-popup.webp') center/cover no-repeat !important;
+  box-shadow:0 24px 80px #000c,inset 0 0 0 1px #ffffff08,inset 0 0 35px #72b0ff12 !important;
+  overflow:hidden;
+}
+html[data-wired-style="astral"] :is(dialog:not(#wired-v0984-roll):not(#wired-v09933-unused),.lan-modal-panel,.wired-shield-panel,.lan-results-inner)::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,#ffffff0a,transparent 18%,transparent 82%,#ffffff05);
+}
+html[data-wired-style="astral"] :is(dialog h2,.lan-modal-panel h2,#lan-results h2,.results-header h2){
+  color:#ffffff !important;
+  text-shadow:0 2px 10px #000a;
+}
+html[data-wired-style="astral"] :is(dialog small,.results-kicker,.wired-v098-final-shell small,.modal-kicker,.wired-v098-trade-kicker){color:#d8e9ff !important;letter-spacing:.18em}
+html[data-wired-style="astral"] :is(dialog p,dialog label,.results-header p,.wired-v098-trade-shell h3,.wired-v098-trade-shell>label,.wired-v098-trade-shell>#wired-trade-info,.wired-v098-final-shell p,#lan-results .wired-result-details,.lan-modal-panel p){color:#dbeaf9 !important}
+html[data-wired-style="astral"] :is(dialog input,dialog select,.wired-v098-trade-cards,#wired-trade-partner,.connect-dialog .connect-summary,.connect-dialog .connect-list,.connect-dialog .connect-map-wrap,.lan-modal-board,.results-score,#lan-results-scores,.audit-body,.audit-actions,.audit-choices,.wired-v098-response,#event-modal .wired-v098-hunter-target){
+  background:rgba(3,16,34,.72) !important;
+  border-color:#91b8df66 !important;
+  box-shadow:inset 0 0 0 1px #ffffff05;
+}
+html[data-wired-style="astral"] :is(dialog button:not([data-wired-action]):not(.wired-v098-trade-card):not([data-style-choice]),.lan-modal-panel button:not([data-wired-action]),#lan-results a){
+  border-radius:10px !important;
+  border:1px solid #cfe7ff !important;
+  background:linear-gradient(180deg,#4679a1,#24425e 58%,#182c43) !important;
+  color:#fff !important;
+  box-shadow:inset 0 0 0 1px #ffffff10;
+}
+html[data-wired-style="astral"] :is(button[data-wired-action="confirm"],button.primary,.wired-v098-confirm,.wired-roll-primary,[data-result-action="new"],#lan-results .lan-results-actions .primary){
+  background:linear-gradient(180deg,#4e936d,#2e6c4b 58%,#1d4231) !important;
+  border-color:#d5f5de !important;
+}
+html[data-wired-style="astral"] :is(button[data-wired-action="counter"],.wired-v098-counter-button,.wired-roll-cancel,[data-result-action="review"],.lan-modal-panel footer button:first-child){
+  background:linear-gradient(180deg,#537da0,#2e4e6b 58%,#183146) !important;
+  border-color:#d7e9f8 !important;
+}
+html[data-wired-style="astral"] :is(button[data-wired-action="assist"]){
+  background:linear-gradient(180deg,#7961a9,#48356f 58%,#2b2245) !important;
+  border-color:#e2d6ff !important;
+}
+html[data-wired-style="astral"] :is(button[data-wired-action="reject"],.danger,#wired-trade-actions > button:last-child,[data-result-action="menu"]){
+  background:linear-gradient(180deg,#a36075,#673649 58%,#3f2231) !important;
+  border-color:#f4d7df !important;
+}
+html[data-wired-style="astral"] .wired-v098-trade-shell,
+html[data-wired-style="astral"] .wired-v098-final-shell{background:transparent !important}
+html[data-wired-style="astral"] #wired-trade-modal,
+html[data-wired-style="astral"] #wired-final-round-modal{border-color:#d4e6ff9e !important;background:transparent !important;box-shadow:none !important}
+html[data-wired-style="astral"] .wired-v098-trade-card{background:#08162adb !important;border-color:#9bbbe266 !important}
+html[data-wired-style="astral"] .wired-v098-trade-card.selected{box-shadow:inset 0 0 10px #dfe9ff22,0 0 10px #f0d6a055 !important;border-color:#f0d6a0 !important}
+html[data-wired-style="astral"] #wired-trade-title{font-size:clamp(30px,3vw,40px);color:#fff !important}
+html[data-wired-style="astral"] .wired-v098-trade-cards,
+html[data-wired-style="astral"] #wired-trade-responses,
+html[data-wired-style="astral"] #wired-trade-summary{position:relative;z-index:1}
+
+/* Audit / event decisions */
+html[data-wired-style="astral"] :is(.audit-dialog,.hunter-dialog,.connect-dialog,dialog.match-results){background:transparent !important}
+html[data-wired-style="astral"] .audit-shell,
+html[data-wired-style="astral"] .hunter-shell,
+html[data-wired-style="astral"] .connect-dialog > *,
+html[data-wired-style="astral"] .results-body,
+html[data-wired-style="astral"] .results-scores,
+html[data-wired-style="astral"] .results-actions{position:relative;z-index:1}
+html[data-wired-style="astral"] .audit-header,
+html[data-wired-style="astral"] .results-header,
+html[data-wired-style="astral"] .wired-v098-trade-shell > :first-child{border-color:#dbeeff44 !important}
+html[data-wired-style="astral"] .audit-header .kicker,
+html[data-wired-style="astral"] .results-kicker{color:#d8e9ff !important}
+html[data-wired-style="astral"] .audit-hero,
+html[data-wired-style="astral"] .hunter-hero{filter:drop-shadow(0 8px 16px #000a)}
+html[data-wired-style="astral"] .audit-body,
+html[data-wired-style="astral"] .audit-choices,
+html[data-wired-style="astral"] .results-score,
+html[data-wired-style="astral"] .results-rankings,
+html[data-wired-style="astral"] .results-stats,
+html[data-wired-style="astral"] .lan-results-scores,
+html[data-wired-style="astral"] .lan-results-stats,
+html[data-wired-style="astral"] .wired-result-details{
+  background:rgba(4,18,37,.55) !important;
+  border:1px solid #9fc0e34a !important;
+  border-radius:12px !important;
+}
+html[data-wired-style="astral"] .results-name,
+html[data-wired-style="astral"] .lan-results-score-name{color:#fff !important}
+html[data-wired-style="astral"] .results-value,
+html[data-wired-style="astral"] .lan-results-score-value{color:#f0d6a0 !important}
+
+/* Dice roll */
+#wired-v0984-roll[data-style="astral"] .wired-roll-shell{
+  position:relative;
+  background:
+    linear-gradient(180deg,#07172cbd,#050e18d6),
+    url('assets/ui/materials/hf56r-popup.webp') center/cover no-repeat !important;
+  border:1px solid #d2e8ff92 !important;
+  border-radius:18px !important;
+  box-shadow:0 18px 70px #000c,inset 0 0 0 1px #ffffff08,inset 0 0 28px #7eb9ff18 !important;
+}
+#wired-v0984-roll[data-style="astral"] .wired-roll-shell::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,#ffffff0a,transparent 20%,transparent 84%,#ffffff05);
+}
+#wired-v0984-roll[data-style="astral"] .wired-roll-kicker,
+#wired-v0984-roll[data-style="astral"] .wired-roll-sub,
+#wired-v0984-roll[data-style="astral"] .wired-roll-note{color:#dcecff !important}
+#wired-v0984-roll[data-style="astral"] .wired-roll-seat{
+  background:rgba(3,18,38,.68) !important;
+  border:1px solid #a9caee66 !important;
+  border-radius:12px !important;
+}
+#wired-v0984-roll[data-style="astral"] .wired-roll-seat.is-winner{
+  border-color:#f0d6a0 !important;
+  box-shadow:0 0 18px #f0d6a055,inset 0 0 20px #ffffff10 !important;
+  background:linear-gradient(180deg,rgba(28,44,67,.84),rgba(10,22,38,.78)) !important;
+}
+#wired-v0984-roll[data-style="astral"] .wired-roll-name{color:#dcecff !important}
+#wired-v0984-roll[data-style="astral"] .wired-roll-name span{color:#fff !important}
+#wired-v0984-roll[data-style="astral"] .wired-roll-die{
+  background:linear-gradient(130deg,#f5fbff,#cfe8ff 35%,#7db4e6 58%,#f0f7ff) !important;
+  border:2px solid #f6fbff !important;
+  box-shadow:0 8px 16px #0008,inset 0 0 8px #fff,0 0 14px #98d5ff88 !important;
+}
+#wired-v0984-roll[data-style="astral"] .wired-roll-pips i{background:#274765 !important;box-shadow:0 0 4px #f7fbff !important}
+#wired-v0984-roll[data-style="astral"] .wired-roll-cancel{background:linear-gradient(180deg,#527ca0,#2d4d6a 58%,#163045) !important;border-color:#e0f1ff !important;color:#fff !important}
+#wired-v0984-roll[data-style="astral"] .wired-roll-primary{background:linear-gradient(180deg,#4e946b,#2e6c4b 58%,#1c4231) !important;border-color:#d5f5de !important;color:#fff !important;box-shadow:0 0 16px #6ed2a552 !important}
+
+/* LAN results + overlays */
+html[data-wired-style="astral"] #lan-results .lan-results-inner{
+  background:
+    linear-gradient(180deg,#06172d80,#040d18bd),
+    url('assets/ui/materials/hf56r-popup.webp') center/cover no-repeat !important;
+}
+html[data-wired-style="astral"] #lan-results .lan-results-kicker{color:#dbe9ff !important;letter-spacing:.18em}
+html[data-wired-style="astral"] #lan-results .lan-results-actions a{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:44px;padding:0 18px;text-decoration:none;
+}
+html[data-wired-style="astral"] #lan-modal .lan-modal-panel header,
+html[data-wired-style="astral"] #lan-modal .lan-modal-panel footer{border-color:#d9ebff33 !important}
+html[data-wired-style="astral"] #lan-modal-board{border:1px solid #9fc0e34a;border-radius:12px;background:rgba(3,18,37,.55)}
+
+/* Match results in solo view */
+html[data-wired-style="astral"] dialog.match-results{
+  border:1px solid #d4e8ff92 !important;
+  background:
+    linear-gradient(180deg,#06172d80,#040d18bd),
+    url('assets/ui/materials/hf56r-popup.webp') center/cover no-repeat !important;
+  box-shadow:0 28px 90px #000d,inset 0 0 0 1px #ffffff08 !important;
+}
+html[data-wired-style="astral"] dialog.match-results::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,#ffffff0a,transparent 18%,transparent 82%,#ffffff05)
+}
+html[data-wired-style="astral"] .results-actions button,
+html[data-wired-style="astral"] .results-actions a{min-height:48px}
+
+/* Smaller utility popups */
+html[data-wired-style="astral"] #wired-v089-character-gallery,
+html[data-wired-style="astral"] #wired-v090-style-settings,
+html[data-wired-style="astral"] #wired-trade-lock-notice,
+html[data-wired-style="astral"] .wired-dynamic-dialog{
+  background:
+    linear-gradient(180deg,#06172d80,#040d18bd),
+    url('assets/ui/materials/hf56r-popup.webp') center/cover no-repeat !important;
+  border:1px solid #d4e8ff92 !important;
+  box-shadow:0 28px 90px #000d,inset 0 0 0 1px #ffffff08 !important;
+}
+html[data-wired-style="astral"] .wired-v090-window,
+html[data-wired-style="astral"] .wired-v089-gallery,
+html[data-wired-style="astral"] .wd-announcement{background:transparent !important}
+
+
+/* HF56r: sharpen Astral popup artwork using dedicated HD materials */
+#wired-v0984-roll[data-style="astral"] .wired-roll-shell, html[data-wired-style="astral"] dialog.match-results, html[data-wired-style="astral"] #lan-results .lan-results-inner{background-image:linear-gradient(180deg,#07172cbd,#050e18d6),url("assets/ui/materials/hf56r-popup-wide.webp")!important;background-size:cover!important;background-position:center!important;}
+html[data-wired-style="astral"] :is(dialog:not(#wired-v0984-roll):not(#wired-v09933-unused),.lan-modal-panel,.wired-shield-panel,.lan-results-inner), html[data-wired-style="astral"] #wired-v089-character-gallery, html[data-wired-style="astral"] #wired-v090-style-settings, html[data-wired-style="astral"] #wired-trade-lock-notice, html[data-wired-style="astral"] .wired-dynamic-dialog{background-size:cover!important;background-position:center!important;}

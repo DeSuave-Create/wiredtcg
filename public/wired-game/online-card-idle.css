@@ -1,0 +1,6 @@
+/* Online equipment stays stationary; its status color is sufficient. */
+.network-svg .node-svg.online,
+.lan-net-svg .svg-node.wired-online {
+  animation:none;
+  will-change:auto;
+}

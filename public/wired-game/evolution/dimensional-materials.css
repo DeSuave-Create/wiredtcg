@@ -1,0 +1,35 @@
+/* WIRED Evolution: physically layered material tokens. Existing artwork remains separate. */
+:root {
+ --dim-grain:url("assets/ui/materials/fantasy-grain.png");
+ --dim-stone:url("board/atmospheric/stone-surface.webp");
+ --dim-metal:linear-gradient(150deg,#5b5145 0%,#38332d 35%,#272a28 68%,#1b1e1d 100%);
+ --dim-panel:radial-gradient(ellipse at 18% 0%,#b6a07b24,transparent 64%),linear-gradient(155deg,#53483b35,#15191866),var(--dim-stone) center/cover;
+ --dim-card:radial-gradient(ellipse at 45% 12%,#a99a7f29,transparent 65%),linear-gradient(150deg,#473d326b,#17201ed9),var(--dim-stone) center/cover;
+ --dim-bronze:linear-gradient(180deg,#d1a66e 0%,#8c623c 6%,#654b32 13%,#4a3729 47%,#382b22 83%,#9a7045 94%,#35251a 100%);
+ --dim-emerald:linear-gradient(180deg,#c7b37c 0%,#477762 7%,#34634f 18%,#214337 57%,#152f28 82%,#8a764c 94%,#2f2b20 100%);
+ --dim-inset:inset 0 2px 5px #000b,inset 0 -1px 0 #c6b49733;
+ --dim-raised:inset 0 1px 0 #e9cd9870,inset 1px 0 0 #cfa97850,inset 0 0 0 3px #7760448c,inset 0 -4px 6px #070806b5,0 3px 0 #100e0b,0 6px 9px #0009;
+ --dim-action-shadow:inset 0 2px 0 #e9cd9880,inset 0 -3px 4px #070604b5,0 3px 0 #251b13,0 5px 7px #0009;
+ --dim-plinth:linear-gradient(180deg,#a78a64 0%,#625642 22%,#332f28 60%,#25251f 82%,#88704c 87%,#1a1813 100%);
+ --dim-ink:#f0dfbf;
+}
+
+/* Embedded UI labels retain live text and do not change grid geometry. */
+.atmospheric-board :is(.shop-header,.secondary-header,.arena-header,.arena-feed header,.scene-heading,.loadout-section>h3,.party-card>h3){text-shadow:0 2px 1px #100d09,0 -1px 0 #f5deb04d;}
+.atmospheric-board :is(.shop-middle,.shop-compare,.secondary-box,.arena-feed) h3{color:var(--dim-ink);text-shadow:0 2px 1px #0d0b08;}
+.atmospheric-board :is(.party-art,.company-art) img{transform-origin:50% 95%;}
+.atmospheric-board .party-art img{animation:dimensional-idle 5.5s ease-in-out infinite;}
+@keyframes dimensional-idle{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.012)}}
+@media(prefers-reduced-motion:reduce){.atmospheric-board .party-art img{animation:none;}}
+html[data-immersion-motion=off] .atmospheric-board .party-art img{animation:none;}
+
+/* New shared modal, deliberately separate from legacy card and merchant owners. */
+dialog.wired-dimensional-dialog{position:fixed;inset:0;margin:auto;width:min(480px,88vw);max-width:88vw;padding:24px 26px 20px;box-sizing:border-box;color:var(--dim-ink);font:16px/1.45 Georgia,serif;text-align:center;background:var(--dim-panel);border:1px solid #b79a6e;border-radius:7px;box-shadow:var(--dim-raised),0 20px 65px #000d;overflow:visible;}
+dialog.wired-dimensional-dialog::backdrop{background:#090b09bf;backdrop-filter:blur(5px);}
+.wired-dimensional-dialog h2{font-size:25px;margin:10px 0 8px;text-shadow:0 2px 1px #0c0b09;color:#f1d3a0;}
+.wired-dimensional-dialog p{margin:0 0 20px;}
+.wired-dialog-emblem{display:grid;place-items:center;width:38px;height:38px;margin:auto;border:1px solid #bd9d6b;border-radius:7px;background:var(--dim-bronze);font:bold 23px Georgia;box-shadow:var(--dim-action-shadow);}
+.wired-dialog-actions{display:flex;gap:12px;justify-content:center;}
+.wired-dialog-actions button{flex:1;padding:10px 12px;border:1px solid #bda278;border-radius:4px;background:var(--dim-bronze);box-shadow:var(--dim-action-shadow);font:bold 15px Georgia;color:var(--dim-ink);cursor:pointer;}
+.wired-dialog-actions .wired-dialog-accept{background:var(--dim-emerald);}
+.wired-dialog-actions button:hover{filter:brightness(1.15);}.wired-dialog-actions button:focus-visible{outline:2px solid #f8d699;outline-offset:3px;}.wired-dialog-actions button:active{transform:translateY(2px);box-shadow:var(--dim-inset);}

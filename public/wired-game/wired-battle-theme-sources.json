@@ -1,0 +1,36 @@
+{
+  "sources": [
+    "wired-hf54-fantasy.css",
+    "wired-hf55-fantasy.css",
+    "wired-hf56-astral.css",
+    "wired-hf56b-astral.css",
+    "wired-hf56c-reflections.css",
+    "wired-hf56d-astral.css",
+    "wired-hf56e-astral.css",
+    "wired-hf56f-astral.css",
+    "wired-hf56g-astral.css",
+    "wired-hf56h-astral.css",
+    "wired-hf56i-astral.css",
+    "wired-hf56j-astral.css",
+    "wired-hf56k-astral.css",
+    "wired-hf56l-astral.css",
+    "wired-hf56m-astral.css",
+    "wired-hf56n-astral.css",
+    "wired-hf56o-astral.css",
+    "wired-hf56p-astral.css",
+    "wired-hf56s-astral.css",
+    "wired-hf56t-polish.css",
+    "wired-hf56u-tron.css",
+    "wired-hf56v-galactic.css",
+    "wired-hf56w-themes.css"
+  ],
+  "entries": [
+    "index.html",
+    "ffa.html",
+    "lan.html",
+    "evolution/index.html",
+    "evolution/ffa.html",
+    "evolution/lan.html"
+  ],
+  "bundle": "wired-battle-theme.css"
+}

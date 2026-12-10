@@ -1,0 +1,13 @@
+/* WIRED v0.86: target-lock feedback, no geometry or gameplay changes. */
+.gallery-target-lock {
+ display:inline-flex;align-items:center;gap:.35rem;margin-left:.75rem;
+ padding:.3rem .55rem;border:1px solid #ffd26b;border-radius:6px;
+ background:rgba(105,60,10,.55);color:#ffe6aa;font-size:.68rem;
+ font-weight:800;letter-spacing:.045em;white-space:nowrap;
+ box-shadow:0 0 12px rgba(255,191,44,.22);
+}
+.gallery-target-lock[hidden] {display:none!important}
+#opponents-area[data-view="gallery"]:has(.gallery-target-lock:not([hidden]))
+ .gallery-featured {box-shadow:0 0 0 1px rgba(255,207,85,.4),0 0 16px rgba(255,196,77,.14)}
+@media(max-width:1100px){.gallery-target-lock{font-size:.58rem;padding:.2rem .35rem;margin-left:.3rem;white-space:normal}}
+@media(prefers-reduced-motion:reduce){.gallery-target-lock{transition:none}}

@@ -1,0 +1,11 @@
+/* Previously approved: player-initiated neutral-zone cameo 1.5x larger.
+   Frame is clipped to the neutral column, no extra mouse interaction. */
+#wired-v089-character-moment.wired-v0914-neutral-cameo .wired-v089-avatar{
+ transform-origin:bottom center;scale:1.5;
+}
+@media(prefers-reduced-motion:reduce){#wired-v089-character-moment.wired-v0914-neutral-cameo .wired-v089-avatar{scale:1.5}}
+
+/* The scaled avatar must fit entirely in the reserved slot above its caption. */
+#wired-v089-character-moment.wired-v0914-neutral-cameo[style*="--wired-cameo-fit"]{overflow:hidden!important;height:var(--wired-v0914-height)!important;}
+#wired-v089-character-moment.wired-v0914-neutral-cameo[style*="--wired-cameo-fit"] .wired-v089-character-frame{height:100%;overflow:hidden;justify-content:flex-end!important;}
+#wired-v089-character-moment.wired-v0914-neutral-cameo[style*="--wired-cameo-fit"] .wired-v089-avatar{height:calc((var(--wired-v0914-height) - 34px)/1.5)!important;flex:none;transform-origin:bottom center;scale:1.5;}

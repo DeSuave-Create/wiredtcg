@@ -1,0 +1,10 @@
+/* Pure helpers: the existing AdventureCore remains authoritative for all mutations. */
+(function(root){'use strict';
+const copy=x=>JSON.parse(JSON.stringify(x));
+const snapshot=s=>({btc:s.btc,xp:s.xp,hp:s.hp});
+const signature=s=>JSON.stringify([s.btc,s.xp,s.hp,s.supportRank,s.settled,s.gear,s.coreGear,s.skills,s.mods]);
+function category(text){return /victory|defeat|battle|boss|territory|district|infrastructure|WIRED/i.test(text)?'battle':/merchant|purchased|replaced|purchase/i.test(text)?'trade':/upgrade|trained|reward|progression|attached|detached|base/i.test(text)?'progress':'travel';}
+function record(s,text,tile){if(!text||/^(Ready to explore\.|Roll to explore the board\.)$/.test(text))return false;const entry={lap:s.laps+1,tile:String(tile||'Adventure'),text:String(text),...snapshot(s),kind:category(text)};if(!Array.isArray(s.log))s.log=[];if(JSON.stringify(s.log.at(-1))===JSON.stringify(entry))return false;s.log.push(entry);if(s.log.length>500)s.log.splice(0,s.log.length-500);return true;}
+function page(s,filter='all',index=0,size=6){const entries=(s.log||[]).filter(x=>x&&typeof x==='object'&&typeof x.text==='string').filter(x=>filter==='all'||x.kind===filter).slice().reverse(),pages=Math.max(1,Math.ceil(entries.length/size));const p=Math.max(0,Math.min(pages-1,Math.floor(index)||0));return {entries:entries.slice(p*size,(p+1)*size),pages,page:p};}
+function breakdown(s,C){const stages=[['Leader base',x=>{}],['Permanent rewards',x=>{x.permanent=copy(s.permanent)}],['Equipment',x=>{x.gear=copy(s.gear)}],['Support',x=>{x.support=s.support;x.supportRank=s.supportRank}],['Districts & Leader synergy',x=>{x.infra=copy(s.infra)}]];const trial=C.fresh(s.leader,0,{mastery:s.mastery});let last={hp:0,atk:0,def:0};return stages.map(([name,apply])=>{apply(trial);const next=C.stats(trial),row={name,hp:next.hp-last.hp,atk:next.atk-last.atk,def:next.def-last.def};last=next;return row});}
+const api={snapshot,signature,record,page,breakdown};if(typeof module==='object')module.exports=api;else root.Secondary=api;})(globalThis);

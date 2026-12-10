@@ -1,0 +1,84 @@
+/* WIRED · approved, border-ONLY Sci-Fi Prismana turn indicator.
+   Classic deliberately retains the original yellow turn highlight.
+   The human and AI leader indicators are independent from active-turn state.
+   This file is visual-only: no cards, timing, score or event logic changes. */
+/* Sci-Fi: remove the old yellow active-turn treatment only. */
+html[data-wired-style="scifi"] .handbar.is-human-turn .hand-content {
+ outline:none!important; box-shadow:none!important;
+}
+html[data-wired-style="scifi"] body.wired-v0916-human-turn #hand {
+ outline:none!important; box-shadow:none!important;
+}
+html[data-wired-style="scifi"] #score1.wired-v0916-ai-turn {
+ outline:none!important; box-shadow:inset 0 0 10px #31dbff16!important;
+}
+html[data-wired-style="scifi"] #gallery-scoreboard .gallery-summary.is-current-ai {
+ outline:none!important;
+ /* Keep the old tile's interior intact. The turn signal lives in the edge mask. */
+ box-shadow:inset 0 0 10px #31dbff14!important;
+}
+/* Both target boxes are already overflow:hidden and have a real radius.
+   The masked paint is strictly an internal 3-4px border ring. */
+html[data-wired-style="scifi"] #player-board.wired-current-turn,
+html[data-wired-style="scifi"] #gallery-scoreboard .gallery-summary.is-current-ai,
+html[data-wired-style="scifi"] .network-side.yours.wired-scifi-current-turn,
+html[data-wired-style="scifi"] #score1.wired-v0916-ai-turn {
+ position:relative!important; isolation:isolate;
+}
+html[data-wired-style="scifi"] #player-board.wired-current-turn,
+html[data-wired-style="scifi"] #gallery-scoreboard .gallery-summary.is-current-ai,
+html[data-wired-style="scifi"] .network-side.yours.wired-scifi-current-turn {
+ overflow:hidden!important;
+}
+@property --wired-prism-phase {syntax:"<angle>";inherits:false;initial-value:0deg}
+/* FFA player: entire left network/classification board, never just the hand. */
+html[data-wired-style="scifi"] #player-board.wired-current-turn::before,
+/* FFA AI: ONLY the right-side scoreboard tile, not Gallery or thumbnail. */
+html[data-wired-style="scifi"] #gallery-scoreboard .gallery-summary.is-current-ai::after,
+/* Solo: own network window and the opponent score tile. */
+html[data-wired-style="scifi"] .network-side.yours.wired-scifi-current-turn::before,
+html[data-wired-style="scifi"] #score1.wired-v0916-ai-turn::before {
+ content:""!important; position:absolute!important;inset:0!important;
+ box-sizing:border-box!important;border:0!important;
+ padding:4px!important;border-radius:inherit!important;
+ pointer-events:none!important;z-index:12!important;
+ background:
+   radial-gradient(circle at 13% 0%,#ffffff 0 1px,transparent 2px),
+   radial-gradient(circle at 100% 68%,#ffffff 0 1px,transparent 2px),
+   conic-gradient(from var(--wired-prism-phase,0deg),
+   #43f8ea 0deg,#61e7ff 45deg,#9877ff 92deg,#eb81ff 135deg,
+   #67ecff 180deg,#a0ffbb 230deg,#58f6dc 285deg,#8978f8 328deg,#43f8ea 360deg)!important;
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0)!important;
+ -webkit-mask-composite:xor!important;
+ mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0)!important;
+ mask-composite:exclude!important;
+ animation:wired-prismana-border-cycle 3.8s linear infinite!important;
+ filter:brightness(1.25)!important;
+ box-shadow:none!important; outline:none!important;
+}
+/* A second, edge-confined inner light; never an exterior drop shadow. */
+html[data-wired-style="scifi"] #player-board.wired-current-turn::before,
+html[data-wired-style="scifi"] #gallery-scoreboard .gallery-summary.is-current-ai::after {
+ padding:4px!important;
+}
+@keyframes wired-prismana-border-cycle{
+ 0%{--wired-prism-phase:0deg;filter:brightness(1.12)}
+ 25%{--wired-prism-phase:90deg;filter:brightness(1.43)}
+ 50%{--wired-prism-phase:180deg;filter:brightness(1.16)}
+ 75%{--wired-prism-phase:270deg;filter:brightness(1.5)}
+ 100%{--wired-prism-phase:360deg;filter:brightness(1.12)}
+}
+/* Score leaders (including HUMAN and ties) retain the established prismatic
+   leader ring independently of whose turn it is. */
+html[data-wired-style="scifi"] #player-board.prismatic-leader::after{
+ content:""!important;
+}
+/* Classic: no new Prismana active-turn effect is defined. */
+@media(prefers-reduced-motion:reduce){
+ html[data-wired-style="scifi"] #player-board.wired-current-turn::before,
+ html[data-wired-style="scifi"] #gallery-scoreboard .gallery-summary.is-current-ai::after,
+ html[data-wired-style="scifi"] .network-side.yours.wired-scifi-current-turn::before,
+ html[data-wired-style="scifi"] #score1.wired-v0916-ai-turn::before{
+ animation:none!important;filter:brightness(1.2)!important;
+ }
+}

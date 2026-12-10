@@ -1,0 +1,105 @@
+/* WIRED TCG v0.99.06 — adaptive FFA presentation (NOT gameplay rules).
+   Three layouts: wide gallery; two-column compact; single focused board.
+   The original card SVGs/images and all their interactive IDs remain intact. */
+.responsive-board-nav { display:none; }
+.wired-board-zoom { display:none; }
+@media (max-width:1499px) {
+  .top {gap:8px;padding:0 9px;min-width:0!important;}
+  .top .meta {display:none}
+  .top .minor {padding:7px 8px;font-size:10px;white-space:nowrap}
+  .top .ffa-header-right {gap:5px}
+  .app {min-width:0!important;grid-template-rows:minmax(0,1fr) 24px clamp(178px,22dvh,211px);gap:6px;padding:6px}
+  .arena {min-width:0;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:54px minmax(0,1fr);gap:7px}
+  #player-board {grid-column:1;grid-row:2}
+  #opponents-area {grid-column:2;grid-row:2}
+  .arena>.neutral {grid-column:1/-1;grid-row:1;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:clamp(13px,3vw,38px);padding:3px 14px;overflow:hidden}
+  .neutral .n-title {padding:0;font-size:10px;line-height:1.2;flex:none}
+  .neutral .uplink {position:static!important;transform:none!important;width:auto!important;display:flex;flex-direction:row;align-items:center;gap:12px}
+  .neutral .uplink .ffa-internet-card {height:42px!important;width:35px!important}
+  .neutral .uplink .ffa-internet-card img {height:42px!important;width:35px!important;object-fit:contain}
+  .neutral .uplink .wired-neutral-ring,.neutral .uplink .wired-neutral-packet,.neutral .orbit {display:none!important}
+  .neutral .uplink small {font-size:9px;white-space:nowrap}
+  .neutral .ffa-deck-remaining {position:static!important;transform:none!important;width:auto!important;height:42px!important;padding:3px 6px!important;display:flex!important;flex-direction:row;align-items:center;gap:5px;min-width:0!important;max-width:none!important}
+  .neutral .ffa-deck-remaining img {width:21px;height:30px;object-fit:contain}
+  .neutral .ffa-deck-remaining strong {font-size:18px!important}
+  .neutral .ffa-deck-remaining span,.neutral .ffa-deck-remaining small {font-size:8px!important}
+  /* Give the opponent network its full half of the screen; rival tiles stay accessible in a scrolling rail. */
+  #opponents-area[data-view="gallery"] .gallery-layout {display:grid;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:92px minmax(0,1fr);gap:5px;padding:5px}
+  #opponents-area[data-view="gallery"] .gallery-scoreboard {grid-row:1;grid-column:1;display:grid;grid-auto-flow:column;grid-template-rows:1fr;grid-auto-rows:auto;grid-auto-columns:minmax(124px,1fr);gap:5px;min-height:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin}
+  #opponents-area[data-view="gallery"] .gallery-stage {grid-row:2;grid-column:1;grid-template-rows:minmax(0,1fr) minmax(72px,.20fr);min-width:0;min-height:0}
+  #opponents-area[data-view="gallery"] .gallery-summary {min-height:0;padding:5px!important;overflow:hidden}
+  #opponents-area[data-view="gallery"] .gallery-summary-head {min-height:0!important;gap:2px!important;align-items:flex-start}
+  #opponents-area[data-view="gallery"] .gallery-summary-head strong {font-size:11px!important;white-space:normal!important;line-height:1.1;max-height:26px;overflow:hidden}
+  #opponents-area[data-view="gallery"] .gallery-summary-head b {font-size:14px!important}
+  #opponents-area[data-view="gallery"] .gallery-summary-caption {font-size:8px}
+  #opponents-area[data-view="gallery"] .gallery-summary-classes {display:none!important}
+  #opponents-area[data-view="gallery"] .gallery-summary>.wired-v091-opponent {height:38px!important;width:35px!important;right:3px;bottom:3px}
+  #opponents-area[data-view="gallery"] .gallery-feature-head strong {font-size:14px!important}
+  #opponents-area[data-view="gallery"] .gallery-thumbnails {min-height:72px;grid-auto-columns:minmax(94px,1fr);overflow-x:auto;overflow-y:hidden;scrollbar-width:thin}
+  .handbar {gap:6px;padding:6px;min-width:0}
+  .move-panel {min-width:90px!important;width:90px!important}
+  .hand-controls {min-width:130px!important;width:130px!important;grid-template-columns:minmax(50px,1fr) minmax(60px,1fr)}
+  .hand-content {min-width:0;overflow:hidden}
+  .handcards {min-width:0;justify-content:flex-start!important;overflow-x:auto!important;overflow-y:hidden!important;scrollbar-width:thin;scroll-snap-type:x proximity;gap:6px!important;padding:4px 6px 5px clamp(65px,7vw,92px)}
+  .hand-card {flex:0 0 auto!important;flex-shrink:0!important;width:auto!important;min-width:0!important;height:clamp(106px,17dvh,142px)!important;aspect-ratio:678/1054;scroll-snap-align:start;}
+  .hand-content>.wired-v091-human {height:clamp(64px,11vh,122px);width:clamp(48px,7vw,86px)}
+  .ffa-hand-discard {min-width:65px}
+  .hand-controls button {font-size:10px!important}
+  /* Never squeeze the network diagrams: scrolling and optional zoom work within each panel. */
+  #human-network.battle-zone,.gallery-feature-network {overflow:auto!important;overscroll-behavior:contain;scrollbar-width:thin;touch-action:pan-x pan-y}
+  #human-network>.battle-svg,.gallery-feature-network>.battle-svg {max-width:none!important;max-height:none!important;display:block;flex:none}
+  .wired-board-zoom {position:absolute;right:8px;top:98px;display:flex;align-items:center;gap:3px;padding:3px;z-index:8;background:#071c2fea;border:1px solid #5eaabb99;border-radius:8px;box-shadow:0 2px 12px #000a;user-select:none}
+  #gallery-featured>.wired-board-zoom {top:50px}
+  .wired-board-zoom button {font:900 13px/1 system-ui,sans-serif;color:#e4fbff;background:#17465b;border:1px solid #5bafc4;border-radius:5px;width:27px;height:26px;padding:0;cursor:pointer}
+  .wired-board-zoom button:focus-visible {outline:2px solid #fff;outline-offset:1px}
+  .wired-board-zoom button:disabled {opacity:.4;cursor:default}
+  .wired-board-zoom output {min-width:33px;text-align:center;font-size:10px;font-weight:900;color:#dbfaff;white-space:nowrap}
+  /* Event/trade modals remain usable on smaller Windows displays. */
+  dialog {max-height:calc(100dvh - 16px);max-width:calc(100vw - 18px);overflow-y:auto}
+}
+@media (max-width:1020px) {
+  .top {height:55px!important;gap:6px;overflow-x:auto;scrollbar-width:thin}
+  .top .mode,.top .meta {display:none!important}
+  .top .brand {font-size:15px;white-space:nowrap}
+  .top .turn {min-width:108px;padding:4px 8px}
+  .top .minor {padding:6px 6px;font-size:9px}
+  .top .ffa-header-left,.top .ffa-header-center,.top .ffa-header-right {flex:none}
+  .app {height:calc(100dvh - 55px);min-width:0!important;min-height:0!important;overflow:hidden;grid-template-rows:minmax(0,1fr) 22px 182px}
+  .arena {grid-template-columns:minmax(0,1fr);grid-template-rows:49px minmax(0,1fr);position:relative;min-width:0}
+  .responsive-board-nav {grid-column:1;grid-row:1;align-self:center;justify-self:start;display:flex!important;gap:8px;z-index:4;position:relative}
+  .responsive-board-nav button {background:#0b2b3f;color:#bceaf7;border:1px solid #5aabba;border-radius:8px;padding:8px 11px;font-weight:850;font-size:11px;cursor:pointer;white-space:nowrap}
+  .responsive-board-nav button[aria-pressed="true"] {background:#12576a;border-color:#77eaff;color:white;box-shadow:0 0 10px #40def68a}
+  .responsive-board-nav button:focus-visible {outline:2px solid #fff;outline-offset:2px}
+  .arena>.neutral {grid-column:1;grid-row:1;justify-self:end;max-width:240px;height:49px;padding:2px 8px}
+  .neutral .n-title,.neutral .pulse,.neutral .uplink>small {display:none!important}
+  #player-board,#opponents-area {grid-column:1;grid-row:2;min-width:0}
+  .arena[data-focus="player"] #opponents-area {display:none!important}
+  .arena[data-focus="opponents"] #player-board {display:none!important}
+  #opponents-area[data-view="gallery"] .gallery-layout {grid-template-rows:83px minmax(0,1fr)}
+  .handbar {display:grid;grid-template-columns:83px minmax(0,1fr) 67px 143px;grid-template-rows:minmax(0,1fr);gap:5px;padding:6px}
+  .hand-content {grid-column:2;grid-row:1}
+  .move-panel {grid-column:1;grid-row:1;width:83px!important;min-width:83px!important}
+  .ffa-hand-discard {grid-column:3;grid-row:1;min-width:67px}
+  .hand-controls {grid-column:4;grid-row:1;min-width:143px!important;width:143px!important}
+  .hand-card {height:clamp(106px,16dvh,138px)!important}
+}
+@media (max-width:700px) {
+  .top .brand strong{font-size:12px}
+  .top .ffa-header-right{gap:4px}
+  .app{grid-template-rows:minmax(0,1fr) 22px 190px}
+  .arena>.neutral{max-width:132px;gap:3px}
+  .neutral .ffa-deck-remaining small,.neutral .ffa-deck-remaining span {display:none!important}
+  .responsive-board-nav {gap:5px}
+  .responsive-board-nav button {padding:8px 6px;font-size:10px}
+  .handbar {grid-template-columns:64px minmax(0,1fr) 65px;grid-template-rows:44px minmax(0,1fr)}
+  .move-panel {grid-column:1;grid-row:1/3;width:64px!important;min-width:64px!important}
+  .hand-content {grid-column:2/-1;grid-row:2}
+  .hand-controls {grid-column:2;grid-row:1;min-width:0!important;width:auto!important;display:flex;gap:4px;justify-content:space-between}
+  .hand-controls button {padding:4px!important;font-size:9px!important}
+  .ffa-hand-discard {grid-column:3;grid-row:1;min-width:0!important;font-size:8px}
+  .ffa-hand-discard span,.ffa-hand-discard small {display:none}
+  .hand-card {height:clamp(98px,15dvh,123px)!important}
+  .handcards {padding-left:58px}
+  .hand-content>.wired-v091-human {width:54px;height:84px}
+}
+@media (prefers-reduced-motion:reduce){.wired-board-zoom{transition:none}}

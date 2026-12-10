@@ -1,0 +1,134 @@
+/* Hotfix 56f: Astral unification pass.
+   Goal: make Astral feel like the premium grind-worthy style by giving each section
+   internal celestial energy, contained cosmic motion cues, and brighter optical glass.
+   Presentation only: no gameplay logic changes. */
+html[data-wired-page][data-wired-style="astral"]:is(html,#hf56f0):is(html,#hf56f1):is(html,#hf56f2):is(html,#hf56f3):is(html,#hf56f4):is(html,#hf56f5):is(html,#hf56f6):is(html,#hf56f7):is(html,#hf56f8):is(html,#hf56f9){
+  --hf56f-battlefield:url("assets/ui/materials/hf56f-battlefield.webp");
+  --hf56f-classification:url("assets/ui/materials/hf56f-classification.webp");
+  --hf56f-hand:url("assets/ui/materials/hf56f-hand.webp");
+  --hf56f-compact:url("assets/ui/materials/hf56f-compact.webp");
+  --hf56f-spine:url("assets/ui/materials/hf56f-spine.webp");
+  --hf56f-rim:inset 0 0 0 1px #f6fffff0,
+               inset 0 0 0 3px #a9ecffba,
+               inset 0 0 0 5px #163f63,
+               inset 0 0 0 6px #ffffff1e,
+               inset 0 0 34px #3bbbff4d,
+               inset 0 0 70px #63d6ff1a,
+               0 0 8px #35baff7a,
+               0 0 22px #35baff2e;
+  --hf56f-rim-soft:inset 0 0 0 1px #f6ffffea,
+                    inset 0 0 0 2px #8fe5ff82,
+                    inset 0 0 0 4px #163b5c,
+                    inset 0 0 18px #44beff38,
+                    0 0 6px #35baff6b;
+}
+/* Large battlefields: contained cosmic energy + engraving + brighter inner bloom */
+html[data-wired-page][data-wired-style="astral"]:is(html,#hf56f0):is(html,#hf56f1):is(html,#hf56f2):is(html,#hf56f3):is(html,#hf56f4):is(html,#hf56f5):is(html,#hf56f6):is(html,#hf56f7):is(html,#hf56f8):is(html,#hf56f9) :is(.battle-zone,.gallery-feature-network,.network-body,.inspect-network,.network){
+  background-image:
+    radial-gradient(circle at 50% 52%, #ffffff42 0, #a5ebff38 6%, #56adff22 14%, transparent 26%),
+    radial-gradient(circle at 50% 52%, #fff6c31a 0, transparent 18%),
+    var(--hf56d-corners),
+    var(--hf56d-light-top),
+    var(--hf56d-light-bottom),
+    url("assets/ui/materials/hf56d-engraved-dial.svg"),
+    var(--hf56f-battlefield)!important;
+  background-position:center,center,left top,right top,left bottom,right bottom,center,center!important;
+  background-size:42% 42%,28% 28%,clamp(52px,8vw,144px),clamp(52px,8vw,144px),clamp(52px,8vw,144px),clamp(52px,8vw,144px),contain,cover!important;
+  background-repeat:no-repeat!important;
+  box-shadow:var(--hf56f-rim)!important;
+  border-color:#ddf8ff!important;
+}
+/* Classification and lower network bays */
+html[data-wired-page][data-wired-style="astral"]:is(html,#hf56f0):is(html,#hf56f1):is(html,#hf56f2):is(html,#hf56f3):is(html,#hf56f4):is(html,#hf56f5):is(html,#hf56f6):is(html,#hf56f7):is(html,#hf56f8):is(html,#hf56f9) :is(.class-dock,.gallery-feature-bottom,.classpanel,.slot-wrap){
+  background-image:
+    radial-gradient(circle at 50% 46%, #8bdcff24 0, transparent 30%),
+    var(--hf56d-corners),
+    var(--hf56d-light-top),
+    var(--hf56d-light-bottom),
+    url("assets/ui/materials/hf56b-finial.svg"),
+    var(--hf56f-classification)!important;
+  background-position:center,left top,right top,left bottom,right bottom,center top,center bottom,center!important;
+  background-size:38% 85%,clamp(18px,3.6vw,65px),clamp(18px,3.6vw,65px),clamp(18px,3.6vw,65px),clamp(18px,3.6vw,65px),100% clamp(10px,2vh,24px),min(68%,210px) clamp(10px,2vh,25px),cover!important;
+  background-repeat:no-repeat!important;
+  box-shadow:var(--hf56f-rim-soft)!important;
+}
+/* Hand area: more premium but keep card readability */
+html[data-wired-page][data-wired-style="astral"]:is(html,#hf56f0):is(html,#hf56f1):is(html,#hf56f2):is(html,#hf56f3):is(html,#hf56f4):is(html,#hf56f5):is(html,#hf56f6):is(html,#hf56f7):is(html,#hf56f8):is(html,#hf56f9) :is(.hand-content,.hand-row,.lan-hand-row){
+  background-image:
+    linear-gradient(180deg, #ffffff12, transparent 22%),
+    radial-gradient(circle at 50% 62%, #7ddcff22 0, transparent 34%),
+    var(--hf56d-corners),
+    var(--hf56d-light-top),
+    var(--hf56d-light-bottom),
+    var(--hf56f-hand)!important;
+  background-position:center,center,left top,right top,left bottom,right bottom,center!important;
+  background-size:100% 16px,40% 90%,clamp(19px,3vw,58px),clamp(19px,3vw,58px),clamp(19px,3vw,58px),clamp(19px,3vw,58px),cover!important;
+  background-repeat:no-repeat!important;
+  box-shadow:var(--hf56f-rim)!important;
+}
+/* Compact cards / discard / cards-left */
+html[data-wired-page][data-wired-style="astral"]:is(html,#hf56f0):is(html,#hf56f1):is(html,#hf56f2):is(html,#hf56f3):is(html,#hf56f4):is(html,#hf56f5):is(html,#hf56f6):is(html,#hf56f7):is(html,#hf56f8):is(html,#hf56f9) :is(.gallery-summary,.gallery-thumbnail,.ffa-hand-discard,.discard,.hf49-deck,.ffa-deck-remaining,#ffa-deck-remaining){
+  background-image:
+    linear-gradient(180deg, #ffffff10, transparent 18%),
+    radial-gradient(circle at 50% 55%, #7ddcff20 0, transparent 38%),
+    var(--hf56d-corners),
+    var(--hf56d-light-top),
+    var(--hf56d-light-bottom),
+    var(--hf56f-compact)!important;
+  background-position:center,center,left top,right top,left bottom,right bottom,center!important;
+  background-size:100% 12px,70% 70%,clamp(12px,2vw,33px),clamp(12px,2vw,33px),clamp(12px,2vw,33px),clamp(12px,2vw,33px),cover!important;
+  background-repeat:no-repeat!important;
+  box-shadow:var(--hf56f-rim-soft)!important;
+}
+/* Scoreboard / activity / center spine should feel premium but darker for readability */
+html[data-wired-page][data-wired-style="astral"]:is(html,#hf56f0):is(html,#hf56f1):is(html,#hf56f2):is(html,#hf56f3):is(html,#hf56f4):is(html,#hf56f5):is(html,#hf56f6):is(html,#hf56f7):is(html,#hf56f8):is(html,#hf56f9) :is(.hf49-live-score,#wired-activity-panel,.hf49-info>.sidebar,.hf49-info>.cardpanel){
+  background-image:
+    linear-gradient(180deg, #ffffff10, transparent 18%),
+    linear-gradient(90deg,#031024b5,#04172ac9 70%,#02101fb2),
+    var(--hf56d-corners),
+    var(--hf56d-light-top),
+    var(--hf56d-light-bottom),
+    var(--hf56f-spine)!important;
+  background-position:center,center,left top,right top,left bottom,right bottom,center!important;
+  background-size:100% 12px,cover,clamp(12px,2vw,36px),clamp(12px,2vw,36px),clamp(12px,2vw,36px),clamp(12px,2vw,36px),cover!important;
+  background-repeat:no-repeat!important;
+  box-shadow:var(--hf56f-rim-soft)!important;
+}
+/* Broad panels and side regions get more coordinated cosmic depth */
+html[data-wired-page][data-wired-style="astral"]:is(html,#hf56f0):is(html,#hf56f1):is(html,#hf56f2):is(html,#hf56f3):is(html,#hf56f4):is(html,#hf56f5):is(html,#hf56f6):is(html,#hf56f7):is(html,#hf56f8):is(html,#hf56f9) :is(#opponents-area,.opponents-area,.neutral,.hf49-info,.gallery-featured,#player-board,.handbar,.network-side,#myBoard,#enemyBoard){
+  background-image:
+    linear-gradient(180deg, #ffffff10, transparent 18%),
+    radial-gradient(circle at 50% 12%, #7fddff16 0, transparent 28%),
+    var(--hf56d-corners),
+    var(--hf56d-light-top),
+    var(--hf56d-light-bottom),
+    url("assets/ui/materials/hf56b-finial.svg"),
+    var(--hf56f-spine)!important;
+  background-position:center,center,left top,right top,left bottom,right bottom,center bottom,center!important;
+  background-size:100% 14px,80% 22%,clamp(20px,3vw,55px),clamp(20px,3vw,55px),clamp(20px,3vw,55px),clamp(20px,3vw,55px),min(68%,210px) clamp(10px,2vh,25px),cover!important;
+  background-repeat:no-repeat!important;
+  box-shadow:var(--hf56f-rim-soft)!important;
+}
+/* Internet panel */
+html[data-wired-page][data-wired-style="astral"]:is(html,#hf56f0):is(html,#hf56f1):is(html,#hf56f2):is(html,#hf56f3):is(html,#hf56f4):is(html,#hf56f5):is(html,#hf56f6):is(html,#hf56f7):is(html,#hf56f8):is(html,#hf56f9) :is(.uplink,.hf49-internet,.internet-spine,.spine){
+  background-image:radial-gradient(circle at 50% 50%, #97e6ff22 0, transparent 34%), url("assets/ui/materials/hf56b-aura.svg"), var(--hf56f-spine)!important;
+  background-size:48% 48%,contain,cover!important;
+  background-position:center!important;
+  background-repeat:no-repeat!important;
+}
+/* Toolbar gets more celestial flare without changing layout */
+html[data-wired-page][data-wired-style="astral"]:is(html,#hf56f0):is(html,#hf56f1):is(html,#hf56f2):is(html,#hf56f3):is(html,#hf56f4):is(html,#hf56f5):is(html,#hf56f6):is(html,#hf56f7):is(html,#hf56f8):is(html,#hf56f9) :is(.top,.topbar,body>header,.head){
+  background-image:
+    radial-gradient(circle at 50% -15%, #ffffff40 0, #81dcff1f 28%, transparent 46%),
+    url("assets/ui/materials/hf56b-toolbar.svg"),
+    linear-gradient(90deg,#04172995,#09325642 50%,#06182b95),
+    var(--hf56f-hand)!important;
+  background-size:40% 100%,clamp(200px,42vw,850px) 100%,cover,cover!important;
+  background-position:center top,center bottom,center,center!important;
+  background-repeat:no-repeat!important;
+  box-shadow:inset 0 -1px 0 #f6ffff,0 2px 16px #35baffaa!important;
+}
+/* Keep inner battle SVG and hand plane transparent so new backgrounds show through */
+html[data-wired-page][data-wired-style="astral"]:is(html,#hf56f0):is(html,#hf56f1):is(html,#hf56f2):is(html,#hf56f3):is(html,#hf56f4):is(html,#hf56f5):is(html,#hf56f6):is(html,#hf56f7):is(html,#hf56f8):is(html,#hf56f9) :is(.class-dock .ffa-class-section,.gallery-feature-bottom .gallery-class-section,.gallery-feature-network .battle-svg,.battle-zone .battle-svg,.hand-content #handcards){
+  background-color:transparent!important;
+}

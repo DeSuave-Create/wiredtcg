@@ -1,0 +1,77 @@
+/* WIRED v0.49: scoreboard, turn indicator and activity log share aligned layout tracks. */
+@media (min-width:1121px) {
+  /* Desktop: first two rows are an aligned scoreboard and battlefield, with activity at the top. */
+  .wrap {
+    grid-template-columns:minmax(0,1fr) clamp(190px,18vw,276px)!important;
+    grid-template-rows:minmax(80px,max-content) minmax(0,1fr) clamp(150px,24dvh,225px)!important;
+    column-gap:8px;
+    row-gap:8px;
+  }
+  .wrap > .overview {
+    grid-column:1;
+    grid-row:1;
+    grid-template-columns:minmax(0,4fr) minmax(0,1fr) minmax(0,4fr)!important;
+    gap:6px!important;
+    padding:0 5px;
+    min-width:0;
+    min-height:82px;
+    align-items:stretch;
+  }
+  .wrap > .table-layout{display:contents!important;}
+  .wrap .table-layout > .battlefield{grid-column:1;grid-row:2;min-width:0;min-height:0;}
+  .wrap .table-layout > .sidebar{
+    grid-column:2;grid-row:1 / 3;
+    min-width:0;min-height:0;
+    display:flex;flex-direction:column;
+  }
+  .wrap .table-layout > .sidebar > .activity-panel{height:100%;min-height:0;display:flex;flex-direction:column;}
+  .wrap .table-layout > .sidebar .log{flex:1;min-height:0;max-height:none!important;overflow-y:auto;}
+  .wrap > .handbar{grid-column:1 / -1;grid-row:3;min-width:0;}
+  /* Match the battleboard inner padding exactly. */
+  .wrap .battleboard{grid-template-columns:minmax(0,4fr) minmax(0,1fr) minmax(0,4fr)!important;gap:6px!important;}
+  .overview > .score,.overview > .centerhead{min-width:0;overflow:hidden!important;}
+  .overview > #score0{border-color:#258b6c;background:linear-gradient(112deg,#0b322e,#0c2430);box-shadow:inset 0 0 21px #25b67c1c,0 0 0 1px #20b17812;}
+  .overview > #score1{border-color:#8c435f;background:linear-gradient(112deg,#321d34,#17243a);box-shadow:inset 0 0 22px #ff5c8b19;}
+  .overview > .score.current{box-shadow:0 0 0 1px #70BD4680,inset 0 0 19px #70BD461e;}
+  .overview > .score .big{font-variant-numeric:tabular-nums;flex-shrink:0;color:#f9fffd;text-shadow:0 0 11px #9feee02b;}
+  .overview > #score0 .big:after,.overview > #score1 .big:after{content:'';display:block;height:2px;margin-top:1px;border-radius:2px;background:linear-gradient(90deg,#70BD46,transparent);}
+  .overview > #score1 .big:after{background:linear-gradient(90deg,#ff718e,transparent);}
+  .overview .centerhead{min-width:0!important;padding:5px 2px!important;border-color:#328ab0;background:linear-gradient(#0e3450,#0a1d32);box-shadow:inset 0 0 20px #1b9fe125;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:2px;line-height:1.12;}
+  .overview .centerhead img{display:none!important;}
+  .overview .centerhead small{font-size:clamp(8px,.66vw,11px);white-space:nowrap;}
+  .overview .centerhead strong{font-size:clamp(10px,.88vw,15px);white-space:normal;overflow-wrap:anywhere;line-height:1.1;}
+  .overview .centerhead .chip{font-size:clamp(8px,.66vw,10px);padding:2px 5px;white-space:nowrap;}
+}
+@media (min-width:1121px) and (max-height:760px){
+  .wrap{grid-template-rows:minmax(75px,max-content) minmax(0,1fr) clamp(133px,23dvh,175px)!important;}
+}
+/* LAN desktop: same four/narrow-one/four grid with an activity log beside all rows. */
+@media (min-width:1121px){
+  #match:not(.hidden){
+    display:grid;grid-template-columns:minmax(0,4fr) minmax(0,1fr) minmax(0,4fr) clamp(190px,17vw,280px);
+    grid-template-rows:minmax(76px,max-content) auto auto minmax(380px,1fr) auto;
+    gap:6px;align-items:stretch;
+  }
+  #match > .scorebar,#match > .boardgrid{display:contents!important;}
+  #match > .scorebar > .score:first-child{grid-column:1;grid-row:1;}
+  #match > .scorebar > .turninfo{grid-column:2;grid-row:1;}
+  #match > .scorebar > .score.enemy{grid-column:3;grid-row:1;}
+  #match > #notice{grid-column:1/4;grid-row:2;margin:0;}
+  #match > #event{grid-column:1/4;grid-row:3;margin:0;}
+  #match > .boardgrid > #myBoard{grid-column:1;grid-row:4;}
+  #match > .boardgrid > .spine{grid-column:2;grid-row:4;}
+  #match > .boardgrid > #enemyBoard{grid-column:3;grid-row:4;}
+  #match > .boardgrid > .cardpanel{grid-column:4;grid-row:1/5;min-width:0;min-height:0;display:flex;flex-direction:column;}
+  #match > .boardgrid > .cardpanel .log{max-height:none!important;flex:1;overflow-y:auto;}
+  #match > .bottom{grid-column:1/-1;grid-row:5;min-width:0;margin-top:4px;}
+  #match > .scorebar > .score{min-width:0;background:linear-gradient(105deg,#0b342e,#102434);border:1px solid #2f9272;box-shadow:inset 0 0 17px #2ad18b1a;}
+  #match > .scorebar > .score.enemy{background:linear-gradient(105deg,#341d34,#152436);border-color:#a24a69;box-shadow:inset 0 0 17px #ff769d16;}
+  #match > .scorebar > .turninfo{min-width:0;padding:6px 3px;background:linear-gradient(#0c3450,#0c1d31);border-color:#4aabdc;box-shadow:inset 0 0 19px #25bdf01b;}
+  #match > .scorebar > .turninfo b{font-size:clamp(10px,.78vw,13px);}
+  #match > .scorebar > .turninfo #moves{font-size:clamp(8px,.68vw,11px);}
+}
+/* Keep the narrow Internet label fully inside its one-ninth lane. */
+@media(min-width:1121px){
+ .battleboard .internet-spine{min-width:0;width:100%;}
+ .battleboard .internet-spine span,.battleboard .internet-spine .wired-neutral-label{max-width:100%;width:100%;text-align:center;font-size:clamp(7px,.54vw,9px);letter-spacing:0;overflow-wrap:normal;word-break:normal;white-space:normal;line-height:1.18;}
+}

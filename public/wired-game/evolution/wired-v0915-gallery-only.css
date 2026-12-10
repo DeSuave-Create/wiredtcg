@@ -1,0 +1,7 @@
+/* v0.91.5 — The opponent battlefield uses Gallery exclusively. */
+#opponents-area>.ai-column{display:none!important}
+#opponents-area>.gallery-layout{display:grid!important}
+#opponents-area .opponents-toolbar{justify-content:flex-start}
+#opponents-area .opponents-heading{width:100%;display:flex;align-items:center;gap:10px;overflow:visible}
+#opponents-area .gallery-target-lock{margin-left:auto;max-width:65%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (max-width:850px){#opponents-area .gallery-target-lock{max-width:55%;font-size:9px}}

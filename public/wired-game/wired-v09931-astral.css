@@ -1,0 +1,37 @@
+/* Astral — presentation only. Legacy themes retain their own rules. */
+html[data-wired-style="astral"]{
+ --wired-scene:url('assets/ui/style-tile-astral.webp');
+ --wired-theme-edge:#70bd46;--wired-theme-alt:#16c98d;--wired-theme-accent:#8debff;
+ --wired-theme-soft:#70bd4640;--wired-theme-strong:#8debff85;--wired-theme-panel:#0a1828;
+ --wired-theme-surface:#10273a;--wired-theme-head:#173e43;--wired-theme-heading:#f5faff;--wired-theme-light:#8debff30;
+ --astral-regular:linear-gradient(125deg,#70bd46,#16c98d 32%,#8debff 70%,#f5faff 91%,#70bd46);
+ --astral-leader:linear-gradient(125deg,#ffb6e5,#c6acff 34%,#8debff 70%,#f5faff);
+ --astral-turn:linear-gradient(125deg,#fff16c,#e9b83f 35%,#8debff 70%,#f5faff);
+}
+/* Six tiles in one row at desktop widths; avoid tiny text on narrow screens. */
+html[data-wired-page="menu"][data-wired-style] body:has(.shell) .shell .wired-v0911-style-options{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+@media(max-width:780px){html[data-wired-page="menu"][data-wired-style] body:has(.shell) .shell .wired-v0911-style-options{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+html[data-wired-style] body:has(.shell) .wired-v0911-style-button[data-style-option="astral"]{background:linear-gradient(180deg,#06121d15,#06121de8),url('assets/ui/style-tile-astral.webp') center/cover no-repeat!important;border-color:#8debff!important}
+html[data-wired-style="astral"] body:has(.shell){--menu-bg:linear-gradient(#030b1344,#030b1366),url('assets/ui/style-tile-astral.webp')}
+html[data-wired-style="astral"] :is(.panel,.network-side,.player-board,.ai-board,.gallery-summary,.gallery-featured,.gallery-thumbnail,.neutral,.internet-spine,.handbar,.score,.network,.cardpanel,.eventbox,.wired-v090-window,dialog,#wired-v0911-style-choice,#wired-v091-character-selection,#wired-v0985-mode-selection,#wired-menu-names,#wired-v0985-ready){
+ border:1px solid transparent!important;
+ background:linear-gradient(150deg,#102c3eea,#071525e8 60%,#132c36e8) padding-box,var(--astral-regular) border-box!important;
+ box-shadow:inset 0 0 18px #8debff19,0 0 8px #70bd4633!important;
+ color:#edf8ff;
+}
+html[data-wired-style="astral"] :is(.wired-v091-launch-choice,.wired-v090-option,.wired-showcase button,#wired-menu-settings,.topbar button,.topright button,dialog button){border:1px solid transparent!important;background:linear-gradient(135deg,#163a43,#091827) padding-box,var(--astral-regular) border-box!important;color:#f5faff!important}
+html[data-wired-style="astral"] :is(.wired-v091-launch-choice[aria-pressed="true"],.wired-v0911-style-button[aria-pressed="true"],.wired-v090-option.is-selected){outline:2px solid #f5faff!important;outline-offset:-3px!important;box-shadow:0 0 13px #8debff99,inset 0 0 14px #70bd4655!important}
+html[data-wired-style="astral"] body:has(.shell) #wired-v0985-mode-selection .mode{background:linear-gradient(145deg,color-mix(in srgb,var(--mode-color) 28%,#12243a),#091625) padding-box,var(--astral-regular) border-box!important;border:1px solid transparent!important;box-shadow:inset 0 0 14px #f5faff22!important}
+html[data-wired-style="astral"] #wired-v0985-start{background:linear-gradient(115deg,#386e37,#128675,#24617b,#214348) padding-box,var(--astral-regular) border-box!important;border:2px solid transparent!important;color:#fff!important;text-shadow:0 1px 3px #000;box-shadow:0 0 12px #8debff66!important}
+html[data-wired-style="astral"] .wired-stage{border:2px solid #d9f9ff;box-shadow:0 0 18px #8debff99,inset 0 0 14px #16c98d80;background:linear-gradient(100deg,#70bd4633,#16c98d44,#8debff55,#f5faff33)}
+html[data-wired-style="astral"] :is(.wired-showcase-art #wired-showcase-img,.wired-v091-stand img,.wired-roll-character){object-fit:contain!important}
+/* Leader and current turn remain independent. Gold border, pink leader score. */
+html[data-wired-style="astral"] :is(.prismatic-leader,.gallery-leader,.is-score-leader,.wired-score-leader,.wired-v0916-solo-leader,.astral-leader){background:linear-gradient(145deg,#172b42ed,#101827ed) padding-box,var(--astral-leader) border-box!important;border:2px solid transparent!important;box-shadow:inset 0 0 24px #c6acff3b,0 0 8px #ffb6e550!important}
+html[data-wired-style="astral"] :is(.handbar.is-human-turn .hand-content,body.wired-v0916-human-turn #hand,.gallery-summary.is-current-ai,#score1.wired-v0916-ai-turn,.astral-turn){background:linear-gradient(145deg,#202e36ed,#0a1828ed) padding-box,var(--astral-turn) border-box!important;border:2px solid transparent!important;outline:0!important;box-shadow:inset 0 0 16px #e9b83f30,0 0 10px #fff16c66!important}
+html[data-wired-style="astral"] :is(.prismatic-leader,.gallery-leader,.is-score-leader,.wired-score-leader,.wired-v0916-solo-leader,.astral-leader) :is(.score,.btc,.board-score,b,.bitcoin-icon){color:#ffd3ee!important;text-shadow:0 0 8px #c6acff88}
+html[data-wired-style="astral"] :is(.wired-current-turn,.wired-scifi-current-turn,.is-current-ai,.astral-turn) :is(.score,.heading){text-shadow:0 0 7px #fff16c77}
+#wired-v0984-roll[data-style="astral"] .wired-roll-shell{background:linear-gradient(145deg,#162e43,#091727) padding-box,linear-gradient(120deg,#70bd46,#16c98d,#8debff,#f5faff) border-box!important;border:2px solid transparent!important;box-shadow:0 0 24px #8debff66!important}
+#wired-v0984-roll[data-style="astral"] .wired-roll-die{background:linear-gradient(130deg,#f5faff,#a8f7ef 30%,#60b8ca 48%,#d5f5ff 50%,#70bd46 95%)!important;border:2px solid #f5faff!important;box-shadow:inset 0 0 13px white,0 0 18px #8debff99!important}
+#wired-v0984-roll[data-style="astral"] .wired-roll-pips i{background:#153b43!important;box-shadow:0 0 3px #f5faff!important}
+@keyframes astral-sheen{0%,100%{box-shadow:0 0 6px #70bd4666,inset 0 0 12px #8debff20}50%{box-shadow:0 0 12px #8debff88,inset 0 0 18px #f5faff22}}
+@media(prefers-reduced-motion:no-preference){html[data-wired-style="astral"] #wired-v0985-start,html[data-wired-style="astral"] .wired-v091-launch-choice[aria-pressed="true"]{animation:astral-sheen 4s ease-in-out infinite}}

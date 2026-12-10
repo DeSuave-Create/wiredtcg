@@ -22,7 +22,7 @@ const RulebookViewer = lazy(() => import("./pages/RulebookViewer"));
 const InternetInstructions = lazy(() => import("./pages/InternetInstructions"));
 const AIInstructions = lazy(() => import("./pages/AIInstructions"));
 const BotnetInstructions = lazy(() => import("./pages/BotnetInstructions"));
-const Simulation = lazy(() => import("./pages/Simulation"));
+const Simulation = lazy(() => import("./pages/SimulationRedirect"));
 const SimulationLog = lazy(() => import("./pages/SimulationLog"));
 const AdminProducts = lazy(() => import("./pages/AdminProducts"));
 const AdminArtwork = lazy(() => import("./pages/AdminArtwork"));

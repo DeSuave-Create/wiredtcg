@@ -1,0 +1,85 @@
+/* WIRED TCG 0.98.0 — Vendor trade popup, using ORIGINAL character assets.
+   Matches existing Audit and Head Hunter left-side character presentation. */
+.wired-v098-trade-open{padding:10px 13px;min-height:38px;border:1px solid #7cd9b3;background:#143c38;color:#e6ffef;border-radius:7px;font-weight:900;letter-spacing:.08em;cursor:pointer}
+.wired-v098-trade-open:disabled{opacity:.48;cursor:not-allowed}
+.wired-v098-trade-open:not(:disabled):hover{background:#215a51;box-shadow:inset 0 0 0 1px #caffc9}
+#wired-trade-modal,#wired-final-round-modal{color:#eaf8f2;background:#091d28;border:1px solid #70bd46;border-radius:16px;box-shadow:0 0 40px #6fe5b34c,0 30px 110px #000e;box-sizing:border-box;padding:0;max-height:91vh}
+#wired-trade-modal{width:min(820px,68vw);max-width:68vw;overflow:visible;translate:clamp(60px,9vw,135px) 0;isolation:isolate}
+#wired-trade-modal::backdrop,#wired-final-round-modal::backdrop{background:#020b17d9;backdrop-filter:blur(6px)}
+#wired-trade-modal .wired-v0918-event-hero{--wired-hero-width:clamp(205px,27vw,410px);left:calc(-1 * var(--wired-hero-width) - 12px)}
+.wired-v098-trade-shell{position:relative;z-index:2;padding:24px;max-height:85vh;overflow-y:auto;border-radius:16px;background:linear-gradient(140deg,#0b2c31,#061724 75%)}
+.wired-v098-trade-kicker{color:#91ffbb;font-size:12px;font-weight:900;letter-spacing:.14em}
+#wired-trade-title{margin:7px 0;font-size:32px;color:#d4ffe3;font-family:Orbitron,sans-serif}
+#wired-trade-info{color:#aeced5;line-height:1.45;margin:8px 0 15px}
+.wired-v098-trade-shell>label,.wired-v098-trade-shell h3{color:#95dec9;font-weight:850;display:block;letter-spacing:.06em;font-size:12px;margin:12px 0 8px}
+#wired-trade-partner{width:100%;padding:10px;font-weight:800;border-radius:7px;background:#0e3036;border:1px solid #58ae9e;color:white}
+.wired-v098-trade-cards{display:flex;align-content:flex-start;gap:8px;flex-wrap:wrap;min-height:65px;max-height:170px;overflow-y:auto;border:1px solid #74c7b14a;border-radius:10px;background:#061622;padding:10px}
+.wired-v098-trade-card{position:relative;padding:4px;background:#0c2935;color:#d6ecf0;border:1px solid #3e777e;border-radius:7px;width:67px;min-height:105px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
+.wired-v098-trade-card img{width:56px;height:82px;object-fit:contain;display:block}
+.wired-v098-trade-card span{font-size:9px;line-height:1.1;max-width:64px;overflow:hidden;text-overflow:ellipsis;text-transform:uppercase}
+.wired-v098-trade-card.selected{border:2px solid #e0ff69;padding:3px;box-shadow:inset 0 0 6px #d8ff6477,0 0 10px #90ef86c0}
+.wired-v098-trade-card.selected:after{content:'✓';position:absolute;top:2px;right:3px;background:#d5ff7c;color:#0a2717;border-radius:50%;padding:0px 4px;font-size:14px;font-weight:900}
+#wired-trade-summary{color:#dbfef1;font-size:13px;margin-top:14px;min-height:22px;line-height:1.4}
+#wired-trade-actions{display:flex;gap:12px;margin-top:14px}
+#wired-trade-actions>button{flex:1;padding:13px 12px;border:1px solid #67c5bb;border-radius:8px;background:#123744;color:#eafff4;font-weight:900;cursor:pointer}
+#wired-trade-actions>.wired-v098-confirm{border-color:#75ffca;background:linear-gradient(115deg,#267c56,#3c988e)}
+#wired-trade-actions>button:disabled{opacity:.5;cursor:not-allowed}
+#wired-final-round-modal{width:min(630px,90vw);max-width:90vw}
+.wired-v098-final-shell{text-align:center;padding:30px 38px;background:linear-gradient(120deg,#10342f,#081926);border-radius:16px}
+.wired-v098-final-shell small{color:#a5f9b4;letter-spacing:.15em;font-weight:800}
+.wired-v098-final-shell h2{font-family:Orbitron,sans-serif;color:#ffe88c;font-size:32px}
+.wired-v098-final-shell p{font-size:18px;color:#defbed;line-height:1.55}
+.wired-v098-final-shell button{border:1px solid #a7ffcc;background:#226b56;border-radius:8px;color:#fff;font-weight:900;padding:13px 22px;cursor:pointer}
+.wired-v098-assistance-card{text-align:center;margin:12px 0}
+.wired-v098-assistance-card img{height:115px;max-width:90px;object-fit:contain}
+html[data-wired-style="scifi"] #wired-trade-modal{border-color:#4edbfb;box-shadow:0 0 33px #5ddaf74c,0 30px 110px #000e}
+html[data-wired-style="scifi"] .wired-v098-trade-shell{background:linear-gradient(140deg,#0d273e,#100d29 75%)}
+html[data-wired-style="scifi"] #wired-trade-title{color:#bcefff}
+html[data-wired-style="scifi"] .wired-v098-trade-kicker{color:#7feaff}
+html[data-wired-style="scifi"] .wired-v098-trade-shell h3{color:#9fdfff}
+/* Five opponent summary panels scroll independently; the featured board and hand remain full-size. */
+#gallery-scoreboard{min-height:0;max-height:100%;overflow-y:auto;overscroll-behavior:contain;grid-auto-rows:minmax(145px,1fr);scrollbar-width:thin;scrollbar-color:#539fa8 #0a1b28}
+@media(max-width:1100px){#wired-trade-modal{width:74vw;max-width:74vw;translate:clamp(24px,4vw,48px) 0}#wired-trade-modal .wired-v0918-event-hero{--wired-hero-width:clamp(115px,19vw,210px)}}
+@media(max-width:760px){#wired-trade-modal{width:94vw;max-width:94vw;translate:0 0}#wired-trade-modal .wired-v0918-event-hero{display:none!important}.wired-v098-trade-shell{padding:16px}}
+
+/* v0.98.1 Global Trade expansion; original Vendor hero remains unchanged. */
+#wired-trade-modal{width:min(1080px,76vw);max-width:76vw;translate:clamp(52px,7vw,120px) 0}
+#wired-trade-modal .wired-v0918-event-hero{--wired-hero-width:clamp(170px,21vw,300px)}
+.wired-v098-trade-shell{max-height:88vh;padding:26px 30px}
+.wired-v098-trade-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:10px;min-height:118px;max-height:340px;overflow-y:auto;align-content:start}
+.wired-v098-trade-card{width:100%;min-height:120px;box-sizing:border-box}
+.wired-v098-trade-card img{width:min(66px,100%);height:94px}
+.wired-v098-trade-card span{max-width:100%;font-size:10px}
+#wired-trade-modal [hidden]{display:none!important}
+.wired-v098-broadcast-note{padding:10px 14px;margin:8px 0 12px;border:1px solid #48a7a8a0;background:#082733;border-radius:8px;font-weight:700;font-size:13px;color:#b4f1e9}
+#wired-trade-responses{margin-top:14px;max-height:48vh;overflow-y:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:11px}
+.wired-v098-response{border:1px solid #579cac;background:#091f2f;border-radius:10px;padding:12px}
+.wired-v098-response-header{display:flex;justify-content:space-between;gap:5px;align-items:center}
+.wired-v098-response-header span{font-size:10px;font-weight:900;color:#ffde83}
+.wired-v098-response-cards{display:flex;gap:12px;margin:8px 0}
+.wired-v098-response-cards>div{flex:1;display:flex;gap:5px;flex-wrap:wrap;align-content:start}
+.wired-v098-response-cards small{display:block;width:100%;color:#9ee0d8;font-weight:900}
+.wired-v098-response-cards .wired-v098-trade-card{width:50px;min-height:77px;pointer-events:none}
+.wired-v098-response-cards .wired-v098-trade-card img{height:66px;max-width:46px}
+.wired-v098-response-cards .wired-v098-trade-card span{display:none}
+.wired-v098-choose{width:100%;border:1px solid #72d6c2;border-radius:7px;background:#17574f;color:white;padding:10px;cursor:pointer;font-weight:900}
+.wired-v098-choose:hover{background:#267d6a}
+.wired-v098-no-offers{grid-column:1/-1;color:#acd9ce}
+/* Show the exact targeted original Classification card during the counter phase. */
+#wired-trade-modal .wired-v098-trade-shell>label{display:none}
+#event-modal .wired-v098-hunter-target{margin-left:auto;display:flex;align-items:center;flex-direction:column;gap:4px;min-width:94px;background:#14283d;border:1px solid #6fa3de8c;border-radius:9px;padding:7px}
+#event-modal .wired-v098-hunter-target small{font-size:10px;font-weight:900;color:#bcdfff;letter-spacing:.04em}
+#event-modal .wired-v098-hunter-target img{height:100px;width:72px;object-fit:contain}
+#event-modal .wired-v098-hunter-target strong{font-size:11px;text-align:center;color:#f1f8ff}
+@media(max-width:1100px){#wired-trade-modal{width:80vw;max-width:80vw;translate:clamp(22px,4vw,46px) 0}#wired-trade-modal .wired-v0918-event-hero{--wired-hero-width:clamp(110px,17vw,185px)}.wired-v098-trade-shell{padding:20px}}
+@media(max-width:760px){#wired-trade-modal{width:94vw;max-width:94vw;translate:0 0}.wired-v098-trade-cards{grid-template-columns:repeat(auto-fill,minmax(65px,1fr));max-height:260px}#wired-trade-responses{grid-template-columns:1fr}#event-modal .wired-v098-hunter-target img{height:80px;width:58px}}
+
+/* v0.98.2 — one-counteroffer negotiation using existing Vendor presentation. */
+#wired-trade-actions>.wired-v098-counter-button,.wired-v098-counter-button{border:1px solid #5de9e4;border-radius:8px;background:linear-gradient(120deg,#123b49,#0b273f);color:#cbfaff;font-weight:900;cursor:pointer;padding:12px 10px}
+#wired-trade-actions>.wired-v098-counter-button:hover,.wired-v098-counter-button:hover{border-color:#a5ffff;box-shadow:0 0 12px #48d7e44d}
+.wired-v098-response>.wired-v098-counter-button{width:100%;margin-top:7px}
+.wired-v098-choose:disabled{opacity:.4;cursor:not-allowed}
+@media(max-width:800px){#wired-trade-actions{flex-wrap:wrap}#wired-trade-actions>button{flex:1 1 160px}}
+
+/* HF52: section labels span the existing scrollable trade grid. */
+.wired-trade-category{grid-column:1/-1;flex:0 0 100%;width:100%;box-sizing:border-box;padding:5px 3px 3px;border-bottom:1px solid #88b9ce55;color:var(--wa-accent,#b8e4ed);font-size:clamp(11px,1vw,15px);font-weight:800;line-height:1.2;text-align:left}

@@ -1,0 +1,46 @@
+/* WIRED v0.98.4 — dice roll modal. Uses the game's original character artwork. */
+#wired-v0984-roll{width:min(92vw,1030px);max-height:min(94vh,920px);padding:0;overflow:auto;border:0;background:transparent;color:#ecfdff;box-shadow:none;z-index:20000}
+#wired-v0984-roll::backdrop{background:rgba(1,10,21,.82);backdrop-filter:blur(7px)}
+#wired-v0984-roll .wired-roll-shell{box-sizing:border-box;border:2px solid #4df3ea;border-radius:20px;padding:23px 28px 20px;background:linear-gradient(135deg,#0a2137 0%,#051427 56%,#11112b 100%);box-shadow:0 0 0 1px #7bffff2b,0 15px 55px #000d,inset 0 0 42px #0bcaca19;text-align:center}
+#wired-v0984-roll .wired-roll-kicker{font-size:11px;font-weight:850;letter-spacing:2px;color:#6de6ee;text-align:left}
+#wired-v0984-roll h2{font-family:inherit;letter-spacing:1.5px;font-size:clamp(23px,3vw,34px);font-weight:950;margin:9px 0 2px;color:#e6fdff;text-shadow:0 0 13px #34d6f955}
+#wired-v0984-roll .wired-roll-sub{font-size:13px;color:#a3d7dd;margin:0 0 18px}
+#wired-v0984-roll .wired-roll-players{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:stretch}
+#wired-v0984-roll .wired-roll-players[data-size="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+#wired-v0984-roll .wired-roll-players[data-size="3"]{grid-template-columns:repeat(3,minmax(0,1fr))}
+#wired-v0984-roll .wired-roll-players[data-size="4"]{grid-template-columns:repeat(4,minmax(0,1fr))}
+#wired-v0984-roll .wired-roll-seat{position:relative;min-width:0;display:flex;align-items:center;flex-direction:column;border:1px solid #24738c;border-radius:13px;padding:11px 8px 10px;background:linear-gradient(180deg,#0b3548,#081b30);box-shadow:inset 0 1px 1px #8de5ef30}
+#wired-v0984-roll .wired-roll-seat.is-out{opacity:.53}
+#wired-v0984-roll .wired-roll-seat.is-tied{border-color:#ffcc58;box-shadow:0 0 16px #ffd25748}
+#wired-v0984-roll .wired-roll-seat.is-winner{border:2px solid #ffe060;box-shadow:0 0 18px #ffd961a1,inset 0 0 25px #e6c03728;background:linear-gradient(180deg,#233a43,#102e3b)}
+#wired-v0984-roll .wired-roll-name{width:100%;height:33px;display:flex;flex-direction:column;align-items:center;font-size:10px;color:#7ce0e8;font-weight:900}
+#wired-v0984-roll .wired-roll-name span{font-size:12px;color:#f5fdff;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+#wired-v0984-roll .wired-roll-character{display:block;object-fit:contain;height:83px;max-width:94%;margin:0 auto 6px;filter:drop-shadow(0 5px 6px #0009)}
+#wired-v0984-roll .wired-roll-die{flex:0 0 auto;display:grid;place-items:center;width:72px;height:72px;border-radius:15px;background:linear-gradient(140deg,#84ffffa8,#003e5c 45%,#06253b 95%);border:2px solid #8cf6fb;box-shadow:0 5px 10px #0009,0 0 16px #00fbfa6c,inset 0 0 15px #3af1ff70;transform:rotate(-5deg)}
+#wired-v0984-roll .wired-roll-pips{display:grid;width:45px;height:45px;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:4px;align-items:center;justify-items:center}
+#wired-v0984-roll .wired-roll-pips i{visibility:hidden;width:9px;height:9px;border-radius:50%;background:#eaffff;box-shadow:0 0 7px #8afaff}
+#wired-v0984-roll .wired-roll-pips i.visible{visibility:visible}
+#wired-v0984-roll .wired-roll-value{font-size:26px;color:#efffff;font-weight:900;margin-top:4px;line-height:1}
+#wired-v0984-roll .wired-roll-caption{min-height:19px;color:#a1d5df;font-weight:850;font-size:9px;letter-spacing:.7px;margin-top:5px}
+#wired-v0984-roll .is-winner .wired-roll-caption{color:#ffe468}
+#wired-v0984-roll .wired-roll-status{margin:16px 0;color:#c3f9f9;font-weight:800;font-size:14px}
+#wired-v0984-roll .wired-roll-actions{display:flex;justify-content:center;gap:12px}
+#wired-v0984-roll button{border-radius:9px;padding:12px 25px;cursor:pointer;font-weight:900;font-family:inherit;font-size:13px}
+#wired-v0984-roll button:disabled{opacity:.58;cursor:wait}
+#wired-v0984-roll .wired-roll-cancel{color:#c3e6ed;border:1px solid #46758d;background:#0f2b41}
+#wired-v0984-roll .wired-roll-primary{color:#061b19;border:1px solid #9ef6af;background:linear-gradient(#a5ffb4,#43cba5);box-shadow:0 0 17px #3be6b862}
+#wired-v0984-roll .wired-roll-note{display:block;color:#9cbdc9;margin-top:13px;font-size:10px}
+#wired-v0984-roll.wired-roll-rolling .wired-roll-die{animation:wiredDiceShake .18s ease-in-out infinite alternate}
+@keyframes wiredDiceShake{from{transform:rotate(-15deg) translateY(-4px)}to{transform:rotate(12deg) translateY(4px)}}
+/* Classic: ivory physical dice, WIRED green/yellow pips, original server-room styling. */
+#wired-v0984-roll[data-style="classic"] .wired-roll-shell{border-color:#70BD46;background:linear-gradient(135deg,#092324 0%,#071f28 64%,#111f17 100%);box-shadow:0 0 0 1px #beff8f2c,0 18px 50px #000e,inset 0 0 38px #80df4622}
+#wired-v0984-roll[data-style="classic"] .wired-roll-kicker{color:#b3ef81}
+#wired-v0984-roll[data-style="classic"] h2{color:#eaffdf;text-shadow:0 0 10px #70BD4690}
+#wired-v0984-roll[data-style="classic"] .wired-roll-seat{border-color:#477764;background:linear-gradient(#123a34,#0a2a2c)}
+#wired-v0984-roll[data-style="classic"] .wired-roll-name{color:#9ded8d}
+#wired-v0984-roll[data-style="classic"] .wired-roll-die{background:linear-gradient(130deg,#fff,#d5d9bd 60%,#a8ae8e);border-color:#f2eed3;box-shadow:0 7px 11px #000a,inset 0 1px 7px #fff}
+#wired-v0984-roll[data-style="classic"] .wired-roll-pips i{background:#438f44;box-shadow:inset 0 1px 2px #21542d,0 0 3px #90c73e}
+#wired-v0984-roll[data-style="classic"] .wired-roll-primary{background:linear-gradient(#c0fb73,#70BD46);color:#102213;border-color:#dcff9b;box-shadow:0 0 14px #7be34b7a}
+#wired-v0984-roll[data-style="classic"] .wired-roll-seat.is-winner{border-color:#ffe262;box-shadow:0 0 17px #b3e64c80}
+@media(max-width:700px){#wired-v0984-roll .wired-roll-shell{padding:16px 12px}#wired-v0984-roll .wired-roll-players{grid-template-columns:repeat(2,minmax(0,1fr))!important}#wired-v0984-roll .wired-roll-character{height:63px}#wired-v0984-roll .wired-roll-die{width:58px;height:58px}#wired-v0984-roll .wired-roll-pips{width:36px;height:36px;gap:2px}#wired-v0984-roll .wired-roll-pips i{width:8px;height:8px}#wired-v0984-roll button{padding:10px 12px;font-size:11px}}
+@media(prefers-reduced-motion:reduce){#wired-v0984-roll.wired-roll-rolling .wired-roll-die{animation:none}}

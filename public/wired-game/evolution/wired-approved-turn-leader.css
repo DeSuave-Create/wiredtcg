@@ -1,0 +1,224 @@
+/* WIRED · APPROVED: independent TURN and BTC LEADER indicators.
+   Presentation-only, uses original card/character assets, leaves game rules intact.
+   CLASSIC turn: unchanged original solid yellow.
+   SCI-FI turn: yellow + teal animated border entirely INSIDE the hand/AI tile.
+   BOTH styles BTC leader: original cyan/violet/pink/mint prismatic hues as
+   an INNER board glow and a glow behind that player's original chibi.
+   All effects respect ties and exclude zero-point leaders via existing classes.
+*/
+@property --wired-turn-angle{syntax:"<angle>";initial-value:0deg;inherits:false}
+@keyframes wired-approved-turn-loop{
+  0%{--wired-turn-angle:0deg;opacity:.88}
+  50%{--wired-turn-angle:180deg;opacity:1}
+  100%{--wired-turn-angle:360deg;opacity:.88}
+}
+/* Disable the obsolete Sci-Fi turn border on WHOLE BOARDS; leave game state
+   classes intact. FFA player turn belongs on the HAND, not the network. */
+html[data-wired-style="scifi"] #player-board.wired-current-turn::before,
+html[data-wired-style="scifi"] .network-side.yours.wired-scifi-current-turn::before{
+ content:none!important;display:none!important;animation:none!important;
+}
+/* Remove the former Sci-Fi yellow border from the human hand; CLASSIC stays yellow. */
+html[data-wired-style="scifi"] .handbar.is-human-turn .hand-content,
+html[data-wired-style="scifi"] body.wired-v0916-human-turn #hand{
+ position:relative!important; isolation:isolate!important;
+ outline:none!important;box-shadow:none!important;
+ border-radius:12px!important;
+}
+/* Player's hand is the ONLY player active-turn destination. AI goes on the
+   RIGHT-SIDE small summary tile, never the large Gallery battlefield. */
+html[data-wired-style="scifi"] .handbar.is-human-turn .hand-content::after,
+html[data-wired-style="scifi"] body.wired-v0916-human-turn #hand::before,
+html[data-wired-style="scifi"] #gallery-scoreboard .gallery-summary.is-current-ai::after,
+html[data-wired-style="scifi"] #score1.wired-v0916-ai-turn::before{
+ content:""!important;display:block!important;position:absolute!important;
+ inset:0!important;box-sizing:border-box!important;border:0!important;
+ border-radius:inherit!important;padding:3px!important;
+ background:conic-gradient(from var(--wired-turn-angle),
+  #ffe769 0deg,#fff19b 35deg,#e8ec88 65deg,#5ef9db 105deg,
+  #1bbeb9 145deg,#63fff3 180deg,#f7dc58 225deg,
+  #ffe169 280deg,#42ebcf 320deg,#ffe769 360deg)!important;
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0)!important;
+ -webkit-mask-composite:xor!important;
+ mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0)!important;
+ mask-composite:exclude!important;
+ pointer-events:none!important;z-index:12!important;
+ outline:none!important;box-shadow:none!important;filter:none!important;
+ animation:wired-approved-turn-loop 3.2s linear infinite!important;
+}
+html[data-wired-style="scifi"] #gallery-scoreboard .gallery-summary.is-current-ai,
+html[data-wired-style="scifi"] #score1.wired-v0916-ai-turn{
+ position:relative!important;isolation:isolate!important;
+ outline:none!important;outline-offset:0!important;
+ /* The rim is masked inside the panel. No outer glow or exterior flame. */
+ box-shadow:inset 0 0 9px #5cf7df14!important;
+}
+/* Legacy top-level panel glow can not be interpreted as an active turn. */
+html[data-wired-style="scifi"] #player-board.wired-current-turn:not(.prismatic-leader),
+html[data-wired-style="scifi"] .network-side.yours.wired-scifi-current-turn:not(.wired-score-leader){
+ box-shadow:inset 0 0 18px #39c7dd15!important;
+}
+/* Leader glow replaces the old animated leader BORDER. The multi-hue palette
+   is the existing WIRED prismatic leader color family, not the yellow/teal turn. */
+.player-board.prismatic-leader::after,.ai-board.prismatic-leader::after,
+html[data-wired-style="scifi"] #player-board.prismatic-leader::after,
+#gallery-scoreboard .gallery-summary.gallery-leader::before,
+#gallery-featured.is-score-leader::before,
+#gallery-thumbnails .gallery-thumbnail.gallery-leader::before,
+#score0.wired-v0916-solo-leader::after,
+#score1.wired-v0916-solo-leader::after{
+ content:none!important;display:none!important;animation:none!important;
+}
+@keyframes wired-btc-leader-inside{
+  0%,100%{opacity:1}
+  50%{opacity:.87}
+}
+/* Inner board illumination, in BOTH Classic and Sci-Fi. No outer prismatic turn rim. */
+#player-board.prismatic-leader,.ai-board.prismatic-leader,
+#gallery-featured.is-score-leader,
+#gallery-thumbnails .gallery-thumbnail.gallery-leader,
+#gallery-scoreboard .gallery-summary.gallery-leader,
+.network-side.yours.wired-score-leader,.network-side.rival.wired-score-leader,
+#score0.wired-v0916-solo-leader,#score1.wired-v0916-solo-leader{
+ box-shadow:inset 0 0 20px #64eaff35,
+            inset 0 0 40px #b777ff29,
+            inset 0 0 70px #ff8bbb13,
+            inset 0 0 84px #8fffc01a!important;
+}
+/* Preserve the visible interior when the leading player is also active. */
+html[data-wired-style="scifi"] #gallery-scoreboard .gallery-summary.gallery-leader.is-current-ai{
+ box-shadow:inset 0 0 20px #64eaff38,
+            inset 0 0 38px #b777ff25,
+            inset 0 0 60px #ff8bbb16!important;
+}
+/* Unmistakable leader labels. Use CSS so existing scoring markup is intact. */
+#player-board.prismatic-leader .board-head .score::after,
+#gallery-scoreboard .gallery-summary.gallery-leader .gallery-summary-head b::after,
+#gallery-featured.is-score-leader .gallery-feature-head b::after,
+#gallery-thumbnails .gallery-thumbnail.gallery-leader .gallery-thumb-head b::after{
+ content:"★ BTC LEADER"!important;display:block!important;
+ width:max-content!important;max-width:100%!important;
+ padding:1px 4px!important;margin-top:2px!important;
+ font:900 9px/1.3 'Segoe UI',system-ui,sans-serif!important;
+ letter-spacing:.02em!important;color:#ffe3b2!important;
+ background:#3b2846cc!important;border:1px solid #aa89e8!important;
+ border-radius:4px!important;white-space:nowrap!important;
+ text-shadow:0 0 5px #fff2be77!important;
+}
+#player-board.prismatic-leader .board-head .score::after{margin-left:auto!important}
+#gallery-scoreboard .gallery-summary.gallery-leader .gallery-summary-head b::after,
+#gallery-featured.is-score-leader .gallery-feature-head b::after{
+ font-size:8px!important;margin-left:auto!important;margin-right:auto!important;
+}
+#gallery-thumbnails .gallery-thumbnail.gallery-leader .gallery-thumb-head b::after{
+ font-size:7px!important;padding:0 3px!important;margin-left:auto!important;margin-right:auto!important;
+}
+#score0.wired-v0916-solo-leader::before,#score1.wired-v0916-solo-leader::after{
+ /* Score1 ::before is reserved for Sci-Fi AI turn, so label uses a child below. */
+}
+#score0.wired-v0916-solo-leader>.big::after,
+#score1.wired-v0916-solo-leader>.big::after{
+ content:"★ BTC LEADER"!important;display:block!important;
+ font:900 9px/1.2 'Segoe UI',system-ui,sans-serif!important;
+ color:#ffe3b2!important;text-shadow:0 0 6px #b777ffbb!important;
+ white-space:nowrap!important;margin-top:2px!important;
+}
+/* Original chibi assets receive a luminous backdrop in BOTH styles.
+   Keep existing idle animations and dimensions intact. */
+.hand-content.wired-human-leader>.wired-v091-human::before,
+.hand-row.wired-human-leader>.wired-v091-human::before,
+#gallery-scoreboard .gallery-summary.gallery-leader>.wired-v091-opponent::before,
+.ai-board.prismatic-leader>.wired-v091-opponent::before,
+#score1.wired-v0916-solo-leader>.wired-v091-opponent::before{
+ content:""!important;display:block!important;
+ position:absolute!important;inset:7% 0 6%!important;
+ border-radius:50%!important;z-index:-1!important;
+ background:radial-gradient(ellipse at center,
+     #78edff9e 0%,#9e83ff83 26%,#ff87bc58 49%,#8dffd028 68%,transparent 79%)!important;
+ filter:blur(9px)!important;pointer-events:none!important;
+ animation:wired-leader-breathe 3.4s ease-in-out infinite alternate!important;
+}
+#gallery-scoreboard .gallery-summary.gallery-leader>.wired-v091-opponent,
+.ai-board.prismatic-leader>.wired-v091-opponent,
+#score1.wired-v0916-solo-leader>.wired-v091-opponent{
+ isolation:isolate!important;
+}
+@media(prefers-reduced-motion:reduce){
+ html[data-wired-style="scifi"] .handbar.is-human-turn .hand-content::after,
+ html[data-wired-style="scifi"] body.wired-v0916-human-turn #hand::before,
+ html[data-wired-style="scifi"] #gallery-scoreboard .gallery-summary.is-current-ai::after,
+ html[data-wired-style="scifi"] #score1.wired-v0916-ai-turn::before,
+ .hand-content.wired-human-leader>.wired-v091-human::before,
+ .hand-row.wired-human-leader>.wired-v091-human::before,
+ #gallery-scoreboard .gallery-summary.gallery-leader>.wired-v091-opponent::before{
+ animation:none!important;
+ }
+}
+
+
+/* v0.98.6 — stronger rainbow BTC leader sparkle */
+@keyframes wired-btc-leader-rainbow{
+  0%{background-position:0% 50%,50% 50%,50% 50%;filter:hue-rotate(0deg) saturate(1.05)}
+  50%{background-position:100% 50%,48% 52%,52% 48%;filter:hue-rotate(10deg) saturate(1.18)}
+  100%{background-position:0% 50%,50% 50%,50% 50%;filter:hue-rotate(0deg) saturate(1.05)}
+}
+#gallery-scoreboard .gallery-summary.gallery-leader,
+#gallery-featured.is-score-leader,
+#gallery-thumbnails .gallery-thumbnail.gallery-leader,
+#player-board.prismatic-leader,
+.ai-board.prismatic-leader,
+.network-side.yours.wired-score-leader,
+.network-side.rival.wired-score-leader,
+#score0.wired-v0916-solo-leader,
+#score1.wired-v0916-solo-leader{
+ position:relative!important;
+ isolation:isolate!important;
+ overflow:hidden!important;
+ box-shadow:
+  inset 0 0 28px rgba(112,244,255,.30),
+  inset 0 0 52px rgba(174,116,255,.22),
+  inset 0 0 74px rgba(255,118,184,.18),
+  inset 0 0 92px rgba(140,255,201,.14),
+  0 0 10px rgba(123,228,255,.20)!important;
+}
+#gallery-scoreboard .gallery-summary.gallery-leader::before,
+#gallery-featured.is-score-leader::before,
+#gallery-thumbnails .gallery-thumbnail.gallery-leader::before,
+#player-board.prismatic-leader::before,
+.ai-board.prismatic-leader::before,
+.network-side.yours.wired-score-leader::before,
+.network-side.rival.wired-score-leader::before,
+#score0.wired-v0916-solo-leader::before{
+ content:""!important;
+ position:absolute!important;
+ inset:0!important;
+ border-radius:inherit!important;
+ pointer-events:none!important;
+ z-index:0!important;
+ background:
+  linear-gradient(115deg,rgba(103,244,255,.22),rgba(167,110,255,.16),rgba(255,105,188,.18),rgba(255,214,108,.10),rgba(130,255,201,.15),rgba(103,244,255,.22)),
+  radial-gradient(circle at 18% 16%,rgba(255,255,255,.24),transparent 18%),
+  radial-gradient(circle at 78% 74%,rgba(255,255,255,.16),transparent 22%);
+ background-size:250% 250%,100% 100%,100% 100%!important;
+ opacity:.95!important;
+ mix-blend-mode:screen;
+ animation:wired-btc-leader-rainbow 4.8s linear infinite!important;
+}
+#gallery-scoreboard .gallery-summary.gallery-leader .gallery-summary-head b::after,
+#gallery-featured.is-score-leader .gallery-feature-head b::after,
+#gallery-thumbnails .gallery-thumbnail.gallery-leader .gallery-thumb-head b::after,
+#player-board.prismatic-leader .board-head .score::after,
+#score0.wired-v0916-solo-leader>.big::after,
+#score1.wired-v0916-solo-leader>.big::after{
+ background:linear-gradient(180deg,#23151f,#161019)!important;
+ border-color:#ffd256!important;
+ box-shadow:0 0 12px rgba(255,214,98,.28),0 0 18px rgba(159,123,255,.18)!important;
+}
+.hand-content.wired-human-leader>.wired-v091-human::before,
+.hand-row.wired-human-leader>.wired-v091-human::before,
+#gallery-scoreboard .gallery-summary.gallery-leader>.wired-v091-opponent::before,
+.ai-board.prismatic-leader>.wired-v091-opponent::before,
+#score1.wired-v0916-solo-leader>.wired-v091-opponent::before{
+ background:radial-gradient(ellipse at center,rgba(120,237,255,.98) 0%,rgba(158,131,255,.78) 24%,rgba(255,135,188,.62) 46%,rgba(255,226,126,.28) 59%,rgba(141,255,208,.20) 69%,transparent 80%)!important;
+ filter:blur(12px)!important;
+}

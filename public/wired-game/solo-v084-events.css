@@ -1,0 +1,98 @@
+/* WIRED v0.84: Solo event-window presentation parity with FFA.
+   Pure CSS; no modifications to counter resolution or game actions. */
+#auditmodal,#huntermodal{
+ box-sizing:border-box!important;width:min(94vw,1010px)!important;
+ max-width:min(94vw,1010px)!important;max-height:92dvh;overflow:auto;
+ padding:0!important;border-radius:19px!important;
+ border:2px solid var(--evt-border)!important;
+ color:#eaf8ff!important;
+ background:radial-gradient(ellipse at 12% 6%,var(--evt-wash),transparent 60%),linear-gradient(145deg,#101d30,#061725 88%)!important;
+ box-shadow:0 0 36px var(--evt-shadow),0 24px 80px #000d!important;
+}
+#auditmodal{--evt-border:#f54d61;--evt-wash:#64213491;--evt-shadow:#f5365570;--evt-highlight:#ff9faf}
+#huntermodal{--evt-border:#3da2fa;--evt-wash:#164f8e91;--evt-shadow:#2187ff70;--evt-highlight:#96d5ff}
+#auditmodal::backdrop,#huntermodal::backdrop{background:#020b15cc;backdrop-filter:blur(5px)}
+#auditmodal .audit-header,#huntermodal .audit-header{
+ display:flex;align-items:center;gap:22px;
+ padding:25px clamp(16px,3vw,35px)!important;
+ background:linear-gradient(105deg,var(--evt-wash),#091d31c9)!important;
+ border-bottom:1px solid var(--evt-border)!important;
+}
+#auditmodal .audit-header img,#huntermodal .audit-header img{
+ width:95px!important;height:140px!important;object-fit:contain;
+ filter:drop-shadow(0 0 12px var(--evt-shadow));flex-shrink:0;
+}
+#auditmodal .audit-header h2,#huntermodal .audit-header h2{
+ margin:0 0 10px!important;text-transform:uppercase;
+ font-size:clamp(24px,3vw,42px)!important;font-weight:950;
+ letter-spacing:.08em;color:#eafffb!important;
+ text-shadow:0 0 18px var(--evt-shadow);
+}
+#auditmodal #audithead,#huntermodal #hunterhead{color:#c4d8e9;font-size:clamp(12px,1.3vw,17px);line-height:1.5}
+#auditmodal .audit-content,#huntermodal .audit-content{
+ padding:clamp(18px,3vw,35px)!important;
+ font-size:clamp(13px,1.25vw,17px)!important;line-height:1.55;color:#dfecf8;
+}
+#auditmodal .audit-content>p,#huntermodal .audit-content>p{margin:0 0 14px;color:#d6e7f1}
+#auditmodal .audit-stack,#huntermodal .hunter-counter-stack{
+ padding:15px 0 20px;gap:13px;justify-content:center;align-items:center;
+ border-bottom:1px solid var(--evt-border);margin-bottom:19px;
+}
+#auditmodal .stack-card,#huntermodal .stack-card{
+ border:1px solid var(--evt-border);border-radius:12px;
+ padding:10px;background:linear-gradient(130deg,var(--evt-wash),#0c2940);
+ box-shadow:0 0 12px var(--evt-shadow);font-weight:800;
+}
+#auditmodal .stack-card img{width:57px;height:86px;object-fit:contain}
+#huntermodal .stack-card img{width:74px;max-height:116px;object-fit:contain}
+/* Solo inline HTML already binds button actions in the opposite DOM order.
+   Reverse their visual order ONLY, leaving handlers and their DOM unchanged. */
+#auditmodal .audit-buttons,#huntermodal .hunter-buttons{
+ display:flex;justify-content:center;align-items:stretch;gap:12px;
+ flex-wrap:wrap;margin:24px 0 14px!important;
+}
+#auditmodal .audit-buttons>button,#huntermodal .hunter-buttons>button{
+ box-sizing:border-box;flex:1 1 220px;min-width:0;min-height:64px;
+ display:flex;align-items:center;justify-content:center;gap:10px;
+ padding:13px 16px!important;border-radius:12px;
+ font-size:clamp(13px,1.2vw,17px)!important;line-height:1.25;
+ font-weight:900;letter-spacing:.015em;text-align:center;
+ transition:filter .15s,box-shadow .15s,transform .15s;
+}
+/* Existing Solo counter dialogs emit fight button first and pass button second.
+   In the UI: PASS/ALLOW = LEFT, FIGHT BACK = RIGHT. */
+#auditmodal .audit-buttons>button.primary:first-child,
+#huntermodal .hunter-buttons>button.primary:first-child{order:2;
+ background:linear-gradient(115deg,#087e69,#05b58b)!important;
+ border:1.5px solid #5affe0!important;color:#fff!important;
+ box-shadow:0 0 17px #1ce9be59!important;
+}
+#auditmodal .audit-buttons>button:not(.primary),
+#huntermodal .hunter-buttons>button:not(.primary){order:1;
+ background:linear-gradient(115deg,#74452d,#ad6b34)!important;
+ border:1.5px solid #eab676!important;color:#fff!important;
+}
+#huntermodal .hunter-buttons>button:not(.primary){background:linear-gradient(115deg,#17466f,#286eaf)!important;border-color:#6ac0ff!important}
+#auditmodal .audit-buttons>button:disabled,#huntermodal .hunter-buttons>button:disabled{opacity:.45;box-shadow:none!important}
+#auditmodal .audit-buttons>button:hover:not(:disabled),#huntermodal .hunter-buttons>button:hover:not(:disabled){filter:brightness(1.15)}
+/* Computer selection preserves real selection behavior; gold = selected. */
+#auditmodal .audit-choices{grid-template-columns:repeat(auto-fill,minmax(120px,1fr));max-height:45dvh;gap:14px}
+#auditmodal .audit-choices button,#huntermodal .hunter-replace-options button{
+ border:1.5px solid #2ac5e8;border-radius:12px;
+ padding:13px;background:linear-gradient(145deg,#0c3144,#0a2135);
+ color:#eafaff;font-weight:800;
+}
+#auditmodal .audit-choices button.checked{
+ outline:none;border:3px solid #ffdd51;
+ background:linear-gradient(150deg,#554023,#0c2939);
+ box-shadow:0 0 8px #ffdf64,0 0 22px #ffcb4677;
+}
+#auditmodal .audit-choices img{height:125px;width:87px;max-width:95%}
+#huntermodal .hunter-replace-options img{height:150px;width:106px;max-width:95%}
+@media(max-width:620px){
+ #auditmodal .audit-header,#huntermodal .audit-header{padding:15px!important;gap:12px}
+ #auditmodal .audit-header img,#huntermodal .audit-header img{width:65px!important;height:98px!important}
+ #auditmodal .audit-content,#huntermodal .audit-content{padding:16px!important}
+ #auditmodal .audit-buttons>button,#huntermodal .hunter-buttons>button{flex-basis:135px;min-height:56px;padding:8px!important}
+}
+@media(prefers-reduced-motion:reduce){#auditmodal *,#huntermodal *{transition:none!important}}

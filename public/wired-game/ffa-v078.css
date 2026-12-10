@@ -1,0 +1,11 @@
+/* v0.78: Solo's existing effects and network-activation style, adapted to FFA board DOM. */
+/* Never apply an animated CSS transform to outer .card SVG elements.
+   Their transform attribute contains network-authoritative coordinates. */
+.ai-board .mini-equipment{transform-origin:center}
+#fx-layer{pointer-events:none}
+#event-modal .modal-card{will-change:transform,opacity}
+#current-turn{will-change:transform,opacity}
+@media(prefers-reduced-motion:reduce){
+ #player-board .battle-zone .battle-svg .card,.ai-board .mini-equipment,
+ #event-modal .modal-card,#current-turn{animation:none!important;transition:none!important}
+}

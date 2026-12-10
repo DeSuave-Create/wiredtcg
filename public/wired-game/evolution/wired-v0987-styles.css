@@ -1,0 +1,276 @@
+/* WIRED TCG v0.98.9 — three additive appearance packs.
+   Gameplay, network positions, card images and original Classic/Sci-Fi are untouched.
+   All new character portraits come from their role-matched, transparent WIRED sheets. */
+html[data-wired-style="tron"]{
+ --wired-theme-edge:#4cf3ff;--wired-theme-alt:#47bbff;
+ --wired-theme-soft:rgba(64,234,255,.26);--wired-theme-strong:rgba(76,243,255,.52);
+ --wired-theme-panel:#061726;--wired-theme-surface:#081d2d;--wired-theme-head:#0a2b3c;
+ --wired-theme-heading:#d9ffff;--wired-theme-accent:#65faff;
+ --wired-theme-light:rgba(136,250,255,.20);
+}
+html[data-wired-style="space"]{
+ --wired-theme-edge:#f0c66c;--wired-theme-alt:#73c7ff;
+ --wired-theme-soft:rgba(115,199,255,.18);--wired-theme-strong:rgba(240,198,108,.42);
+ --wired-theme-panel:#0a1321;--wired-theme-surface:#0d1c31;--wired-theme-head:#182742;
+ --wired-theme-heading:#fff4d8;--wired-theme-accent:#ffe08e;
+ --wired-theme-light:rgba(255,232,170,.14);
+}
+html[data-wired-style="fantasy"]{
+ --wired-theme-edge:#d5ac60;--wired-theme-alt:#ba7de8;
+ --wired-theme-soft:rgba(214,161,79,.21);--wired-theme-strong:rgba(233,183,103,.46);
+ --wired-theme-panel:#1c1725;--wired-theme-surface:#251d2d;--wired-theme-head:#38273b;
+ --wired-theme-heading:#fff0d6;--wired-theme-accent:#ffdf8e;
+ --wired-theme-light:rgba(226,174,85,.13);
+}
+/* Launcher: five styles, same official logo, same original card selection. */
+.wired-v0911-style-options{grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}
+.wired-v0911-style-button{min-width:0;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:10px 5px;gap:6px}
+.wired-v0911-style-button img{width:92px;height:92px;flex:none;object-fit:contain}
+.wired-v0911-style-button span{text-align:center;align-items:center}
+.wired-v0911-style-button strong{font-size:13px;letter-spacing:.08em}
+.wired-v0911-style-button small{font-size:9px;line-height:1.25}
+.wired-v0911-style-button[data-style-option="tron"]{border-color:#4cecff77}
+.wired-v0911-style-button[data-style-option="space"]{border-color:#edae6a77}
+.wired-v0911-style-button[data-style-option="fantasy"]{border-color:#d3a45d77}
+html[data-wired-style="tron"] body:has(.shell),
+html[data-wired-style="space"] body:has(.shell),
+html[data-wired-style="fantasy"] body:has(.shell){
+ background:
+  radial-gradient(ellipse at 50% 7%,var(--wired-theme-soft),transparent 54%),
+  repeating-linear-gradient(90deg,transparent 0 56px,var(--wired-theme-soft) 57px,transparent 58px),
+  repeating-linear-gradient(0deg,transparent 0 56px,var(--wired-theme-soft) 57px,transparent 58px),
+  linear-gradient(145deg,#030b13,#081322 66%,#060e19)!important;
+ color:#effaff;
+}
+html[data-wired-style="space"] body:has(.shell){
+ background:
+  radial-gradient(circle at 11% 14%,rgba(255,246,213,.95) 0 1px,transparent 2px),
+  radial-gradient(circle at 18% 24%,rgba(133,208,255,.85) 0 1px,transparent 2px),
+  radial-gradient(circle at 28% 9%,rgba(255,228,156,.78) 0 1px,transparent 2px),
+  radial-gradient(circle at 73% 20%,rgba(255,244,214,.92) 0 1px,transparent 2px),
+  radial-gradient(circle at 82% 31%,rgba(126,202,255,.7) 0 1px,transparent 2px),
+  radial-gradient(ellipse at 78% 23%,rgba(107,140,205,.18),transparent 55%),
+  radial-gradient(ellipse at 18% 76%,rgba(83,128,201,.16),transparent 46%),
+  radial-gradient(circle at 92% 78%,rgba(255,204,133,.13) 0 7%,transparent 12%),
+  radial-gradient(circle at 50% 120%,rgba(240,198,108,.16) 0 18%,transparent 31%),
+  linear-gradient(160deg,#050913,#0b1423 44%,#141a2b 72%,#1d1620)!important;
+}
+html[data-wired-style="fantasy"] body:has(.shell){
+ background:
+  radial-gradient(ellipse at 46% 8%,#ab744c41,transparent 53%),
+  radial-gradient(ellipse at 90% 80%,#6a3f8749,transparent 40%),
+  repeating-linear-gradient(90deg,transparent 0 89px,#d8a96609 90px),
+  linear-gradient(145deg,#0e0c14,#1c1521 58%,#130e1d)!important;
+}
+html[data-wired-style="tron"] body:has(.shell) :is(.shell,.wired-v0911-style-picker,.wired-v091-pick-area,.wired-v0985-mode-section,.wired-v0985-ready),
+html[data-wired-style="space"] body:has(.shell) :is(.shell,.wired-v0911-style-picker,.wired-v091-pick-area,.wired-v0985-mode-section,.wired-v0985-ready),
+html[data-wired-style="fantasy"] body:has(.shell) :is(.shell,.wired-v0911-style-picker,.wired-v091-pick-area,.wired-v0985-mode-section,.wired-v0985-ready){
+ background:linear-gradient(145deg,var(--wired-theme-head),var(--wired-theme-panel) 28%,#07121f 100%)!important;
+ border-color:var(--wired-theme-edge)!important;
+ box-shadow:inset 0 0 0 1px var(--wired-theme-light),inset 0 0 30px var(--wired-theme-soft),0 0 20px var(--wired-theme-soft)!important;
+}
+html[data-wired-style="tron"] body:has(.shell) :is(.head,.body,.footer),
+html[data-wired-style="space"] body:has(.shell) :is(.head,.body,.footer),
+html[data-wired-style="fantasy"] body:has(.shell) :is(.head,.body,.footer){
+ background:linear-gradient(150deg,var(--wired-theme-head),var(--wired-theme-panel))!important;
+ border-color:var(--wired-theme-soft)!important;
+}
+html[data-wired-style="tron"] body:has(.shell) :is(.head .word,.head .sub),
+html[data-wired-style="space"] body:has(.shell) :is(.head .word,.head .sub),
+html[data-wired-style="fantasy"] body:has(.shell) :is(.head .word,.head .sub){
+ color:#70bd46!important;text-shadow:0 0 15px #70bd46a9!important;
+}
+html[data-wired-style="tron"] body:has(.shell) :is(.mode,.wired-v0911-style-button,.wired-v091-launch-choice),
+html[data-wired-style="space"] body:has(.shell) :is(.mode,.wired-v0911-style-button,.wired-v091-launch-choice),
+html[data-wired-style="fantasy"] body:has(.shell) :is(.mode,.wired-v0911-style-button,.wired-v091-launch-choice){
+ background:linear-gradient(150deg,var(--wired-theme-surface),var(--wired-theme-panel))!important;
+ border-color:var(--wired-theme-edge)!important;
+ box-shadow:inset 0 0 15px var(--wired-theme-light),0 0 9px var(--wired-theme-soft)!important;
+}
+html[data-wired-style="tron"] body:has(.shell) :is(.wired-v0911-style-button,.wired-v091-launch-choice)[aria-pressed="true"],
+html[data-wired-style="space"] body:has(.shell) :is(.wired-v0911-style-button,.wired-v091-launch-choice)[aria-pressed="true"],
+html[data-wired-style="fantasy"] body:has(.shell) :is(.wired-v0911-style-button,.wired-v091-launch-choice)[aria-pressed="true"]{
+ border-color:var(--wired-theme-accent)!important;
+ box-shadow:inset 0 0 17px var(--wired-theme-soft),0 0 0 2px var(--wired-theme-light),0 0 19px var(--wired-theme-strong)!important;
+}
+html[data-wired-style="tron"] #wired-v0911-style-status,
+html[data-wired-style="space"] #wired-v0911-style-status,
+html[data-wired-style="fantasy"] #wired-v0911-style-status{
+ background:var(--wired-theme-panel);border-color:var(--wired-theme-edge);
+ color:var(--wired-theme-heading);box-shadow:0 0 10px var(--wired-theme-soft);
+}
+html[data-wired-style="tron"] .wired-v0985-start,
+html[data-wired-style="space"] .wired-v0985-start,
+html[data-wired-style="fantasy"] .wired-v0985-start{
+ background:linear-gradient(160deg,var(--wired-theme-head),var(--wired-theme-panel));
+ border-color:var(--wired-theme-accent);color:var(--wired-theme-heading);
+ box-shadow:0 0 16px var(--wired-theme-strong)!important;
+}
+/* Board and header match the selected style. Do not alter equipment positions or artwork. */
+html[data-wired-style="tron"] body:not(:has(.shell)),
+html[data-wired-style="space"] body:not(:has(.shell)),
+html[data-wired-style="fantasy"] body:not(:has(.shell)){
+ background:linear-gradient(145deg,var(--wired-theme-panel),#07101c)!important;
+}
+html[data-wired-style="tron"] :is(.top,body>header),
+html[data-wired-style="space"] :is(.top,body>header),
+html[data-wired-style="fantasy"] :is(.top,body>header){
+ background:linear-gradient(90deg,var(--wired-theme-head),var(--wired-theme-panel))!important;
+ border-bottom-color:var(--wired-theme-edge)!important;
+ box-shadow:0 2px 16px var(--wired-theme-soft);
+}
+html[data-wired-style="tron"] :is(.player-board,.opponents-area,.gallery-featured,.gallery-thumbnail,.gallery-summary,.ai-board,.handbar,.neutral,.network-side,.battlefield,.move-panel),
+html[data-wired-style="space"] :is(.player-board,.opponents-area,.gallery-featured,.gallery-thumbnail,.gallery-summary,.ai-board,.handbar,.neutral,.network-side,.battlefield,.move-panel),
+html[data-wired-style="fantasy"] :is(.player-board,.opponents-area,.gallery-featured,.gallery-thumbnail,.gallery-summary,.ai-board,.handbar,.neutral,.network-side,.battlefield,.move-panel){
+ border-color:var(--wired-theme-edge)!important;
+ box-shadow:inset 0 0 18px var(--wired-theme-soft),0 0 10px var(--wired-theme-soft)!important;
+}
+html[data-wired-style="tron"] :is(.player-board,.gallery-featured,.gallery-thumbnail,.gallery-summary,.ai-board,.neutral,.handbar,.network-side,.battlefield),
+html[data-wired-style="space"] :is(.player-board,.gallery-featured,.gallery-thumbnail,.gallery-summary,.ai-board,.neutral,.handbar,.network-side,.battlefield),
+html[data-wired-style="fantasy"] :is(.player-board,.gallery-featured,.gallery-thumbnail,.gallery-summary,.ai-board,.neutral,.handbar,.network-side,.battlefield){
+ background-color:var(--wired-theme-panel)!important;
+}
+/* Tron gets a visible luminous circuit grid on the vacant battlefield surface. */
+html[data-wired-style="tron"] :is(.battle-zone,.gallery-network,.network-stage){
+ background-image:linear-gradient(90deg,transparent 96%,#3ceaff25 100%),linear-gradient(0deg,transparent 96%,#3ceaff1d 100%)!important;
+ background-size:42px 42px!important;
+}
+/* Space Opera: command-deck surface. */
+html[data-wired-style="space"] :is(.battle-zone,.gallery-network,.network-stage){
+ background-image:
+  linear-gradient(180deg,rgba(255,255,255,.04),transparent 20%),
+  repeating-linear-gradient(90deg,transparent 0 58px,rgba(115,199,255,.08) 59px,transparent 60px),
+  repeating-linear-gradient(0deg,transparent 0 58px,rgba(240,198,108,.10) 59px,transparent 60px)!important;
+}
+/* Fantasy: obsidian / parchment dark tone. */
+html[data-wired-style="fantasy"] :is(.battle-zone,.gallery-network,.network-stage){
+ background-image:repeating-linear-gradient(90deg,transparent 0 52px,#d9aa6c1c 53px,transparent 54px)!important;
+}
+/* Rival boxes keep their distinct red identity under the new skins. */
+html[data-wired-style="tron"] :is(.gallery-summary,.gallery-featured,.gallery-thumbnail,.ai-board),
+html[data-wired-style="space"] :is(.gallery-summary,.gallery-featured,.gallery-thumbnail,.ai-board),
+html[data-wired-style="fantasy"] :is(.gallery-summary,.gallery-featured,.gallery-thumbnail,.ai-board){
+ border-color:#f16d78!important;
+ box-shadow:inset 0 0 19px rgba(241,109,120,.15),0 0 9px rgba(255,93,107,.23)!important;
+}
+/* The approved BTC LEADER rainbow, chibi aura and turn effects are kept separate. */
+html[data-wired-style="tron"] :is(.gallery-summary.gallery-leader,.gallery-featured.is-score-leader,.gallery-thumbnail.gallery-leader),
+html[data-wired-style="space"] :is(.gallery-summary.gallery-leader,.gallery-featured.is-score-leader,.gallery-thumbnail.gallery-leader),
+html[data-wired-style="fantasy"] :is(.gallery-summary.gallery-leader,.gallery-featured.is-score-leader,.gallery-thumbnail.gallery-leader){
+ box-shadow:inset 0 0 28px #7efbff59,inset 0 0 45px #ba8dff38,inset 0 0 70px #ff7fbe2c,0 0 11px #a3e6ff35!important;
+}
+/* The player's active hand and AI active small tile: no large-board turn effect. */
+html[data-wired-style="tron"] :is(.handbar.is-human-turn .hand-content,#gallery-scoreboard .gallery-summary.is-current-ai),
+html[data-wired-style="space"] :is(.handbar.is-human-turn .hand-content,#gallery-scoreboard .gallery-summary.is-current-ai),
+html[data-wired-style="fantasy"] :is(.handbar.is-human-turn .hand-content,#gallery-scoreboard .gallery-summary.is-current-ai){
+ outline:2px solid var(--wired-theme-accent);outline-offset:-2px;
+}
+/* Dialogs/events, draw reveal, trade, style selector, dice and help all share a style's frame. */
+html[data-wired-style="tron"] :is(dialog#event-modal,dialog#target-modal,dialog#huntermodal,dialog#auditmodal,dialog#wired-trade-modal,dialog#wired-draw-reveal,dialog#wired-v0984-roll,dialog#wired-v090-style-settings,dialog#guide-modal,dialog#rules,dialog#finish-modal,dialog#audit-failed-modal),
+html[data-wired-style="space"] :is(dialog#event-modal,dialog#target-modal,dialog#huntermodal,dialog#auditmodal,dialog#wired-trade-modal,dialog#wired-draw-reveal,dialog#wired-v0984-roll,dialog#wired-v090-style-settings,dialog#guide-modal,dialog#rules,dialog#finish-modal,dialog#audit-failed-modal),
+html[data-wired-style="fantasy"] :is(dialog#event-modal,dialog#target-modal,dialog#huntermodal,dialog#auditmodal,dialog#wired-trade-modal,dialog#wired-draw-reveal,dialog#wired-v0984-roll,dialog#wired-v090-style-settings,dialog#guide-modal,dialog#rules,dialog#finish-modal,dialog#audit-failed-modal){
+ color:var(--wired-theme-heading)!important;
+ border-color:var(--wired-theme-edge)!important;
+ background:linear-gradient(155deg,var(--wired-theme-head),var(--wired-theme-panel))!important;
+ box-shadow:0 25px 85px #000e,0 0 30px var(--wired-theme-strong)!important;
+}
+html[data-wired-style="tron"] :is(.wired-v098-trade-shell,.wired-roll-shell,.action-dialog),
+html[data-wired-style="space"] :is(.wired-v098-trade-shell,.wired-roll-shell,.action-dialog),
+html[data-wired-style="fantasy"] :is(.wired-v098-trade-shell,.wired-roll-shell,.action-dialog){
+ background:linear-gradient(145deg,var(--wired-theme-head),var(--wired-theme-panel))!important;
+ color:var(--wired-theme-heading)!important;
+ border-color:var(--wired-theme-edge)!important;
+}
+html[data-wired-style="tron"] :is(.wired-roll-die,.wired-roll-seat.is-winner),
+html[data-wired-style="space"] :is(.wired-roll-die,.wired-roll-seat.is-winner),
+html[data-wired-style="fantasy"] :is(.wired-roll-die,.wired-roll-seat.is-winner){
+ box-shadow:0 0 15px var(--wired-theme-strong)!important;
+}
+html[data-wired-style="tron"] .wired-roll-seat.is-winner,
+html[data-wired-style="space"] .wired-roll-seat.is-winner,
+html[data-wired-style="fantasy"] .wired-roll-seat.is-winner{border-color:var(--wired-theme-accent)!important}
+html[data-wired-style="tron"] :is(.wired-v098-confirm,.wired-roll-primary),
+html[data-wired-style="space"] :is(.wired-v098-confirm,.wired-roll-primary),
+html[data-wired-style="fantasy"] :is(.wired-v098-confirm,.wired-roll-primary){
+ border-color:var(--wired-theme-accent)!important;
+ box-shadow:0 0 14px var(--wired-theme-soft)!important;
+}
+html[data-wired-style="tron"] .wired-v090-options,
+html[data-wired-style="space"] .wired-v090-options,
+html[data-wired-style="fantasy"] .wired-v090-options{grid-template-columns:repeat(3,minmax(0,1fr))}
+html[data-wired-style="classic"] .wired-v090-options,
+html[data-wired-style="scifi"] .wired-v090-options{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:1040px){.wired-v0911-style-options{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:650px){.wired-v0911-style-options{grid-template-columns:repeat(2,minmax(0,1fr))} .wired-v0911-style-button img{width:66px;height:66px} .wired-v090-options{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(prefers-reduced-motion:reduce){html[data-wired-style="tron"] *,html[data-wired-style="space"] *,html[data-wired-style="fantasy"] *{scroll-behavior:auto!important}}
+/* v0.98.9 matched playing surfaces — cards and DOM hitboxes stay unchanged. */
+html[data-wired-style="tron"] :is(#player-board,.gallery-featured,.gallery-summary,.gallery-thumbnail,.ai-board,.neutral,.handbar,.network-side.yours,.network-side.rival){
+ background:
+  linear-gradient(90deg,transparent 95%,rgba(56,242,255,.08) 100%) 0 0 / 42px 42px,
+  linear-gradient(0deg,transparent 95%,rgba(56,242,255,.07) 100%) 0 0 / 42px 42px,
+  radial-gradient(ellipse at 52% 90%,rgba(14,103,151,.36),transparent 64%),
+  linear-gradient(155deg,#041421,#051724 68%,#020b15)!important;
+}
+html[data-wired-style="space"] :is(#player-board,.gallery-featured,.gallery-summary,.gallery-thumbnail,.ai-board,.neutral,.handbar,.network-side.yours,.network-side.rival){
+ background:
+  radial-gradient(circle at 82% 12%,rgba(255,243,210,.18) 0 1px,transparent 2px),
+  radial-gradient(circle at 14% 28%,rgba(128,207,255,.16) 0 1px,transparent 2px),
+  radial-gradient(circle at 92% 82%,rgba(255,212,133,.11) 0 6%,transparent 11%),
+  linear-gradient(90deg,transparent 96%,rgba(117,198,255,.06) 100%) 0 0 / 54px 54px,
+  linear-gradient(0deg,transparent 96%,rgba(240,198,108,.06) 100%) 0 0 / 54px 54px,
+  radial-gradient(ellipse at 50% 0%,rgba(66,97,140,.28),transparent 58%),
+  linear-gradient(150deg,#0b1422,#101b2c 60%,#131623)!important;
+}
+html[data-wired-style="fantasy"] :is(#player-board,.gallery-featured,.gallery-summary,.gallery-thumbnail,.ai-board,.neutral,.handbar,.network-side.yours,.network-side.rival){
+ background:
+  repeating-linear-gradient(0deg,transparent 0 49px,rgba(226,166,93,.06) 50px,transparent 51px),
+  repeating-linear-gradient(90deg,transparent 0 49px,rgba(226,166,93,.05) 50px,transparent 51px),
+  radial-gradient(ellipse at 60% 80%,rgba(110,54,141,.28),transparent 62%),
+  linear-gradient(155deg,#211624,#170f1e 68%,#100d18)!important;
+}
+html[data-wired-style="tron"] :is(.gallery-featured,.gallery-thumbnail,.gallery-summary,.ai-board){
+ background:linear-gradient(150deg,#1d1325,#140e1b 65%,#090d17)!important;
+}
+html[data-wired-style="space"] :is(.gallery-featured,.gallery-thumbnail,.gallery-summary,.ai-board){
+ background:
+  radial-gradient(ellipse at 100% 100%,rgba(248,196,101,.14),transparent 48%),
+  linear-gradient(150deg,#251724,#171526 55%,#101627)!important;
+}
+html[data-wired-style="fantasy"] :is(.gallery-featured,.gallery-thumbnail,.gallery-summary,.ai-board){
+ background:linear-gradient(150deg,#311b2a,#211223 65%,#170d1b)!important;
+}
+html[data-wired-style="space"] :is(.board-head,.gallery-feature-head,.gallery-summary-head,.gallery-thumb-head,.network-heading){
+ color:#fff0d7!important;border-color:#e7a96d70!important;
+}
+html[data-wired-style="fantasy"] :is(.board-head,.gallery-feature-head,.gallery-summary-head,.gallery-thumb-head,.network-heading){
+ color:#ffe0b0!important;border-color:#d6a15d70!important;
+}
+
+
+/* v0.98.9 Space Opera upgrade — starfield command-bridge mood. */
+html[data-wired-style="space"] .wired-v0911-style-button[data-style-option="space"] strong,
+html[data-wired-style="space"] .wired-v090-option[data-style-choice="space"] strong{
+ color:#fff2d5!important;text-shadow:0 0 12px rgba(240,198,108,.45)!important;
+}
+html[data-wired-style="space"] body:has(.shell) .head{
+ background:linear-gradient(180deg,rgba(17,31,51,.94),rgba(10,19,33,.96))!important;
+}
+html[data-wired-style="space"] body:has(.shell) .body{
+ background:
+  linear-gradient(180deg,rgba(18,32,52,.78),rgba(9,18,31,.92)),
+  radial-gradient(circle at 78% 86%,rgba(240,198,108,.10),transparent 18%)!important;
+}
+html[data-wired-style="space"] .wired-v0985-start{
+ background:linear-gradient(135deg,#1a2d49,#0e1728)!important;
+}
+html[data-wired-style="space"] :is(.top button,.top a.solo-header-menu,.top #wired-v090-style-open){
+ box-shadow:0 0 0 1px rgba(240,198,108,.18),0 0 12px rgba(115,199,255,.12)!important;
+}
+
+/* Fantasy selected mode: explicit gold outline, independent of theme base border. */
+html[data-wired-style="fantasy"] body:has(.shell) .wired-v0985-mode-section .mode[aria-pressed="true"] {
+  border-color: var(--wired-theme-accent) !important;
+  outline: 2px solid var(--wired-theme-accent) !important;
+  outline-offset: 1px !important;
+  box-shadow: 0 0 16px var(--wired-theme-strong), inset 0 0 12px var(--wired-theme-soft) !important;
+}

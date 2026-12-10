@@ -1,0 +1,82 @@
+/* Solo-only layout. Existing game state, art, turn/leader effects remain intact. */
+body.wired-solo-09909 { --solo-card-h:clamp(104px,17vh,164px); --solo-card-w:calc(var(--solo-card-h) * var(--face-ratio, .65)); }
+body.wired-solo-09909 > header { height:auto!important; min-height:48px; flex:0 0 auto!important; flex-wrap:wrap; gap:6px; }
+body.wired-solo-09909 > header > div:last-child {flex-wrap:wrap!important; min-width:0;}
+body.wired-solo-09909 > header > div:last-child > :is(button,a) {min-width:85px!important;}
+body.wired-solo-09909 .overview {grid-template-columns:minmax(0,1fr) minmax(96px, .25fr) minmax(0,1fr)!important; align-items:stretch; padding:0!important; gap:8px!important;}
+body.wired-solo-09909 .overview .centerhead {min-width:0!important; display:flex;flex-direction:column;align-items:center;justify-content:center;}
+body.wired-solo-09909 .overview .centerhead img {display:none!important;}
+body.wired-solo-09909 .overview .score {display:grid!important;grid-template-columns:76px minmax(0,1fr) auto;align-items:center;gap:9px!important; min-width:0;min-height:90px!important; padding:6px 10px!important;overflow:hidden!important;}
+body.wired-solo-09909 .overview #score1 {grid-template-columns:auto minmax(0,1fr) 76px;}
+body.wired-solo-09909 #score0 > .wired-v091-stand {grid-column:1;grid-row:1;}
+body.wired-solo-09909 #score0 > .solo-company {grid-column:2;grid-row:1;}
+body.wired-solo-09909 #score0 > .big {grid-column:3;grid-row:1;}
+body.wired-solo-09909 #score1 > .big {grid-column:1;grid-row:1;}
+body.wired-solo-09909 #score1 > .solo-company {grid-column:2;grid-row:1;text-align:right;}
+body.wired-solo-09909 #score1 > .wired-v091-stand {grid-column:3;grid-row:1;}
+body.wired-solo-09909 .score > .solo-company {min-width:0;overflow-wrap:anywhere;line-height:1.25;}
+body.wired-solo-09909 .score > .big {white-space:nowrap; font-size:clamp(17px,1.6vw,25px);}
+body.wired-solo-09909 .score > .wired-v091-stand {position:relative!important;inset:auto!important;width:100%!important;height:76px!important;margin:0!important;align-self:center!important;padding:4px 5px 12px;overflow:hidden!important;}
+body.wired-solo-09909 .score > .wired-v091-stand span,body.wired-solo-09909 .hand-row > .wired-v091-human span {min-width:0;max-width:100%;white-space:normal;line-height:1.1;bottom:0;}
+body.wired-solo-09909 .handbar {min-width:0;min-height:0;position:relative;display:flex;flex-direction:column;}
+body.wired-solo-09909 .hand-row {display:grid!important;grid-template-columns:minmax(76px, .75fr) minmax(70px,.7fr) minmax(0,6fr) minmax(68px,.6fr) minmax(110px,1.15fr);align-items:center;gap:8px!important;padding:8px 10px 10px!important;min-height:0;min-width:0;}
+body.wired-solo-09909 .hand-row > #wired-move-meter {grid-column:1;grid-row:1;width:100%;min-width:0;margin:0!important;}
+body.wired-solo-09909 .hand-row > .wired-v091-human {grid-column:2;grid-row:1;position:relative!important;inset:auto!important; width:100%!important;height:var(--solo-card-h)!important;margin:0!important;padding:4px 3px 13px;overflow:hidden!important;}
+body.wired-solo-09909 .hand-row > #hand {grid-column:3;grid-row:1;display:flex!important; flex-wrap:nowrap!important;align-items:center;justify-content:safe center!important; gap:7px!important;min-width:0;max-width:100%;height:calc(var(--solo-card-h) + 24px)!important; padding:8px!important;margin:0!important;overflow-x:auto!important;overflow-y:hidden!important;scrollbar-width:thin;box-sizing:border-box;}
+body.wired-solo-09909 #hand > .card {flex:0 0 var(--solo-card-w)!important;width:var(--solo-card-w)!important;height:var(--solo-card-h)!important;min-width:0!important;max-width:none!important;padding:0!important;box-sizing:border-box;}
+body.wired-solo-09909 #hand .card-art {width:100%!important;height:100%!important;object-fit:contain!important;}
+body.wired-solo-09909 #hand .card:hover,body.wired-solo-09909 #hand .card.active {transform:translateY(-2px);}
+body.wired-solo-09909 #hand .card small {display:none!important;}
+body.wired-solo-09909 .hand-row > #dropzone {grid-column:4;grid-row:1;width:100%!important;min-width:0;min-height:0!important;height:var(--solo-card-h)!important;margin:0!important;}
+body.wired-solo-09909 .hand-row > .hand-actions {grid-column:5;grid-row:1;width:100%!important;min-width:0;margin:0!important;}
+body.wired-solo-09909 .hand-actions button {white-space:normal;}
+body.wired-solo-09909 .network-side {min-width:0;min-height:0;}
+body.wired-solo-09909 .network-svg {min-height:100px!important;}
+body.wired-solo-09909 .zone-slots {min-width:0;overflow:hidden;}
+body.wired-solo-09909 .slot-strip {min-width:0;overflow-x:auto;justify-content:safe center;}
+body.wired-solo-09909 .activity-panel .log {overflow-y:auto;min-height:0;}
+@media(min-width:1121px) and (min-height:660px){
+ body.wired-solo-09909 > .wrap {height:auto!important;flex:1;min-height:0;grid-template-rows:max-content minmax(0,1fr) calc(var(--solo-card-h) + 78px)!important;}
+}
+/* Medium and short windows use natural vertical flow instead of crushing tracks. */
+@media(max-width:1120px), (max-height:659px){
+ html:has(body.wired-solo-09909),body.wired-solo-09909 {height:auto!important;max-height:none!important;overflow:auto!important;}
+ body.wired-solo-09909 > .wrap {height:auto!important;display:flex!important;flex-direction:column;gap:10px;min-width:0;}
+ body.wired-solo-09909 .table-layout {display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:10px;}
+ body.wired-solo-09909 .battlefield {height:auto!important;min-height:0;}
+ body.wired-solo-09909 .battleboard {height:clamp(380px,58vh,650px)!important;min-height:380px!important;flex:none;}
+ body.wired-solo-09909 .sidebar {height:145px!important;display:flex!important;}
+ body.wired-solo-09909 .handbar {height:auto!important;}
+ body.wired-solo-09909 .hand-row {grid-template-columns:90px 85px minmax(0,1fr) 72px 112px;}
+}
+@media(max-width:760px){
+ body.wired-solo-09909 .overview {grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;}
+ body.wired-solo-09909 .overview .centerhead {grid-row:1;grid-column:1/-1;}
+ body.wired-solo-09909 .overview .score {grid-template-columns:54px minmax(0,1fr)!important;gap:4px!important;}
+ body.wired-solo-09909 .overview #score1 {grid-template-columns:minmax(0,1fr) 54px!important;}
+ body.wired-solo-09909 #score0 > .big {grid-column:2;grid-row:2;}
+ body.wired-solo-09909 #score1 > .big {grid-column:1;grid-row:2;}
+ body.wired-solo-09909 #score1 > .solo-company {grid-column:1;}
+ body.wired-solo-09909 #score1 > .wired-v091-stand {grid-column:2;grid-row:1/3;}
+ body.wired-solo-09909 #score0 > .wired-v091-stand {grid-row:1/3;}
+ body.wired-solo-09909 .hand-row {grid-template-columns:1fr 1fr 1fr!important;}
+ body.wired-solo-09909 .hand-row > #hand {grid-column:1/-1;grid-row:2;}
+ body.wired-solo-09909 .hand-row > #dropzone {grid-column:3;grid-row:1;}
+ body.wired-solo-09909 .hand-row > .hand-actions {grid-column:1/-1;grid-row:3;}
+ body.wired-solo-09909 .hand-row > #wired-move-meter {flex-direction:column;}
+ body.wired-solo-09909 .battleboard {grid-template-columns:minmax(0,1fr)!important;height:auto!important;}
+ body.wired-solo-09909 .network-side {min-height:340px;}
+ body.wired-solo-09909 .internet-spine {min-height:120px;}
+ body.wired-solo-09909 .network-svg {height:200px!important;}
+}
+
+/* Avoid legacy fixed-size bonus/slot labels expanding their grid tracks. */
+body.wired-solo-09909 .wired-move-meter .wired-tech-bonus {min-width:0;max-width:100%;white-space:normal;}
+body.wired-solo-09909 .network-heading {min-width:0;gap:5px;flex-wrap:wrap;}
+body.wired-solo-09909 .overview .score > .big {min-width:0;}
+body.wired-solo-09909 #score1.wired-v0916-ai-turn {outline-offset:-3px!important;}
+@media(max-width:760px){
+ body.wired-solo-09909 #score0 {grid-row:2;grid-column:1;}
+ body.wired-solo-09909 #score1 {grid-row:2;grid-column:2;}
+ body.wired-solo-09909 .hand-row {grid-template-columns:repeat(3,minmax(0,1fr))!important;}
+}

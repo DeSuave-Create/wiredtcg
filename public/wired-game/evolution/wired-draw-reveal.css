@@ -1,0 +1,22 @@
+/* WIRED card draw reveal, using ORIGINAL game card art (both appearances). */
+#wired-draw-reveal{color:#e7fcff;border:1px solid #31c7db;border-radius:16px;padding:0;max-width:min(920px,95vw);max-height:92vh;width:min(850px,95vw);overflow:auto;background:#061b2b;box-shadow:0 0 0 1px #96faff2e,0 0 42px #21d2ec50}
+#wired-draw-reveal::backdrop{background:#01101cc8;backdrop-filter:blur(6px)}
+#wired-draw-reveal .wired-draw-shell{padding:clamp(18px,2.5vw,30px);background:linear-gradient(155deg,#062638,#081425 55%,#0a2430)}
+#wired-draw-reveal .wired-draw-kicker{font-size:11px;color:#67dbdf;font-weight:900;letter-spacing:.18em}
+#wired-draw-reveal h2{font-size:clamp(24px,3vw,37px);line-height:1.2;letter-spacing:.055em;margin:12px 0;color:#f2fcff}
+#wired-draw-reveal p{font-size:15px;color:#c3e4eb;margin:3px 0 20px}
+#wired-draw-reveal .wired-draw-cards{display:flex;justify-content:center;align-items:stretch;gap:clamp(6px,1.2vw,14px);flex-wrap:wrap;margin:12px 0 23px}
+#wired-draw-reveal .wired-draw-item{border:1px solid #3acbdb7f;background:linear-gradient(180deg,#15425299,#081f318c);border-radius:9px;padding:9px 7px;min-width:89px;width:clamp(89px,11vw,119px);display:flex;flex-direction:column;align-items:center;gap:9px;box-shadow:inset 0 0 12px #24d6eb1b}
+#wired-draw-reveal .wired-draw-item img{width:100%;height:clamp(126px,17vw,170px);object-fit:contain;display:block;filter:drop-shadow(0 3px 5px #0008)}
+#wired-draw-reveal .wired-draw-item span{font-weight:800;font-size:11px;text-align:center;color:#d7f5ff}
+#wired-draw-reveal .wired-draw-bottom{display:flex;align-items:center;justify-content:space-between;gap:16px;border-top:1px solid #2a8eaa75;padding-top:17px}
+#wired-draw-reveal .wired-draw-count{font-size:13px;letter-spacing:.06em;color:#a3dde8;font-weight:800}
+#wired-draw-reveal .wired-draw-accept{background:linear-gradient(120deg,#06685f,#009b85);color:#f3fffb;border:1px solid #39ead2;border-radius:8px;padding:14px 20px;min-width:220px;font-weight:900;font-size:14px;cursor:pointer;text-shadow:0 1px 3px #003f3c;box-shadow:0 0 12px #00e7bc3a}
+#wired-draw-reveal .wired-draw-accept:hover{filter:brightness(1.15)}
+#wired-draw-reveal .wired-draw-accept:focus-visible{outline:3px solid #fff05a;outline-offset:3px}
+html[data-wired-style="classic"] #wired-draw-reveal{border-color:#70bd46;box-shadow:0 0 35px #70bd463d}
+html[data-wired-style="classic"] #wired-draw-reveal .wired-draw-kicker{color:#9af56d}
+html[data-wired-style="classic"] #wired-draw-reveal .wired-draw-item{border-color:#70bd4699}
+html[data-wired-style="classic"] #wired-draw-reveal .wired-draw-accept{background:linear-gradient(120deg,#18683a,#1c8148);border-color:#a4e96f}
+@media(max-width:620px){#wired-draw-reveal .wired-draw-item{width:94px}#wired-draw-reveal .wired-draw-item img{height:132px}#wired-draw-reveal .wired-draw-bottom{flex-wrap:wrap}#wired-draw-reveal .wired-draw-accept{width:100%}}
+@media(prefers-reduced-motion:reduce){#wired-draw-reveal *{animation:none!important}}

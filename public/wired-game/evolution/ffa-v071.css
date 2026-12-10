@@ -1,0 +1,28 @@
+/* WIRED v0.71 — port of Solo's Internet orbit visual, no gameplay logic changes. */
+.neutral .uplink{isolation:isolate;overflow:visible}
+.neutral .uplink img{position:relative;z-index:3}
+.neutral .uplink small{z-index:3;position:relative}
+/* Keep the animation inside the narrow FFA neutral zone. */
+.neutral .uplink .orbit{display:none}
+.neutral .uplink .wired-neutral-ring{position:absolute;left:50%;top:35%;width:clamp(73px,7vw,105px);aspect-ratio:1;transform:translate(-50%,-50%);border:1px solid #5bd6ff9c;border-radius:50%;box-shadow:0 0 14px #36c6fa6b,inset 0 0 13px #36c6fa33;animation:ffa-wired-hub-ring 5.8s linear infinite;pointer-events:none;z-index:1}
+.neutral .uplink .wired-neutral-ring.second{width:clamp(90px,8.4vw,120px);border-style:dashed;border-color:#71d6ff75;animation-duration:11s;animation-direction:reverse}
+.neutral .uplink .wired-neutral-packet{position:absolute;left:50%;top:35%;height:6px;width:6px;background:#78e5ff;border-radius:50%;box-shadow:0 0 11px #55d5ff;z-index:4;pointer-events:none;animation:ffa-wired-packet-orbit 5s linear infinite}
+.neutral .uplink .wired-neutral-packet:nth-of-type(2){background:#70ecad;box-shadow:0 0 11px #70ecad;animation-delay:-1.7s;animation-duration:7s}
+.neutral .uplink .wired-neutral-packet:nth-of-type(3){background:#ff89a6;box-shadow:0 0 11px #ff89a6;animation-delay:-3.3s;animation-duration:6.3s}
+@keyframes ffa-wired-hub-ring{from{transform:translate(-50%,-50%) rotate(0deg)}to{transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes ffa-wired-packet-orbit{from{transform:rotate(0deg) translateX(clamp(38px,3.6vw,51px)) rotate(0deg)}to{transform:rotate(360deg) translateX(clamp(38px,3.6vw,51px)) rotate(-360deg)}}
+@media(prefers-reduced-motion:reduce){.neutral .uplink .wired-neutral-ring,.neutral .uplink .wired-neutral-packet{animation:none!important}}
+
+/* HF22: keep turn and controls in separate non-overlapping tracks. */
+.top{display:grid!important;grid-template-columns:minmax(0,1fr) 156px max-content!important;gap:9px!important;padding:0 8px!important;min-width:0!important}
+.ffa-header-left,.ffa-header-right{min-width:0;display:flex;align-items:center;gap:8px}
+.ffa-header-left{justify-content:flex-start;overflow:hidden}
+.ffa-header-right{justify-content:flex-end;gap:6px}
+.ffa-header-right .meta{white-space:nowrap;margin-right:5px}
+.ffa-header-center{display:flex;align-items:center;justify-content:center;min-width:0;overflow:hidden}
+.top .ffa-header-center .turn{box-sizing:border-box;margin:0!important;position:relative!important;left:auto!important;transform:none!important;width:100%!important;min-width:0!important;max-width:100%;flex:0 0 auto;padding:4px 8px;z-index:2}
+.top .ffa-header-center .turn b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:clamp(10px,1vw,15px)}
+.top .ffa-header-right>:is(button,a){flex:0 0 auto!important;white-space:nowrap;max-width:none;position:relative!important;left:auto!important;right:auto!important;margin:0!important}
+.ffa-header-right .minor{white-space:nowrap}
+@media(max-width:1499px){.top{grid-template-columns:minmax(0,1fr) 134px max-content!important;gap:6px!important}.ffa-header-left .mode{font-size:10px}.ffa-header-right .meta{display:none!important}}
+@media(max-width:1020px){.top{grid-template-columns:max-content 112px max-content!important;justify-content:space-between;overflow-x:auto!important;overflow-y:hidden;scrollbar-width:thin;gap:6px!important}.ffa-header-left .mode,.ffa-header-right .meta{display:none!important}.top .ffa-header-center .turn{padding:4px 5px}}

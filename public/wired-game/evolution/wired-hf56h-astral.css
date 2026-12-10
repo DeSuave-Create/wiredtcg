@@ -1,0 +1,43 @@
+/* HF56h — exact user-approved Astral artwork. Only the requested gameplay panels.
+   Source-derived variants keep the corners and central finials recognizable on short panels.
+   No geometry, hit targets, game logic, motion, button or other-theme changes. */
+html[data-wired-page][data-wired-style="astral"]:is(html,#hf56h0):is(html,#hf56h1):is(html,#hf56h2):is(html,#hf56h3):is(html,#hf56h4):is(html,#hf56h5):is(html,#hf56h6):is(html,#hf56h7):is(html,#hf56h8):is(html,#hf56h9):is(html,#hf56h10):is(html,#hf56h11) :is(.battle-zone,.gallery-feature-network,.network-body,.inspect-network,.inspect-player-network,.network-svg,.network){
+ background-image:url("assets/ui/materials/hf56h-approved-battlefield.webp")!important;
+ background-size:100% 100%!important;
+ background-position:center!important;
+ background-repeat:no-repeat!important;
+}
+html[data-wired-page][data-wired-style="astral"]:is(html,#hf56h0):is(html,#hf56h1):is(html,#hf56h2):is(html,#hf56h3):is(html,#hf56h4):is(html,#hf56h5):is(html,#hf56h6):is(html,#hf56h7):is(html,#hf56h8):is(html,#hf56h9):is(html,#hf56h10):is(html,#hf56h11) :is(.class-dock,.gallery-feature-bottom,.classpanel,.slot-wrap,#inspect-player-classes,.inspect-foe-class){
+ background-image:url("assets/ui/materials/hf56h-classification.webp")!important;
+ background-size:100% 100%!important;
+ background-position:center!important;
+ background-repeat:no-repeat!important;
+}
+html[data-wired-page][data-wired-style="astral"]:is(html,#hf56h0):is(html,#hf56h1):is(html,#hf56h2):is(html,#hf56h3):is(html,#hf56h4):is(html,#hf56h5):is(html,#hf56h6):is(html,#hf56h7):is(html,#hf56h8):is(html,#hf56h9):is(html,#hf56h10):is(html,#hf56h11) :is(.hand-content,.hand-row,.lan-hand-row){
+ background-image:url("assets/ui/materials/hf56h-hand.webp")!important;
+ background-size:100% 100%!important;
+ background-position:center!important;
+ background-repeat:no-repeat!important;
+}
+html[data-wired-page][data-wired-style="astral"]:is(html,#hf56h0):is(html,#hf56h1):is(html,#hf56h2):is(html,#hf56h3):is(html,#hf56h4):is(html,#hf56h5):is(html,#hf56h6):is(html,#hf56h7):is(html,#hf56h8):is(html,#hf56h9):is(html,#hf56h10):is(html,#hf56h11) :is(.gallery-summary,.ai-board){
+ background-image:url("assets/ui/materials/hf56h-opponent.webp")!important;
+ background-size:100% 100%!important;
+ background-position:center!important;
+ background-repeat:no-repeat!important;
+}
+html[data-wired-page][data-wired-style="astral"]:is(html,#hf56h0):is(html,#hf56h1):is(html,#hf56h2):is(html,#hf56h3):is(html,#hf56h4):is(html,#hf56h5):is(html,#hf56h6):is(html,#hf56h7):is(html,#hf56h8):is(html,#hf56h9):is(html,#hf56h10):is(html,#hf56h11) :is(.gallery-thumbnail){
+ background-image:url("assets/ui/materials/hf56h-miniature.webp")!important;
+ background-size:100% 100%!important;
+ background-position:center!important;
+ background-repeat:no-repeat!important;
+}
+html[data-wired-page][data-wired-style="astral"]:is(html,#hf56h0):is(html,#hf56h1):is(html,#hf56h2):is(html,#hf56h3):is(html,#hf56h4):is(html,#hf56h5):is(html,#hf56h6):is(html,#hf56h7):is(html,#hf56h8):is(html,#hf56h9):is(html,#hf56h10):is(html,#hf56h11) :is(.class-dock .ffa-class-section,.gallery-feature-bottom .gallery-class-section,.gallery-feature-network .battle-svg,.battle-zone .battle-svg,.hand-content #handcards,.gallery-thumb-network,.gallery-summary-classes){
+ background-color:transparent!important;
+ background-image:none!important;
+}
+html[data-wired-page][data-wired-style="astral"]:is(html,#hf56h0):is(html,#hf56h1):is(html,#hf56h2):is(html,#hf56h3):is(html,#hf56h4):is(html,#hf56h5):is(html,#hf56h6):is(html,#hf56h7):is(html,#hf56h8):is(html,#hf56h9):is(html,#hf56h10):is(html,#hf56h11) :is(.battle-zone,.gallery-feature-network,.network-body,.inspect-network,.inspect-player-network,.network-svg,.network,.class-dock,.gallery-feature-bottom,.classpanel,.slot-wrap,#inspect-player-classes,.inspect-foe-class,.hand-content,.hand-row,.lan-hand-row,.gallery-summary,.gallery-thumbnail,.ai-board):not(.drop-target,.is-current-ai,.gallery-leader,.gallery-active){
+ box-shadow:inset 0 0 0 1px #b8e9ff77,0 0 6px #299dff55!important;
+}
+@media(min-aspect-ratio: 21/9){
+html[data-wired-page][data-wired-style="astral"]:is(html,#hf56h0):is(html,#hf56h1):is(html,#hf56h2):is(html,#hf56h3):is(html,#hf56h4):is(html,#hf56h5):is(html,#hf56h6):is(html,#hf56h7):is(html,#hf56h8):is(html,#hf56h9):is(html,#hf56h10):is(html,#hf56h11) :is(.class-dock,.gallery-feature-bottom,.classpanel,.slot-wrap,#inspect-player-classes,.inspect-foe-class){background-image:url("assets/ui/materials/hf56h-classification-wide.webp")!important;}
+}

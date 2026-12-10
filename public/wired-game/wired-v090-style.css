@@ -1,0 +1,128 @@
+/* WIRED TCG v0.90 — visual-only Sci-Fi skin and shared style picker.
+ * CLASSIC has no battlefield overrides. All card images remain unmodified.
+ * Never animate game-node transforms or interfere with drop targets. */
+.wired-v090-style-open {
+ display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;
+ min-height:29px;padding:6px 9px;border:1px solid #47aec4;border-radius:8px;
+ background:linear-gradient(160deg,#123c50,#071d31);color:#e3fbff;
+ font-size:10px;letter-spacing:.035em;font-weight:900;cursor:pointer;
+ box-shadow:inset 0 1px 0 #88e7f02b;
+}
+.wired-v090-style-open:hover,.wired-v090-style-open:focus-visible{border-color:#8afbff;box-shadow:0 0 12px #32f5ff55}
+html[data-wired-style="scifi"] .wired-v090-style-open{
+ border-color:#51eff3;background:linear-gradient(120deg,#0a5d68,#122d43);
+ box-shadow:inset 0 0 10px #27fff840,0 0 13px #16f0fd42;color:#f4ffff
+}
+/* Independent accessible settings modal — never placed in a card container. */
+#wired-v090-style-settings{width:min(800px,95vw);max-width:95vw;max-height:95vh;overflow:auto;padding:0;
+ border:1px solid #45ebed;border-radius:16px;color:#eafbff;background:linear-gradient(145deg,#0d273b,#040f1d);
+ box-shadow:0 12px 80px #000e,0 0 24px #0ad4eb5a;font-family:'Segoe UI',system-ui,sans-serif}
+#wired-v090-style-settings::backdrop{background:#000b;backdrop-filter:blur(6px)}
+.wired-v090-window{padding:20px;display:flex;flex-direction:column;gap:13px}
+.wired-v090-header{display:flex;align-items:flex-start;justify-content:space-between;gap:13px}
+.wired-v090-header small{font-size:10px;letter-spacing:.12em;font-weight:900;color:#76ffdb}
+.wired-v090-header h2{margin:4px 0 6px;font-size:clamp(17px,2vw,24px);line-height:1.12;color:#f5ffff}
+.wired-v090-header p{margin:0;font-size:12px;color:#aac9d5;line-height:1.4}
+.wired-v090-x{font-size:16px;border:1px solid #4ca9bc;color:white;background:#103149;border-radius:8px;padding:6px 10px;cursor:pointer}
+.wired-v090-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.wired-v090-option{color:#ecfcff;min-width:0;border-radius:12px;padding:9px;background:linear-gradient(145deg,#112e42,#081b30);
+ border:2px solid #4b7c8d;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;text-align:center;
+ transition:border-color .17s,box-shadow .17s,background .17s}
+.wired-v090-option:hover,.wired-v090-option:focus-visible{border-color:#70eafa}
+.wired-v090-option.is-selected{border-color:#45f2f3;background:linear-gradient(145deg,#123f4c,#082339);box-shadow:0 0 17px #20ddeb61,inset 0 0 18px #0ceac523}
+.wired-v090-art{display:flex;align-items:center;justify-content:center;width:100%;height:clamp(120px,22vh,200px);border-radius:9px;
+ background:radial-gradient(ellipse at 55% 70%,#1d526859,#061421 75%);overflow:hidden}
+.wired-v090-art img{width:100%;height:100%;object-fit:contain;object-position:bottom center;filter:drop-shadow(0 5px 9px #000a)}
+.wired-v090-option strong{font-size:16px;letter-spacing:.11em;color:#fff}
+.wired-v090-option span:last-child{font-size:11px;color:#bbdce6;line-height:1.3}
+.wired-v090-selection-note{margin:0;padding:9px 11px;border:1px solid #23667d;border-radius:9px;background:#071b2e;color:#d3effc;font-weight:700;font-size:12px}
+.wired-v090-card-lock{display:flex;justify-content:space-between;align-items:center;gap:12px;border:1px solid #297c84;
+ background:linear-gradient(115deg,#083039,#081d2d);border-radius:9px;padding:8px 12px}
+.wired-v090-card-lock b{display:block;color:#9dffbc;font-size:12px;margin-bottom:5px}
+.wired-v090-card-lock small{font-size:11px;color:#b4d2da;line-height:1.3;display:block}
+.wired-v090-card-examples{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.wired-v090-card-examples img{width:35px;height:56px;object-fit:contain;border:1px solid #64d4de66;border-radius:3px}
+.wired-v090-actions{display:flex;justify-content:flex-end;gap:10px}
+.wired-v090-actions button{border-radius:9px;padding:10px 17px;font-size:12px;font-weight:900;color:#fff;cursor:pointer}
+.wired-v090-cancel{border:1px solid #6b9bae;background:linear-gradient(#18364b,#0b2033)}
+.wired-v090-save{border:1px solid #74ffbb;background:linear-gradient(#0db97b,#087f67);box-shadow:0 0 12px #18d9ac55}
+@media(max-width:700px){.wired-v090-window{padding:11px}.wired-v090-options{gap:7px}.wired-v090-card-examples img{width:24px;height:38px}
+ .wired-v090-option{padding:5px}.wired-v090-art{height:130px}.wired-v090-header h2{font-size:17px}}
+/* Subtle confirmation on each successful spent move in both styles. */
+.wired-v090-move-emit{position:fixed;z-index:4500;pointer-events:none;transform:translateX(-50%);
+ font-family:'Segoe UI',system-ui,sans-serif;font-size:11px;font-weight:950;letter-spacing:.09em;
+ padding:8px 13px;background:#092d3aeb;color:#d6fff3;border:1px solid #5edfb9;border-radius:8px;
+ box-shadow:0 0 13px #24d9a354,0 3px 10px #0009;white-space:nowrap;
+ animation:wired-v090-commit 1.15s cubic-bezier(.19,.82,.2,1) both}
+@keyframes wired-v090-commit{0%{opacity:0;transform:translate(-50%,17px) scale(.87)}13%{opacity:1;transform:translate(-50%,-5px) scale(1.04)}
+ 27%{transform:translate(-50%,-2px) scale(1)}76%{opacity:1}100%{opacity:0;transform:translate(-50%,-31px) scale(.97)}}
+html[data-wired-style="scifi"] .wired-v090-move-emit{border-color:#62faff;color:#e9ffff;
+ background:linear-gradient(135deg,#0b4257ec,#052334f5);box-shadow:0 0 16px #30faff99,0 0 29px #28e6f844}
+.wired-v090-board-impact{animation:wired-v090-board-pulse .78s ease-out!important}
+@keyframes wired-v090-board-pulse{0%,100%{filter:none}20%{filter:brightness(1.22) drop-shadow(0 0 9px #38e7f47a)}75%{filter:brightness(1.08)}}
+/* ---- Sci-Fi-only battlefield frame treatment ---- */
+html[data-wired-style="scifi"] body{--wired-v090-metal:#728a9b;--wired-v090-cyan:#46eefa}
+html[data-wired-style="scifi"] :is(.player-board,.neutral,.ai-board,.gallery-featured,.gallery-thumbnail,.gallery-summary,
+ .network-side.yours,.network-side.rival,.internet-spine,.battlefield,.handbar,.opponents-area,.gallery-scoreboard,.gallery-stage,
+ .inspect-network,.inspect-player-network,.panel.battlefield){
+ border-color:#6690a0;
+ box-shadow:inset 0 1px 0 #a4ccd486,inset 0 -2px 7px #0009,0 0 12px #00ddef35;
+}
+html[data-wired-style="scifi"] :is(.player-board,.network-side.yours,.panel.battlefield){
+ background-image:linear-gradient(160deg,#142d39dd,#041621ed 75%),repeating-linear-gradient(105deg,transparent 0 16px,#32edff0a 17px 18px);
+ border:2px solid #568fa0;
+ box-shadow:inset 0 2px 1px #a8cbd07a,inset 0 0 24px #0bb9d725,0 0 12px #08d6ed54;
+}
+html[data-wired-style="scifi"] :is(.ai-board,.network-side.rival,.gallery-featured,.gallery-thumbnail){
+ background-color:#101a2b;border-color:#b07f9b;
+ box-shadow:inset 0 1px 0 #daa5b05e,inset 0 0 15px #d95a8a22,0 0 8px #fa6d9860;
+}
+html[data-wired-style="scifi"] :is(.neutral,.internet-spine){
+ background:linear-gradient(145deg,#164054,#061b2e 65%,#050f21);
+ border:2px solid #59bccc;box-shadow:inset 0 0 24px #1ab4e747,0 0 12px #2de8f855;
+}
+html[data-wired-style="scifi"] :is(.gallery-feature-head,.gallery-thumb-head,.board-head,.network-heading){
+ border-bottom-color:#53aabb;box-shadow:inset 0 1px 0 #badfe52d,inset 0 -2px 4px #01091280;
+}
+html[data-wired-style="scifi"] :is(.handbar,.panel.handbar){
+ background:linear-gradient(145deg,#102f42ef,#061423f4),url('assets/ui/hand-circuit.svg') center/cover;
+ border:2px solid #597f90;box-shadow:inset 0 1px 0 #b1c6d35f,inset 0 0 15px #0fe8f51b,0 0 12px #21d0ec3c;
+}
+html[data-wired-style="scifi"] :is(.class-dock,.zone-slots,.board-classes,.gallery-summary-classes){
+ background:linear-gradient(115deg,#17364b,#071b2ddf);border-color:#57bed2;
+}
+/* Neon corner etchings live on panels, NOT cards or target elements. */
+html[data-wired-style="scifi"] :is(.player-board,.neutral,.gallery-featured,.network-side.yours,.network-side.rival,.handbar,.panel.battlefield)::after{
+ content:'';position:absolute;inset:3px;border-radius:8px;pointer-events:none;z-index:0;
+ background:linear-gradient(90deg,#5afff2 0 14%,transparent 14% 86%,#5afff2 86% 100%) top /100% 2px no-repeat,
+ linear-gradient(90deg,#5afff2 0 14%,transparent 14% 86%,#5afff2 86% 100%) bottom /100% 2px no-repeat;
+ opacity:.48;
+}
+/* IMPORTANT: card ART never changes. Only outside borders and shadows. */
+html[data-wired-style="scifi"] :is(.hand-card,.card:not(.node-svg),.class-slot img,.gallery-summary-classes img,.gallery-class-card img,
+ .gallery-thumb-class img,.mini-dock img,.slot.filled img){
+ border:1px solid #68eefa90;border-radius:5px;
+ box-shadow:0 0 0 1px #5c849055,0 0 8px #24e7ee57;
+}
+html[data-wired-style="scifi"] :is(.hand-card.selected,.card.active){
+ border-color:#fff48f;box-shadow:0 0 0 2px #ffec77,0 0 18px #ffef77ac;
+}
+/* SVG equipment border belongs to the network renderer, not the source PNG/WebP. */
+html[data-wired-style="scifi"] .battle-svg .card:not(.has-issues) > g > rect{
+ stroke:#48deed;stroke-width:2.1;filter:drop-shadow(0 0 3px #2efaf075)
+}
+html[data-wired-style="scifi"] .battle-svg .connection:not(.dead){
+ stroke:#5dfaff;stroke-width:2.6;filter:drop-shadow(0 0 3px #24fff0)
+}
+html[data-wired-style="scifi"] .network-svg .netlink:not(.offline){
+ stroke:#5dfaff;filter:drop-shadow(0 0 4px #17e2ff)
+}
+html[data-wired-style="scifi"] :is(.end-turn,.primary){border-color:#84ffff;box-shadow:inset 0 1px 1px #efffcd42,0 0 13px #14eccd66}
+html[data-wired-style="scifi"] #wired-v089-character-moment .wired-v089-character-copy{
+ background:linear-gradient(145deg,#164453f4,#07162bec);border-color:#4ffff5;
+ box-shadow:inset 0 1px 0 #c8feff7a,0 0 18px #35f8ed89,0 5px 18px #000a;
+}
+html[data-wired-style="scifi"] .wired-v089-gallery-character{background:radial-gradient(ellipse at 50% 50%,#17536d,#071a2c 75%)}
+/* Preserve accessibility and prevent expensive/possibly dizzying animation. */
+@media(prefers-reduced-motion:reduce){.wired-v090-move-emit,.wired-v090-board-impact{animation:none!important}
+ .wired-v090-option{transition:none!important}}

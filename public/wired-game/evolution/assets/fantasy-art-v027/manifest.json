@@ -1,0 +1,242 @@
+{
+  "mod-voltage": {
+    "file": "mod-voltage.webp",
+    "source": "four_ornate_sub_core_devices.png",
+    "crop": [
+      0,
+      0,
+      627,
+      482
+    ],
+    "size": [
+      627,
+      482
+    ],
+    "kind": "approved preview crop; dark background"
+  },
+  "mod-thermal": {
+    "file": "mod-thermal.webp",
+    "source": "four_ornate_sub_core_devices.png",
+    "crop": [
+      627,
+      0,
+      1254,
+      482
+    ],
+    "size": [
+      627,
+      482
+    ],
+    "kind": "approved preview crop; dark background"
+  },
+  "mod-lock": {
+    "file": "mod-lock.webp",
+    "source": "four_ornate_sub_core_devices.png",
+    "crop": [
+      0,
+      575,
+      627,
+      1080
+    ],
+    "size": [
+      627,
+      505
+    ],
+    "kind": "approved preview crop; dark background"
+  },
+  "mod-viral": {
+    "file": "mod-viral.webp",
+    "source": "four_ornate_sub_core_devices.png",
+    "crop": [
+      627,
+      575,
+      1254,
+      1080
+    ],
+    "size": [
+      627,
+      505
+    ],
+    "kind": "approved preview crop; dark background"
+  },
+  "mod-layers": {
+    "file": "mod-layers.webp",
+    "source": "ornate_fantasy_tech_sub_core_grid.png",
+    "crop": [
+      0,
+      0,
+      627,
+      500
+    ],
+    "size": [
+      627,
+      500
+    ],
+    "kind": "approved preview crop; dark background"
+  },
+  "mod-density": {
+    "file": "mod-density.webp",
+    "source": "ornate_fantasy_tech_sub_core_grid.png",
+    "crop": [
+      627,
+      0,
+      1254,
+      500
+    ],
+    "size": [
+      627,
+      500
+    ],
+    "kind": "approved preview crop; dark background"
+  },
+  "mod-cascade": {
+    "file": "mod-cascade.webp",
+    "source": "ornate_fantasy_tech_sub_core_grid.png",
+    "crop": [
+      0,
+      588,
+      627,
+      1092
+    ],
+    "size": [
+      627,
+      504
+    ],
+    "kind": "approved preview crop; dark background"
+  },
+  "mod-packet": {
+    "file": "mod-packet.webp",
+    "source": "ornate_fantasy_tech_sub_core_grid.png",
+    "crop": [
+      627,
+      588,
+      1254,
+      1092
+    ],
+    "size": [
+      627,
+      504
+    ],
+    "kind": "approved preview crop; dark background"
+  },
+  "mod-parallel": {
+    "file": "mod-parallel.webp",
+    "source": "wired_the_evolution_of_icons.png",
+    "crop": [
+      35,
+      85,
+      627,
+      530
+    ],
+    "size": [
+      592,
+      445
+    ],
+    "kind": "approved preview crop; dark background"
+  },
+  "mod-partition": {
+    "file": "mod-partition.webp",
+    "source": "wired_the_evolution_of_icons.png",
+    "crop": [
+      627,
+      85,
+      1220,
+      530
+    ],
+    "size": [
+      593,
+      445
+    ],
+    "kind": "approved preview crop; dark background"
+  },
+  "mod-permission": {
+    "file": "mod-permission.webp",
+    "source": "wired_the_evolution_of_icons.png",
+    "crop": [
+      35,
+      605,
+      627,
+      1090
+    ],
+    "size": [
+      592,
+      485
+    ],
+    "kind": "approved preview crop; dark background"
+  },
+  "mod-multiplier": {
+    "file": "mod-multiplier.webp",
+    "source": "wired_the_evolution_of_icons.png",
+    "crop": [
+      627,
+      605,
+      1220,
+      1090
+    ],
+    "size": [
+      593,
+      485
+    ],
+    "kind": "approved preview crop; dark background"
+  },
+  "mod-clock": {
+    "file": "mod-clock.webp",
+    "source": "polished_sci_fi_ability_icon_grid.png",
+    "crop": [
+      0,
+      0,
+      627,
+      515
+    ],
+    "size": [
+      627,
+      515
+    ],
+    "kind": "approved preview crop; dark background"
+  },
+  "mod-amp": {
+    "file": "mod-amp.webp",
+    "source": "polished_sci_fi_ability_icon_grid.png",
+    "crop": [
+      627,
+      0,
+      1254,
+      515
+    ],
+    "size": [
+      627,
+      515
+    ],
+    "kind": "approved preview crop; dark background"
+  },
+  "mod-guard": {
+    "file": "mod-guard.webp",
+    "source": "polished_sci_fi_ability_icon_grid.png",
+    "crop": [
+      0,
+      620,
+      627,
+      1075
+    ],
+    "size": [
+      627,
+      455
+    ],
+    "kind": "approved preview crop; dark background"
+  },
+  "mod-repair": {
+    "file": "mod-repair.webp",
+    "source": "polished_sci_fi_ability_icon_grid.png",
+    "crop": [
+      627,
+      620,
+      1254,
+      1075
+    ],
+    "size": [
+      627,
+      455
+    ],
+    "kind": "approved preview crop; dark background"
+  }
+}

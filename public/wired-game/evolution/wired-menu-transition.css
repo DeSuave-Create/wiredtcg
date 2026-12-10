@@ -1,0 +1,33 @@
+/* The background alone crossfades. No motion or re-centering of menu controls. */
+html[data-wired-page=menu][data-wired-style][data-wired-scene-ready]{background:#06131e!important}
+html[data-wired-page=menu][data-wired-style][data-wired-scene-ready] body:has(.shell){background:transparent!important;isolation:isolate}
+#wired-menu-scenes{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:#06131e}
+.wired-menu-scene{position:absolute;inset:0;background-position:center;background-size:cover;background-repeat:no-repeat;opacity:0;pointer-events:none}
+#wired-menu-scenes::after{content:'';position:absolute;inset:0;z-index:2;background:linear-gradient(#030b1344,#030b1366);pointer-events:none}
+html[data-wired-page=menu][data-wired-style] body:has(.shell) {justify-content:flex-start!important;overflow-anchor:none}
+html[data-wired-page=menu][data-wired-style] body:has(.shell) > .shell{margin:clamp(0px,4vh,42px) auto 0!important;overflow-anchor:none}
+html[data-wired-page=menu][data-wired-style] body:has(.shell) .shell :is(button,img,.wired-stage){animation:none!important;transition-property:color,background-color,border-color,box-shadow!important;transition-duration:180ms!important;translate:none!important;scale:none!important}
+html[data-wired-page=menu][data-wired-style] body:has(.shell) .shell :is(.mode,.wired-v0911-style-button,.wired-v091-launch-choice,.wired-v0985-start):is(:hover,:active,:focus-visible,[aria-pressed=true]){transform:none!important;translate:none!important;scale:none!important;filter:none!important}
+html[data-wired-page=menu][data-wired-style] body:has(.shell) .shell .mode{min-height:64px!important}
+html[data-wired-page=menu][data-wired-style] body:has(.shell) .shell #wired-menu-names{min-height:86px!important}
+@media(min-width:781px){
+html[data-wired-page=menu][data-wired-style] body:has(.shell) #wired-v091-character-selection .wired-showcase{flex:0 0 clamp(180px,36vh,350px)!important;height:clamp(180px,36vh,350px)!important}
+html[data-wired-page=menu][data-wired-style] body:has(.shell) #wired-v0985-mode-selection .modes{flex:0 0 auto!important;grid-template-rows:repeat(2,minmax(64px,auto))!important}
+}
+html[data-wired-page=menu][data-wired-motion=reduced] .shell :is(button,img){transition:none!important}
+@media(prefers-reduced-motion:reduce){html[data-wired-page=menu] .shell :is(button,img){transition:none!important}}
+html[data-wired-page=menu][data-wired-style] body:has(.shell) .shell button::before,
+html[data-wired-page=menu][data-wired-style] body:has(.shell) .shell button::after{animation:none!important;transition-property:color,background-color,border-color,box-shadow!important;transition-duration:180ms!important}
+/* Keep the main controls in view on scaled 1080p windows. */
+@media(min-width:781px){
+ html[data-wired-page=menu][data-wired-style] body:has(.shell) .shell #wired-menu-names{min-height:98px!important}
+}
+@media(min-width:781px) and (max-height:900px){
+ html[data-wired-page=menu][data-wired-style] body:has(.shell) > .shell{margin:0 auto!important}
+ html[data-wired-page=menu][data-wired-style] body:has(.shell) .shell .body{gap:8px!important;padding:8px 0!important}
+ html[data-wired-page=menu][data-wired-style] body:has(.shell) .shell :is(#wired-v0911-style-choice,#wired-v091-character-selection,#wired-v0985-mode-selection,#wired-menu-names,#wired-v0985-ready){padding:8px!important}
+ html[data-wired-page=menu][data-wired-style] body:has(.shell) .shell .wired-v0911-style-button{height:clamp(60px,8vh,78px)!important}
+ html[data-wired-page=menu][data-wired-style] body:has(.shell) .shell #wired-menu-names{min-height:88px!important}
+ html[data-wired-page=menu][data-wired-style] body:has(.shell) .shell .wired-menu-right{gap:8px!important}
+ html[data-wired-page=menu][data-wired-style] body:has(.shell) .shell #wired-v0985-mode-selection .mode{min-height:60px!important;padding:6px 8px!important}
+}

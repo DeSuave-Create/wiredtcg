@@ -1,0 +1,85 @@
+/* WIRED v0.83 — Solo guided connection presentation parity with FFA.
+   This stylesheet is scoped to #connectmodal: no game logic, selection
+   eligibility, card topology or move handling is modified. */
+#connectmodal.connect-dialog {
+  width:min(94vw,960px)!important;
+  max-width:min(94vw,960px)!important;
+  max-height:92dvh;
+  border:1.5px solid #2fcbe1!important;
+  border-radius:18px!important;
+  color:#e7faff!important;
+  background:linear-gradient(150deg,#0c3047,#071b2d 75%)!important;
+  box-shadow:0 0 36px #18c6e13d,0 28px 90px #000c!important;
+}
+#connectmodal::backdrop{background:#01101ccf;backdrop-filter:blur(7px)}
+#connectmodal .connect-top{
+  padding:22px 24px 12px;
+  gap:16px;
+  border-bottom:1px solid #28536a;
+}
+#connectmodal .connect-eyebrow{
+  font-size:11px;font-weight:900;letter-spacing:.17em;color:#83e9e7;
+}
+#connectmodal .connect-top h2{
+  margin:8px 0 10px;font-weight:950;font-size:clamp(20px,2.1vw,27px);
+  letter-spacing:.035em;color:#e4faff;text-transform:uppercase;
+}
+#connectmodal .connect-top p{font-size:13px;line-height:1.55;color:#b8d3e2;margin:0 0 8px}
+#connectmodal .connect-close{
+  flex:0 0 auto;min-width:39px;height:39px;border:1px solid #4c7792;
+  border-radius:10px;background:#173950;color:#d8edff;font-size:20px;
+}
+#connectmodal .connect-map-wrap{
+  margin:14px 22px 0;padding:14px;border-radius:11px;
+  border:1px solid #39758b;
+  background:radial-gradient(ellipse at 50% 32%,#19495660,transparent 75%),
+    linear-gradient(135deg,#0d3540,#0a2033)!important;
+  min-height:230px;
+}
+#connectmodal .connect-map-label{font-weight:900;letter-spacing:.12em;color:#8ee7df;font-size:11px}
+#connectmodal .connect-map{width:100%;height:clamp(240px,47dvh,450px)}
+#connectmodal .connect-map .preview-node.eligible .preview-frame{
+  stroke:#49e5ad;stroke-width:3;fill:#123e34;
+}
+#connectmodal .connect-map .preview-node.eligible:hover .preview-frame,
+#connectmodal .connect-map .preview-node.eligible:focus .preview-frame{
+  stroke:#d4ffe7;stroke-width:4;
+}
+/* Selection yellow follows the existing picker state; no duplicated handling. */
+#connectmodal .connect-map .preview-node.eligible.picked{
+  filter:drop-shadow(0 0 6px #ffe34a) drop-shadow(0 0 15px #ffbf27);
+}
+#connectmodal .connect-map .preview-node.eligible.picked .preview-frame{
+  stroke:#ffe44a;stroke-width:5;fill:#6a4e10;
+}
+#connectmodal .connect-map .preview-node.picked .preview-check{fill:#ffe44a}
+#connectmodal .connect-footer{padding:12px 22px 20px;display:flex;flex-direction:column;align-items:stretch;gap:11px}
+#connectmodal #connect-count{font-size:12px;color:#9ee9e5;font-weight:900}
+#connectmodal .connect-buttons{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;width:100%}
+#connectmodal .connect-buttons>button{
+  display:flex;justify-content:center;align-items:center;min-width:0;
+  min-height:59px;border-radius:9px;padding:12px 14px;
+  font-weight:900;font-size:clamp(11px,1.2vw,15px);line-height:1.35;
+  text-align:center;letter-spacing:.02em;
+}
+/* Keep/Skip LEFT, Confirm RIGHT — existing Solo HTML already has this order. */
+#connectmodal .connect-buttons>button:first-child{
+  border:1px solid #e0a153;color:#fff5e8;
+  background:linear-gradient(115deg,#754629,#a66727);box-shadow:0 0 12px #d98a3440;
+}
+#connectmodal .connect-buttons>button.primary:last-child:not(:disabled){
+  background:linear-gradient(115deg,#087e69,#08b18b)!important;
+  border:1px solid #4bf0c0!important;color:#fff!important;
+  box-shadow:0 0 17px #03dca84e!important;
+}
+#connectmodal .connect-buttons>button:disabled{opacity:.42;box-shadow:none!important}
+#connectmodal .connect-buttons>button:hover:not(:disabled){filter:brightness(1.13)}
+@media(max-width:640px){
+  #connectmodal .connect-top{padding:16px 14px 10px}
+  #connectmodal .connect-map-wrap{margin:10px 12px 0;padding:8px}
+  #connectmodal .connect-map{height:34dvh;min-height:170px}
+  #connectmodal .connect-footer{padding:10px 12px 14px}
+  #connectmodal .connect-buttons{gap:6px}
+  #connectmodal .connect-buttons>button{min-height:51px;padding:9px 6px}
+}
+@media(prefers-reduced-motion:reduce){#connectmodal .preview-node{transition:none!important}}

@@ -1,0 +1,5 @@
+/* Resource accents reuse the existing tactile combat frame. */
+#battleArena .mana-vital{display:grid;gap:2px;min-width:0;}
+#battleArena .combat-vitals .mana-bar{height:8px!important;background:#111d2b!important;border:1px solid #516d82!important;box-shadow:inset 0 1px 3px #000!important;}
+#battleArena .mana-bar i{display:block;height:100%;background:linear-gradient(#b0e5fa 0%,#4ba7d3 36%,#23577d 85%,#172f50)!important;box-shadow:inset 0 1px 1px #d0eeff80;}
+#battleArena #manaText,.buildcraft-attributes{color:#b3dbec!important;}

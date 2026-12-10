@@ -1,0 +1,18 @@
+/* v0.91.1: Main menu appearance controls; CSS only, no game logic. */
+.wired-v0911-style-picker{margin-top:16px;padding:14px 16px;background:linear-gradient(165deg,#061c2aeF,#092c35d9);border:1px solid #326b7b;border-radius:13px;box-shadow:inset 0 1px #7aeede18}
+.wired-v0911-style-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;text-align:left}
+.wired-v0911-style-heading small{font-size:9px;letter-spacing:2px;color:#84eddc;font-weight:900}
+.wired-v0911-style-heading h2{margin:2px 0 3px;font-size:18px;color:#eefaff;letter-spacing:.7px}
+.wired-v0911-style-heading p{margin:0;font-size:11px;line-height:1.35;color:#a8cad5}
+#wired-v0911-style-status{flex:none;white-space:nowrap;font-size:11px;font-weight:900;color:#87f6d7;border-radius:7px;border:1px solid #439d9b;padding:6px 8px;background:#083d3c}
+.wired-v0911-style-options{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.wired-v0911-style-button{display:flex;gap:11px;min-width:0;align-items:center;padding:8px 12px;text-align:left;cursor:pointer;color:#efffff;border:1px solid #367385;border-radius:10px;background:linear-gradient(110deg,#0c293b,#061727);transition:border-color .15s ease,box-shadow .15s ease}
+.wired-v0911-style-button img{width:61px;height:61px;object-fit:contain;flex:none;pointer-events:none;filter:drop-shadow(0 3px 5px #0009)}
+.wired-v0911-style-button span{display:flex;flex-direction:column;gap:4px;min-width:0}
+.wired-v0911-style-button strong{font-size:16px;letter-spacing:1.1px}
+.wired-v0911-style-button small{font-size:10px;line-height:1.35;color:#b4c9db;letter-spacing:0;font-weight:500}
+.wired-v0911-style-button:hover{filter:brightness(1.18);border-color:#6acbcf}
+.wired-v0911-style-button[aria-pressed=true]{border:2px solid #5bf9e8;background:linear-gradient(110deg,#10514e,#0a2734);box-shadow:0 0 0 1px #4bead044,0 0 15px #38ddc838}
+.wired-v0911-style-button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media(max-width:720px){.wired-v0911-style-heading{flex-wrap:wrap}.wired-v0911-style-button{padding:7px;gap:5px}.wired-v0911-style-button img{width:45px;height:53px}.wired-v0911-style-button strong{font-size:13px}.wired-v0911-style-button small{font-size:9px}}
+@media(prefers-reduced-motion:reduce){.wired-v0911-style-button{transition:none}}

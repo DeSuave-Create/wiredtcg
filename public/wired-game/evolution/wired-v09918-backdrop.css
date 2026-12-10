@@ -1,0 +1,33 @@
+/* v0.99.18: one viewport backdrop shared by menu and match. */
+html { --wired-scene: url('assets/ui/style-tile-classic.webp'); }
+html[data-wired-style="classic"] { --wired-scene: url("assets/ui/style-tile-classic.webp"); }
+html[data-wired-style="scifi"] { --wired-scene: url("assets/ui/style-tile-scifi.webp"); }
+html[data-wired-style="tron"] { --wired-scene: url("assets/ui/style-tile-tron.webp"); }
+html[data-wired-style="space"] { --wired-scene: url("assets/ui/style-tile-space.webp"); }
+html[data-wired-style="fantasy"] { --wired-scene: url("assets/ui/style-tile-fantasy.webp"); }
+
+/* Paint the entire viewport, not the menu box. The body and layout wrappers
+   remain transparent so all screens show the same fixed, undistorted image. */
+html[data-wired-page] {
+ background: #06131e var(--wired-scene) center / cover no-repeat fixed !important;
+}
+html[data-wired-page] body,
+html[data-wired-page][data-wired-style] body:has(.shell),
+html[data-wired-page][data-wired-style] body:not(:has(.shell)),
+html[data-wired-page][data-wired-style] body:has(.table-layout) {
+ background: linear-gradient(#030b1344,#030b1366) !important;
+}
+html[data-wired-page="menu"][data-wired-style] body::before { opacity:0 !important; }
+html[data-wired-page="menu"][data-wired-style] body:has(.shell) .shell,
+html[data-wired-page="menu"][data-wired-style] body:has(.shell) :is(.head,.body,.footer) { background:transparent !important; }
+html[data-wired-page="menu"][data-wired-style] body:has(.shell) :is(#wired-v0911-style-choice,#wired-v091-character-selection,#wired-v0985-mode-selection,#wired-menu-names,#wired-v0985-ready) {
+ background:linear-gradient(145deg,#071c289c,#06141eb5) !important;
+}
+html[data-wired-page="ffa"][data-wired-style] .app { background:transparent !important; }
+html[data-wired-page="solo"][data-wired-style] :is(.wrap,.table-layout) { background:transparent !important; }
+html[data-wired-page="solo"][data-wired-style] .panel.battlefield { background:linear-gradient(145deg,#102538b0,#0a1724c9) !important; }
+/* Keep board text and card contrast, while allowing the continuous scene
+   to show through the large playing surfaces. */
+html[data-wired-page="solo"][data-wired-style] .battleboard {background:linear-gradient(145deg,#071c2866,#06141e99) !important;}
+html[data-wired-page="ffa"][data-wired-style] :is(#player-board,.opponents-area) {background:linear-gradient(145deg,#102b35b5,#071723cc) !important;}
+html[data-wired-page="lan"] .shell {background:transparent !important;}

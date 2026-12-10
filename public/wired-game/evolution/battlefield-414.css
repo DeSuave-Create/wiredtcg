@@ -1,0 +1,38 @@
+/* WIRED v0.47 — approved 4:1:4 battlefield and blue Classification docks.
+   Visual-only: preserves board topology, card size calculations, and drop targets. */
+:root{--wired-neutral-fraction:1;--wired-side-fraction:4;--wired-class-blue:#54caff}
+/* Every battlefield uses a fixed 4 / 1 / 4 horizontal split. */
+.battleboard{grid-template-columns:minmax(0,4fr) minmax(0,1fr) minmax(0,4fr)!important;gap:6px!important}
+.battleboard>.network-side,.battleboard>.internet-spine{min-width:0;max-width:100%;}
+/* LAN retains a separate event log; it does not participate in the 9-column battlefield. */
+.boardgrid{grid-template-columns:minmax(0,4fr) minmax(0,1fr) minmax(0,4fr) clamp(190px,17vw,280px)!important;gap:6px!important}
+.boardgrid>.network,.boardgrid>.spine{min-width:0;max-width:100%;}
+/* Neutral visuals scale with their own lane instead of pushing the battlefields wider. */
+.battleboard>.internet-spine,.boardgrid>.spine{overflow:hidden!important;}
+.battleboard .wired-neutral-core,.boardgrid .wired-neutral-core{max-width:100%;width:100%;gap:8px;}
+.battleboard .wired-neutral-core img,.boardgrid .wired-neutral-core img{width:min(72%,83px)!important;max-width:100%!important;height:auto;}
+.battleboard .wired-neutral-ring,.boardgrid .wired-neutral-ring{width:min(115%,115px)!important;}
+.battleboard .wired-neutral-ring.second,.boardgrid .wired-neutral-ring.second{width:min(145%,145px)!important;}
+.battleboard .wired-neutral-label,.boardgrid .wired-neutral-label{font-size:clamp(7px,.58vw,9px);letter-spacing:.07em;overflow-wrap:anywhere;}
+.battleboard .wired-neutral-caption,.boardgrid .wired-neutral-caption{font-size:clamp(7px,.55vw,9px);letter-spacing:.045em;}
+/* Blue-glass Classification docks, inside their ORIGINAL bottom-of-network position. */
+.battleboard .zone-slots{
+ background:linear-gradient(125deg,rgba(8,56,88,.95),rgba(5,29,57,.96) 65%,rgba(13,64,98,.94))!important;
+ border-top:1px solid rgba(81,214,255,.88)!important;
+ box-shadow:inset 0 1px 22px rgba(43,177,244,.18),inset 0 2px 0 rgba(108,233,255,.16),0 -7px 22px rgba(38,164,235,.11)!important;
+ position:relative;z-index:2;
+}
+.battleboard .zone-slots .slot-wrap .slot-title{color:#acf1ff!important;text-shadow:0 0 8px rgba(67,192,244,.35)}
+.battleboard .zone-slots .slot{border-color:rgba(88,197,246,.66)!important;background:linear-gradient(150deg,rgba(22,73,104,.9),rgba(10,39,69,.88))!important;box-shadow:inset 0 0 12px rgba(59,177,244,.13)}
+.battleboard .zone-slots .slot.filled{background:transparent!important;box-shadow:0 0 0 1px rgba(73,185,255,.52),0 0 13px rgba(66,176,248,.22)!important}
+.boardgrid>.network .zones{
+ background:linear-gradient(125deg,rgba(8,56,88,.94),rgba(6,30,57,.96) 62%,rgba(12,59,93,.93))!important;
+ border-top:1px solid rgba(81,214,255,.85)!important;
+ box-shadow:inset 0 1px 20px rgba(44,174,243,.16),0 -6px 19px rgba(41,164,235,.11)!important;
+ position:relative;z-index:2;
+}
+.boardgrid>.network .zones .heading{color:#b3efff!important;text-shadow:0 0 8px rgba(74,191,249,.38)}
+.boardgrid>.network .zones .classcard{border-color:rgba(85,198,248,.67)!important;background:linear-gradient(155deg,rgba(23,76,108,.92),rgba(10,35,64,.92))!important;box-shadow:inset 0 0 13px rgba(58,178,242,.12)}
+.boardgrid>.network .zones .classcard.filled{background:transparent!important;box-shadow:0 0 10px rgba(58,178,242,.19)}
+@media(max-width:1120px){.boardgrid{grid-template-columns:minmax(0,4fr) minmax(0,1fr) minmax(0,4fr)!important;}.boardgrid>.cardpanel{grid-column:1/-1!important;}}
+@media(max-width:700px){.battleboard,.boardgrid{gap:3px!important}.battleboard .wired-neutral-core img,.boardgrid .wired-neutral-core img{width:min(85%,65px)!important}.battleboard .wired-neutral-label,.boardgrid .wired-neutral-label{font-size:7px;letter-spacing:0}}

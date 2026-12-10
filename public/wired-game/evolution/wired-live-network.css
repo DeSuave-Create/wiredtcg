@@ -1,0 +1,8 @@
+/* HF26: clarify live vs interrupted connections using the existing staged SVG.
+   No extra geometry or effects can appear before the physical card lands. */
+.battle-svg .connection:not(.dead),.network-svg .netlink:not(.offline),html[data-wired-page=lan] .netlink:not(.offline){stroke-dasharray:7 5;stroke-linecap:round;animation:wired-live-flow 2.8s linear infinite;}
+.battle-svg .connection.dead,.netlink.offline{stroke-dasharray:3 7;opacity:.58;animation:none!important;filter:none!important;}
+@keyframes wired-live-flow{to{stroke-dashoffset:-24}}
+.wired-pre-impact .connection,.wired-pre-impact .netlink,.wired-impact-pending .connection,.wired-impact-pending .netlink{animation:none!important;}
+@media(prefers-reduced-motion:reduce){.battle-svg .connection,.netlink{animation:none!important}}
+html[data-wired-motion=reduced] .battle-svg .connection,html[data-wired-motion=reduced] .netlink{animation:none!important}

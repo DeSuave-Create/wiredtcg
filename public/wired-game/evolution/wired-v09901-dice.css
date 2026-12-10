@@ -1,0 +1,152 @@
+/* WIRED TCG v0.99.01 — dice visual identity only. Game rolls and scoring unchanged.
+ * Styles are bound to the same data-style value as the player's chosen game style.
+ * The nine pip elements always show the real six-sided die result. */
+#wired-v0984-roll[data-style] {
+ --dice-border:#7ee8fa;--dice-highlight:#e9ffff;--dice-pip:#efffff;
+ --dice-shadow:rgba(43,223,255,.55);--dice-seat:#123147;
+}
+#wired-v0984-roll[data-style] .wired-roll-seat{
+ transition:border-color .18s ease,box-shadow .18s ease;
+}
+#wired-v0984-roll[data-style] .wired-roll-die{
+ position:relative!important;isolation:isolate;
+ display:grid;place-items:center;
+ border:2px solid var(--dice-border)!important;
+ box-shadow:0 7px 15px #000b,0 0 19px var(--dice-shadow),inset 0 0 11px #ffffff2c!important;
+}
+#wired-v0984-roll[data-style] .wired-roll-pips{position:relative;z-index:2}
+#wired-v0984-roll[data-style] .wired-roll-pips i{
+ background:var(--dice-pip)!important;
+ box-shadow:0 0 7px var(--dice-shadow)!important;
+}
+#wired-v0984-roll[data-style] .wired-roll-seat.is-winner{
+ border-color:#ffdb70!important;
+ box-shadow:0 0 0 1px #ffdd7673,0 0 22px #f9d56780,inset 0 0 15px #f9d56727!important;
+}
+/* CLASSIC · polished ivory dice with stamped original WIRED green pips. */
+#wired-v0984-roll[data-style="classic"]{--dice-border:#fbf8df;--dice-pip:#438b47;--dice-shadow:rgba(116,196,72,.5)}
+#wired-v0984-roll[data-style="classic"] .wired-roll-die{
+ border-radius:15px!important;
+ background:linear-gradient(140deg,#ffffff 0%,#f0f0d9 35%,#bac5a0 75%,#8b987c 100%)!important;
+ box-shadow:5px 8px 0 #23382b,7px 12px 17px #0009,inset 2px 2px 7px #fff!important;
+}
+#wired-v0984-roll[data-style="classic"] .wired-roll-seat{background:linear-gradient(160deg,#123c32,#071f28)!important;border-color:#548652!important}
+/* SCI-FI · brushed silver alloy, electric cyan emission and beveled sides. */
+#wired-v0984-roll[data-style="scifi"]{--dice-border:#a2f6ff;--dice-pip:#e4ffff;--dice-shadow:rgba(37,217,255,.75)}
+#wired-v0984-roll[data-style="scifi"] .wired-roll-shell{
+ background:linear-gradient(145deg,#142e40,#061524 75%,#0c2435)!important;
+ border-color:#5fdcff!important;box-shadow:0 0 32px #1bcdfc52,0 16px 50px #000e,inset 0 0 38px #5cbcff15!important;
+}
+#wired-v0984-roll[data-style="scifi"] .wired-roll-die{
+ border-radius:10px!important;
+ background:linear-gradient(142deg,#f5fdff 0%,#aecbd8 10%,#3f8198 18%,#114769 57%,#0b2539 84%,#709bb5 100%)!important;
+ box-shadow:5px 6px 0 #24465c,8px 10px 17px #000c,0 0 17px #34dfff72,inset 2px 2px 6px #fff7!important;
+}
+#wired-v0984-roll[data-style="scifi"] .wired-roll-seat{
+ background:linear-gradient(160deg,#173b52,#091d31)!important;border-color:#5bb5cf!important;
+}
+/* TRON · hard-edged black digital die with uninterrupted luminous cyan circuitry. */
+#wired-v0984-roll[data-style="tron"]{--dice-border:#55f9ff;--dice-pip:#c8ffff;--dice-shadow:rgba(23,246,255,.86)}
+#wired-v0984-roll[data-style="tron"] .wired-roll-die{
+ border-radius:3px!important;
+ background:
+  linear-gradient(90deg,transparent 0 87%,#69ffff1a 88% 89%,transparent 90%),
+  linear-gradient(0deg,transparent 0 87%,#69ffff1a 88% 89%,transparent 90%),
+  linear-gradient(135deg,#04647c 0%,#001521 24%,#00101b 76%,#06435a)!important;
+ box-shadow:0 0 0 2px #001a25,0 0 21px #43ffffad,inset 0 0 15px #28eaff39!important;
+}
+#wired-v0984-roll[data-style="tron"] .wired-roll-seat{
+ border-radius:3px!important;border-color:#19d4ea!important;
+ background:linear-gradient(180deg,#031b2b,#010c16)!important;
+}
+#wired-v0984-roll[data-style="tron"] .wired-roll-value,
+#wired-v0984-roll[data-style="tron"] h2{color:#d1ffff!important;text-shadow:0 0 12px #39faff9c!important}
+/* SPACE OPERA · starship-grade titanium dice with sapphire faces and gold framing. */
+#wired-v0984-roll[data-style="space"]{--dice-border:#ffe1a1;--dice-pip:#dffcff;--dice-shadow:rgba(65,203,255,.82)}
+#wired-v0984-roll[data-style="space"] .wired-roll-die{
+ border-radius:12px!important;
+ background:linear-gradient(137deg,#ffe9b4 0%,#8b9aa8 8%,#236598 20%,#0c294b 67%,#132844 85%,#e4af61 100%)!important;
+ box-shadow:4px 7px 0 #29354b,7px 12px 19px #000c,0 0 22px #4bcafa7a,inset 1px 1px 8px #fff9!important;
+}
+#wired-v0984-roll[data-style="space"] .wired-roll-arena-ring{border-color:#e5b870!important;box-shadow:0 0 17px #ffd37e80,inset 0 0 16px #53c7ff60!important}
+#wired-v0984-roll[data-style="space"] .wired-roll-seat{
+ border-color:#cda46e!important;
+ background:linear-gradient(160deg,#1b314c,#0b1427)!important;
+}
+/* FANTASY · obsidian gemstone die, antique gold edging and purple rune light. */
+#wired-v0984-roll[data-style="fantasy"]{--dice-border:#efcb81;--dice-pip:#ffe9ab;--dice-shadow:rgba(205,120,255,.75)}
+#wired-v0984-roll[data-style="fantasy"] .wired-roll-shell{
+ border:2px solid #d8ad6d!important;
+ background:
+  radial-gradient(ellipse at 50% 20%,#8b45952b,transparent 55%),
+  linear-gradient(145deg,#291b31,#150f21 70%,#21172a)!important;
+ box-shadow:0 0 30px #c891e84f,0 20px 60px #000e,inset 0 0 32px #bda06d29!important;
+}
+#wired-v0984-roll[data-style="fantasy"] .wired-roll-kicker,
+#wired-v0984-roll[data-style="fantasy"] h2{color:#fbe5b6!important;text-shadow:0 0 9px #e9ba70a8!important}
+#wired-v0984-roll[data-style="fantasy"] .wired-roll-seat{
+ background:linear-gradient(150deg,#33233d,#16101f)!important;
+ border-color:#c29664!important;
+ box-shadow:inset 0 0 12px #a05fe535!important;
+}
+#wired-v0984-roll[data-style="fantasy"] .wired-roll-die{
+ border-radius:11px!important;
+ background:
+  radial-gradient(circle at 28% 24%,#9e6cbb44,transparent 45%),
+  linear-gradient(145deg,#977141 0%,#372943 12%,#1f1736 51%,#130f28 82%,#ba9458 100%)!important;
+ box-shadow:5px 7px 0 #3c293e,8px 12px 20px #000d,0 0 17px #d09cff85,inset 0 0 9px #d2a45c62!important;
+}
+#wired-v0984-roll[data-style="fantasy"] .wired-roll-die::before{
+ content:"";position:absolute;inset:6px;border:1px solid #e3bf7977;
+ border-radius:6px;box-shadow:inset 0 0 11px #8c5ac55a;pointer-events:none;
+}
+#wired-v0984-roll[data-style="fantasy"] .wired-roll-arena-ring{
+ border-color:#d5a66c!important;
+ box-shadow:0 0 22px #cb85e687,inset 0 0 17px #eecc7d53!important;
+}
+#wired-v0984-roll[data-style="fantasy"] .wired-roll-primary{
+ background:linear-gradient(130deg,#8a55ac,#402e68)!important;
+ border:1px solid #e9c88b!important;color:#fff0d9!important;
+ box-shadow:0 0 17px #b079e677!important;
+}
+/* Keep decorative arena elements beneath results and preserve six-player visibility. */
+#wired-v0984-roll[data-style="fantasy"] .wired-roll-arena{
+ position:relative;margin:11px auto 6px;height:108px;width:min(335px,100%);
+ display:flex;justify-content:center;align-items:center;isolation:isolate;
+}
+#wired-v0984-roll[data-style="fantasy"] .wired-roll-arena-ring{
+ position:absolute;inset:17px 0 auto;height:66px;border:2px solid #d7ab66;border-radius:50%;
+ transform:perspective(460px) rotateX(62deg);z-index:0;
+ background:radial-gradient(ellipse,#a460cd3b,transparent 68%);
+}
+#wired-v0984-roll[data-style="fantasy"] .wired-roll-hero-dice{
+ display:flex;gap:20px;align-items:center;justify-content:center;z-index:1;
+ transform:translateY(-8px);
+}
+#wired-v0984-roll[data-style="fantasy"] .wired-roll-arena .wired-roll-die{width:76px;height:76px}
+#wired-v0984-roll[data-style="fantasy"] .wired-roll-arena-label{
+ position:absolute;bottom:0;left:0;right:0;color:#f7d59c;
+ font-size:10px;font-weight:900;letter-spacing:1.5px;
+}
+@media(max-height:820px){
+ #wired-v0984-roll[data-style="fantasy"] .wired-roll-arena{height:85px;margin:6px auto}
+ #wired-v0984-roll[data-style="fantasy"] .wired-roll-arena .wired-roll-die{width:60px;height:60px}
+ #wired-v0984-roll[data-style="fantasy"] .wired-roll-arena-ring{height:48px;inset:10px 0 auto}
+}
+@media(prefers-reduced-motion:reduce){#wired-v0984-roll .wired-roll-seat{transition:none!important}}
+/* Pre-roll faces communicate each aesthetic without showing a false roll result. */
+#wired-v0984-roll[data-style="classic"] .wired-roll-die.is-unrolled::after,
+#wired-v0984-roll[data-style="scifi"] .wired-roll-die.is-unrolled::after,
+#wired-v0984-roll[data-style="fantasy"] .wired-roll-die.is-unrolled::after{
+ position:absolute;inset:0;display:grid;place-items:center;
+ z-index:3;pointer-events:none;font-weight:900;font-size:23px;
+}
+#wired-v0984-roll[data-style="classic"] .wired-roll-die.is-unrolled::after{
+ content:'✦';color:#438b47;text-shadow:0 0 7px #70BD468a;
+}
+#wired-v0984-roll[data-style="scifi"] .wired-roll-die.is-unrolled::after{
+ content:'◇';color:#d6fdff;text-shadow:0 0 13px #33d9ffb8;
+}
+#wired-v0984-roll[data-style="fantasy"] .wired-roll-die.is-unrolled::after{
+ content:'✧';color:#ffdda1;text-shadow:0 0 12px #da99ffb8;
+}

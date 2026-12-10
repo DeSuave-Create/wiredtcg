@@ -1,0 +1,24 @@
+/* v0.99.32: compact centered pairs; no decorative duplicate dice. */
+#wired-v0984-roll {width:min(96vw,1050px)!important;max-height:96dvh!important;margin:auto!important;padding:0!important;overflow:auto!important;}
+#wired-v0984-roll .wired-roll-shell {padding:clamp(7px,1.4vh,15px) clamp(8px,2vw,22px)!important;}
+#wired-v0984-roll h2 {font-size:clamp(17px,3.5vh,30px)!important;margin:3px 0!important;line-height:1.1!important;}
+#wired-v0984-roll .wired-roll-sub {margin:0 0 6px!important;font-size:clamp(10px,1.7vh,13px)!important;}
+#wired-v0984-roll .wired-roll-players {gap:clamp(4px,1vh,10px)!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;}
+#wired-v0984-roll .wired-roll-players[data-size="2"] {grid-template-columns:repeat(2,minmax(0,1fr))!important;}
+#wired-v0984-roll .wired-roll-players[data-size="4"] {grid-template-columns:repeat(2,minmax(0,1fr))!important;}
+#wired-v0984-roll .wired-roll-seat {padding:clamp(3px,.8vh,8px)!important;min-width:0!important;gap:2px!important;}
+#wired-v0984-roll .wired-roll-name {height:auto!important;min-height:24px!important;line-height:1.1!important;}
+#wired-v0984-roll .wired-roll-name span {font-size:clamp(10px,1.7vh,13px)!important;white-space:normal!important;overflow-wrap:anywhere;}
+#wired-v0984-roll .wired-roll-character {height:clamp(30px,12vh,100px)!important;width:90%!important;max-width:90%!important;margin:0 auto 3px!important;object-fit:contain!important;}
+#wired-v0984-roll .wired-roll-pair {display:flex!important;justify-content:center!important;align-items:center!important;gap:clamp(6px,1.4vw,15px)!important;width:100%;margin:3px auto;}
+#wired-v0984-roll[data-style] .wired-roll-pair .wired-roll-die {width:clamp(25px,min(8.5vh,10vw),65px)!important;height:clamp(25px,min(8.5vh,10vw),65px)!important;box-sizing:border-box!important;}
+#wired-v0984-roll .wired-roll-pair .wired-roll-pips {width:68%!important;height:68%!important;gap:1px!important;}
+#wired-v0984-roll .wired-roll-pair .wired-roll-pips i {width:65%!important;height:auto!important;aspect-ratio:1;}
+#wired-v0984-roll .wired-roll-value {font-size:clamp(16px,3vh,25px)!important;margin:2px 0!important;}
+#wired-v0984-roll .wired-roll-caption {min-height:0!important;margin:1px 0!important;line-height:1.1!important;}
+#wired-v0984-roll .wired-roll-status {margin:6px 0!important;font-size:clamp(10px,1.8vh,14px)!important;}
+#wired-v0984-roll button {padding:clamp(5px,1vh,10px) 16px!important;font-size:clamp(10px,1.8vh,13px)!important;}
+#wired-v0984-roll .wired-roll-note {margin-top:4px!important;}
+#wired-v0984-roll .wired-roll-arena {display:none!important;}
+#wired-v0984-roll.wired-roll-rolling .is-out .wired-roll-die {animation:none!important;}
+#wired-v0984-roll[data-style="astral"] .wired-roll-die.is-unrolled::after {content:'✧';position:absolute;inset:0;display:grid;place-items:center;color:#285e65;font-size:20px;pointer-events:none;}

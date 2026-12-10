@@ -8,3 +8,9 @@
 - [ ] Upload the Windows installer to private storage, replacing the ZIP download. Blocked: the 137,677,312-byte installer exceeds the project-wide Supabase Storage limit; the owner must raise it to at least 150 MB in Supabase Settings → Storage.
 - [ ] Update the protected page and download service for the installer. Blocked by the installer upload; retain the functional ZIP download until the installer is available.
 - [ ] Test password protection and installer downloads on desktop and mobile. Blocked by the installer upload.
+# WIRED v0.5.0c browser game
+- [x] Add the game files unchanged under /wired-game/.
+- [x] Test Classic Solo (cards, end turn, AI turn).
+- [x] Test Classic FFA.
+- [x] Test Evolution profile creation, board play, embedded battles, save and resume.
+- [x] Make the site's Simulation link open the new game full-window.

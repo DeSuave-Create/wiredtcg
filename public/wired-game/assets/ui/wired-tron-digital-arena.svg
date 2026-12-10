@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+<defs><radialGradient id="h" cx=".5" cy=".52"><stop stop-color="#10465a"/><stop offset=".52" stop-color="#031f30"/><stop offset="1" stop-color="#01070b"/></radialGradient>
+<linearGradient id="gl" x1="0" x2="1"><stop stop-color="#0fffc8"/><stop offset=".55" stop-color="#23e0ff"/><stop offset="1" stop-color="#1ca5ed"/></linearGradient>
+<filter id="glow"><feGaussianBlur stdDeviation="7"/></filter></defs>
+<rect width="1600" height="900" fill="url(#h)"/>
+<path d="M0 465 H1600" stroke="#39f4ff" stroke-width="5" opacity=".6"/>
+<g stroke="#22dafa" stroke-opacity=".27" stroke-width="2"><path d="M800 470 L0 900"/><path d="M800 470 L80 900"/><path d="M800 470 L160 900"/><path d="M800 470 L240 900"/><path d="M800 470 L320 900"/><path d="M800 470 L400 900"/><path d="M800 470 L480 900"/><path d="M800 470 L560 900"/><path d="M800 470 L640 900"/><path d="M800 470 L720 900"/><path d="M800 470 L800 900"/><path d="M800 470 L880 900"/><path d="M800 470 L960 900"/><path d="M800 470 L1040 900"/><path d="M800 470 L1120 900"/><path d="M800 470 L1200 900"/><path d="M800 470 L1280 900"/><path d="M800 470 L1360 900"/><path d="M800 470 L1440 900"/><path d="M800 470 L1520 900"/><path d="M800 470 L1600 900"/><path d="M0 510 H1600"/><path d="M0 550 H1600"/><path d="M0 597 H1600"/><path d="M0 650 H1600"/><path d="M0 720 H1600"/><path d="M0 820 H1600"/></g>
+<g transform="translate(800 338)" fill="none" stroke="url(#gl)" opacity=".8">
+ <ellipse rx="260" ry="115" stroke-width="5"/><ellipse rx="207" ry="87" stroke-width="3"/>
+ <ellipse rx="143" ry="53" stroke-width="2"/><path d="M-265 0 H265 M0 -120 V120" stroke-width="4"/></g>
+<g transform="translate(800 338)" fill="none" stroke="#34ebff" opacity=".32" filter="url(#glow)"><ellipse rx="260" ry="115" stroke-width="12"/></g>
+<path d="M0 0 L210 0 L440 270 L406 293 L173 58 L0 58Z" fill="#081e2b" stroke="#29eafc" stroke-width="4"/>
+<path d="M1600 0 L1390 0 L1160 270 L1194 293 L1427 58 L1600 58Z" fill="#081e2b" stroke="#29eafc" stroke-width="4"/>
+<path d="M0 0 H1600" stroke="#44ebff" stroke-width="7"/>
+<path d="M0 900 H1600" stroke="#18e7ff" stroke-width="7"/>
+<g stroke="#40ffe7" stroke-width="3" opacity=".6"><path d="M90 270 h210 l80 60"/><path d="M1510 270 h-210 l-80 60"/><path d="M90 710 h200 l50 -40"/><path d="M1510 710 h-200 l-50 -40"/></g>
+</svg>

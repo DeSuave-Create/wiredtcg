@@ -1,0 +1,9 @@
+/* Shared event-driven spellcaster presentation. No combat calculations here. */
+(function(root){'use strict';const A=typeof module==='object'?require('./guardian-animation'):root.GuardianAnimation;
+const names={architect:'Malware Architect',overlord:'Corrupted Overlord'};
+const durations={spell:760,burst:1100,phase:620,hit:340,fall:1100,cast:280};
+function action(e){if(e.type==='boss-phase')return 'phase';if(e.type==='damage'&&e.target==='leader')return ['memory-leak','chaos-burst'].includes(e.bossAction)?'burst':'spell';if(e.type==='damage'&&e.target==='enemy')return 'hit';if(e.type==='cast')return 'cast';return null;}
+function markup(kind){if(!names[kind])throw Error('Unknown rig');return `<div class="mage-rig ${kind}-rig" data-pose="idle" role="img" aria-label="Animated ${names[kind]}"><div class="mage-ground"></div><div class="mage-puppet"><div class="mage-figure">${['body','arm','orb'].map(p=>`<img class="mage-part mage-${p}" src="atmospheric/${kind}-rig/${p}.webp" alt="">`).join('')}<i class="mage-glow"></i></div></div><i class="mage-projectile"></i><i class="mage-wave"></i></div>`;}
+function timing(pose,speed=1,reduced=false){const total=reduced?120:Math.round((durations[pose]||350)/([1,2,4].includes(speed)?speed:1));return {total,impact:Math.round(total*(['spell','burst'].includes(pose)?.65:.32))};}
+async function play(rig,pose,{speed=1,reduced=false,onImpact=()=>{},wait=ms=>new Promise(r=>setTimeout(r,ms))}={}){const {total,impact}=timing(pose,speed,reduced);if(rig){rig.dataset.pose='idle';void rig.offsetWidth;rig.style.setProperty('--pose-ms',`${total}ms`);rig.dataset.pose=pose;rig.dataset.reduced=String(reduced);}await wait(impact);onImpact();await wait(total-impact);if(rig&&pose!=='fall')rig.dataset.pose='idle';}
+const api={names,durations,action,markup,timing,play,apply:A.apply};if(typeof module==='object')module.exports=api;else root.BossAnimation=api;})(globalThis);

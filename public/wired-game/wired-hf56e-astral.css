@@ -1,0 +1,54 @@
+/* Hotfix 56e: Astral-only internal celestial energy. Background painting only; existing cards and controls stay live. */
+html[data-wired-page][data-wired-style="astral"]:is(html,#hf56e0):is(html,#hf56e1):is(html,#hf56e2):is(html,#hf56e3):is(html,#hf56e4):is(html,#hf56e5):is(html,#hf56e6):is(html,#hf56e7):is(html,#hf56e8):is(html,#hf56e9){
+ --hf56e-battlefield:url("assets/ui/materials/hf56e-battlefield.webp");
+ --hf56e-classification:url("assets/ui/materials/hf56e-classification.webp");
+ --hf56e-hand:url("assets/ui/materials/hf56e-hand.webp");
+ --hf56e-compact:url("assets/ui/materials/hf56e-compact.webp");
+ --hf56e-spine:url("assets/ui/materials/hf56e-spine.webp");
+ --hf56e-edge:inset 0 0 0 1px #f1fdffed,inset 0 0 0 3px #94e1ff9e,inset 0 0 0 5px #16395499,inset 0 0 24px #35baff55,0 0 6px #35baff80;
+}
+html[data-wired-page][data-wired-style="astral"]:is(html,#hf56e0):is(html,#hf56e1):is(html,#hf56e2):is(html,#hf56e3):is(html,#hf56e4):is(html,#hf56e5):is(html,#hf56e6):is(html,#hf56e7):is(html,#hf56e8):is(html,#hf56e9) :is(.battle-zone,.gallery-feature-network,.network-body,.inspect-network,.network){
+ background-image:var(--hf56d-corners),var(--hf56d-light-top),var(--hf56d-light-bottom),url("assets/ui/materials/hf56d-engraved-dial.svg"),var(--hf56e-battlefield)!important;
+ background-position:left top,right top,left bottom,right bottom,center top,center bottom,center,center!important;
+ background-size:clamp(52px,8vw,144px),clamp(52px,8vw,144px),clamp(52px,8vw,144px),clamp(52px,8vw,144px),100% clamp(18px,4vh,45px),100% clamp(18px,4vh,45px),contain,cover!important;
+ background-repeat:no-repeat!important;
+ box-shadow:var(--hf56e-edge)!important;
+}
+html[data-wired-page][data-wired-style="astral"]:is(html,#hf56e0):is(html,#hf56e1):is(html,#hf56e2):is(html,#hf56e3):is(html,#hf56e4):is(html,#hf56e5):is(html,#hf56e6):is(html,#hf56e7):is(html,#hf56e8):is(html,#hf56e9) :is(.class-dock,.gallery-feature-bottom,.classpanel,.slot-wrap){
+ background-image:var(--hf56d-corners),var(--hf56d-light-top),var(--hf56d-light-bottom),url("assets/ui/materials/hf56b-finial.svg"),var(--hf56e-classification)!important;
+ background-position:left top,right top,left bottom,right bottom,center top,center bottom,center bottom,center!important;
+ background-size:clamp(18px,3.6vw,65px),clamp(18px,3.6vw,65px),clamp(18px,3.6vw,65px),clamp(18px,3.6vw,65px),100% clamp(10px,2vh,24px),100% clamp(10px,2vh,24px),min(68%,210px) clamp(10px,2vh,25px),cover!important;
+ background-repeat:no-repeat!important;
+ box-shadow:var(--hf56e-edge)!important;
+}
+html[data-wired-page][data-wired-style="astral"]:is(html,#hf56e0):is(html,#hf56e1):is(html,#hf56e2):is(html,#hf56e3):is(html,#hf56e4):is(html,#hf56e5):is(html,#hf56e6):is(html,#hf56e7):is(html,#hf56e8):is(html,#hf56e9) :is(.hand-content,.hand-row,.lan-hand-row){
+ background-image:var(--hf56d-corners),var(--hf56d-light-top),var(--hf56d-light-bottom),var(--hf56e-hand)!important;
+ background-position:left top,right top,left bottom,right bottom,center top,center bottom,center!important;
+ background-size:clamp(19px,3vw,58px),clamp(19px,3vw,58px),clamp(19px,3vw,58px),clamp(19px,3vw,58px),100% clamp(10px,2vh,23px),100% clamp(10px,2vh,23px),cover!important;
+ background-repeat:no-repeat!important;
+ box-shadow:var(--hf56e-edge)!important;
+}
+html[data-wired-page][data-wired-style="astral"]:is(html,#hf56e0):is(html,#hf56e1):is(html,#hf56e2):is(html,#hf56e3):is(html,#hf56e4):is(html,#hf56e5):is(html,#hf56e6):is(html,#hf56e7):is(html,#hf56e8):is(html,#hf56e9) :is(.gallery-summary,.gallery-thumbnail,.ffa-hand-discard,.discard,.hf49-deck,.ffa-deck-remaining,#ffa-deck-remaining){
+ background-image:var(--hf56d-corners),var(--hf56d-light-top),var(--hf56d-light-bottom),linear-gradient(100deg,#071c3535,#071c350a),var(--hf56e-compact)!important;
+ background-position:left top,right top,left bottom,right bottom,center top,center bottom,center,center!important;
+ background-size:clamp(12px,2vw,33px),clamp(12px,2vw,33px),clamp(12px,2vw,33px),clamp(12px,2vw,33px),100% clamp(8px,1.5vh,18px),100% clamp(8px,1.5vh,18px),cover,cover!important;
+ background-repeat:no-repeat!important;
+ box-shadow:var(--hf56e-edge)!important;
+}
+html[data-wired-page][data-wired-style="astral"]:is(html,#hf56e0):is(html,#hf56e1):is(html,#hf56e2):is(html,#hf56e3):is(html,#hf56e4):is(html,#hf56e5):is(html,#hf56e6):is(html,#hf56e7):is(html,#hf56e8):is(html,#hf56e9) :is(.hf49-live-score,#wired-activity-panel,.hf49-info>.sidebar,.hf49-info>.cardpanel){
+ background-image:var(--hf56d-corners),var(--hf56d-light-top),var(--hf56d-light-bottom),linear-gradient(90deg,#03102480,#04152980 72%,#03102420),var(--hf56e-spine)!important;
+ background-position:left top,right top,left bottom,right bottom,center top,center bottom,center,center!important;
+ background-size:clamp(12px,2vw,36px),clamp(12px,2vw,36px),clamp(12px,2vw,36px),clamp(12px,2vw,36px),100% clamp(8px,1.5vh,18px),100% clamp(8px,1.5vh,18px),cover,cover!important;
+ background-repeat:no-repeat!important;
+ box-shadow:var(--hf56e-edge)!important;
+}
+html[data-wired-page][data-wired-style="astral"]:is(html,#hf56e0):is(html,#hf56e1):is(html,#hf56e2):is(html,#hf56e3):is(html,#hf56e4):is(html,#hf56e5):is(html,#hf56e6):is(html,#hf56e7):is(html,#hf56e8):is(html,#hf56e9) :is(#opponents-area,.opponents-area,.neutral,.hf49-info,.gallery-featured,#player-board,.handbar,.network-side,#myBoard,#enemyBoard){
+ background-image:var(--hf56d-corners),var(--hf56d-light-top),var(--hf56d-light-bottom),url("assets/ui/materials/hf56b-finial.svg"),linear-gradient(90deg,#06172b20,#06172b55),var(--hf56e-spine)!important;
+ background-position:left top,right top,left bottom,right bottom,center top,center bottom,center bottom,center,center!important;
+ background-size:clamp(20px,3vw,55px),clamp(20px,3vw,55px),clamp(20px,3vw,55px),clamp(20px,3vw,55px),100% clamp(10px,2vh,23px),100% clamp(10px,2vh,23px),min(68%,210px) clamp(10px,2vh,25px),cover,cover!important;
+ background-repeat:no-repeat!important;
+ box-shadow:var(--hf56e-edge)!important;
+}
+html[data-wired-page][data-wired-style="astral"]:is(html,#hf56e0):is(html,#hf56e1):is(html,#hf56e2):is(html,#hf56e3):is(html,#hf56e4):is(html,#hf56e5):is(html,#hf56e6):is(html,#hf56e7):is(html,#hf56e8):is(html,#hf56e9) :is(.uplink,.hf49-internet,.internet-spine,.spine){background-image:url("assets/ui/materials/hf56b-aura.svg"),var(--hf56e-spine)!important;background-size:contain,cover!important;background-position:center!important;background-repeat:no-repeat!important;}
+html[data-wired-page][data-wired-style="astral"]:is(html,#hf56e0):is(html,#hf56e1):is(html,#hf56e2):is(html,#hf56e3):is(html,#hf56e4):is(html,#hf56e5):is(html,#hf56e6):is(html,#hf56e7):is(html,#hf56e8):is(html,#hf56e9) :is(.top,.topbar,body>header,.head){background-image:url("assets/ui/materials/hf56b-toolbar.svg"),linear-gradient(90deg,#04172970,#05162920 50%,#06182b70),var(--hf56e-hand)!important;background-size:clamp(200px,42vw,850px) 100%,cover,cover!important;background-position:center bottom,center,center!important;background-repeat:no-repeat!important;box-shadow:inset 0 -1px 0 #e9fcff,0 2px 12px #35baff99!important;}
+html[data-wired-page][data-wired-style="astral"]:is(html,#hf56e0):is(html,#hf56e1):is(html,#hf56e2):is(html,#hf56e3):is(html,#hf56e4):is(html,#hf56e5):is(html,#hf56e6):is(html,#hf56e7):is(html,#hf56e8):is(html,#hf56e9) :is(.class-dock .ffa-class-section,.gallery-feature-bottom .gallery-class-section,.gallery-feature-network .battle-svg,.battle-zone .battle-svg,.hand-content #handcards){background-color:transparent!important;}

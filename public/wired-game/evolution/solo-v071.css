@@ -1,0 +1,26 @@
+/* WIRED v0.71 - presentation-only Solo. Game functions remain unchanged. */
+:root{--bg:#021625;--panel:#07364c;--panel2:#0c4360;--line:#3de5fb;--txt:#f0ffff;--muted:#afd9e9;--green:#29f1bd;--red:#ff4968;--blue:#40baff}
+body{background:radial-gradient(ellipse at 30% 25%,#0c5f744c,transparent 65%),#021321!important}
+header{background:linear-gradient(110deg,#062b47,#063e58 48%,#051a30)!important;box-shadow:inset 0 -1px #4fffff77,0 5px 23px #11bcee4d!important}
+/* Equal-size, modern Solo header controls; preserve all click handlers. */
+header>div:last-child{display:flex!important;align-items:center!important;gap:8px!important;flex-wrap:nowrap!important}
+header>div:last-child>button,header>div:last-child>.solo-header-menu{box-sizing:border-box!important;min-height:35px!important;height:35px!important;min-width:116px!important;padding:6px 10px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;white-space:nowrap!important;border:1px solid #46ccee!important;border-radius:10px!important;background:linear-gradient(125deg,#0b5277,#09334e)!important;color:#eafdff!important;font-size:11px!important;font-weight:800!important;line-height:1.1!important;letter-spacing:.01em!important;text-decoration:none!important;box-shadow:inset 0 1px 0 #d3ffff21,0 0 10px #18bafc31!important}
+header>div:last-child>button:hover,header>div:last-child>.solo-header-menu:hover{border-color:#b6ffff!important;background:linear-gradient(120deg,#116a8d,#0b4569)!important;box-shadow:0 0 18px #38ebff66!important}
+/* Remove unused More Actions UI, but retain its DOM and existing functions. */
+#advanced-actions{display:none!important}
+/* Match the brighter v0.69 FFA treatment without rearranging Solo cards. */
+.score{background:linear-gradient(120deg,#074b4acf,#062e42)!important;border-color:#29d9c1!important;box-shadow:0 0 13px #10dab74d,inset 0 0 18px #08eec522!important}
+.score:nth-of-type(3),.score.enemy{background:linear-gradient(120deg,#541a2bef,#2a1025)!important;border-color:#ff5168!important;box-shadow:0 0 13px #fa365b4d,inset 0 0 18px #ff45642b!important}
+.centerhead{background:linear-gradient(145deg,#0b5576,#073049)!important;border-color:#4cdbff!important;box-shadow:0 0 16px #1ecfff45!important}
+.panel,.sidebar .panel{background:linear-gradient(148deg,#0b3853,#061e35)!important;border-color:#2cbfe6!important;box-shadow:inset 0 0 18px #2ebde922!important}
+.network-side.yours{background:radial-gradient(ellipse at 50% 45%,#09665369,transparent 78%),#062a30!important;border:1.5px solid #29e5ba!important;box-shadow:inset 0 0 28px #05ffbc22,0 0 19px #08e2b644!important}
+.network-side.rival{background:radial-gradient(ellipse at 50% 45%,#7d153351,transparent 80%),#22131f!important;border:1.5px solid #ff4a67!important;box-shadow:inset 0 0 27px #ff2f5424,0 0 19px #ff3a6152!important}
+.network-heading{background:linear-gradient(90deg,#0c62517d,#0b3545b3)!important;color:#b2ffe8!important;border-bottom-color:#20edbe!important}
+.network-side.rival .network-heading{background:linear-gradient(90deg,#78233d8a,#381724b5)!important;color:#ffb7c6!important;border-bottom-color:#ff6c85!important}
+.internet-spine{box-shadow:inset 0 0 22px #2bddff3c,0 0 14px #17c5ef39!important;border-color:#30c8fb!important}
+.handbar{background:linear-gradient(115deg,#0a4865,#05243f)!important;border-color:#3cddff!important;box-shadow:inset 0 0 30px #0ecffb24,0 0 18px #18ccf750!important}
+.handbar .panehead b{color:#d4ffff!important;text-shadow:0 0 9px #54eeff80}
+button.primary:not(:disabled){background:linear-gradient(115deg,#098572,#00c69f)!important;border-color:#89ffdf!important;box-shadow:0 0 14px #00efb36a!important}
+@media(max-width:1100px){header>div:last-child>button,header>div:last-child>.solo-header-menu{min-width:92px!important;font-size:10px!important}}
+@media(max-width:800px){header>div:last-child{flex-wrap:wrap!important}header>div:last-child>button,header>div:last-child>.solo-header-menu{height:32px!important;min-height:32px!important;min-width:85px!important}}
+@media(prefers-reduced-motion:reduce){header button{transition:none!important}}

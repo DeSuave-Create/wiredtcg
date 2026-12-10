@@ -1,0 +1,35 @@
+/* HF56q: cosmetic only, preserve original launcher geometry. */
+html[data-wired-page="menu"][data-wired-style="astral"]:is(html,#hf56q0):is(html,#hf56q1):is(html,#hf56q2):is(html,#hf56q3):is(html,#hf56q4):is(html,#hf56q5):is(html,#hf56q6):is(html,#hf56q7):is(html,#hf56q8):is(html,#hf56q9):is(html,#hf56q10):is(html,#hf56q11):is(html,#hf56q12):is(html,#hf56q13) .shell>.head{
+background-image:url("assets/ui/materials/hf56r-menu-header.webp")!important; background-size:100% 100%!important; background-position:center!important; background-repeat:no-repeat!important; border-color:#b0c8dc!important; box-shadow:0 3px 15px #0008!important;
+}
+html[data-wired-page="menu"][data-wired-style="astral"]:is(html,#hf56q0):is(html,#hf56q1):is(html,#hf56q2):is(html,#hf56q3):is(html,#hf56q4):is(html,#hf56q5):is(html,#hf56q6):is(html,#hf56q7):is(html,#hf56q8):is(html,#hf56q9):is(html,#hf56q10):is(html,#hf56q11):is(html,#hf56q12):is(html,#hf56q13) .shell :is(#wired-v0911-style-choice,#wired-v091-character-selection){
+background-image:url("assets/ui/materials/hf56r-menu-left.webp")!important; background-size:100% 100%!important; background-position:center!important; background-repeat:no-repeat!important; border-color:#829fbd!important; box-shadow:0 4px 16px #0008!important;
+}
+html[data-wired-page="menu"][data-wired-style="astral"]:is(html,#hf56q0):is(html,#hf56q1):is(html,#hf56q2):is(html,#hf56q3):is(html,#hf56q4):is(html,#hf56q5):is(html,#hf56q6):is(html,#hf56q7):is(html,#hf56q8):is(html,#hf56q9):is(html,#hf56q10):is(html,#hf56q11):is(html,#hf56q12):is(html,#hf56q13) .shell :is(#wired-menu-names,#wired-v0985-mode-selection,#wired-v0985-ready,#hostPanel,#joinPanel){
+background-image:url("assets/ui/materials/hf56r-menu-right.webp")!important; background-size:100% 100%!important; background-position:center!important; background-repeat:no-repeat!important; border-color:#829fbd!important; box-shadow:0 4px 16px #0008!important;
+}
+html[data-wired-page="menu"][data-wired-style="astral"]:is(html,#hf56q0):is(html,#hf56q1):is(html,#hf56q2):is(html,#hf56q3):is(html,#hf56q4):is(html,#hf56q5):is(html,#hf56q6):is(html,#hf56q7):is(html,#hf56q8):is(html,#hf56q9):is(html,#hf56q10):is(html,#hf56q11):is(html,#hf56q12):is(html,#hf56q13) .shell .wired-showcase-art{
+background-color:transparent!important; background-image:url("assets/ui/materials/hf56r-menu-showcase.webp")!important; background-size:100% 100%!important; background-position:center!important; background-repeat:no-repeat!important; border-color:#a7c5dc!important; box-shadow:0 5px 18px #0008!important;
+}
+html[data-wired-page="menu"][data-wired-style="astral"]:is(html,#hf56q0):is(html,#hf56q1):is(html,#hf56q2):is(html,#hf56q3):is(html,#hf56q4):is(html,#hf56q5):is(html,#hf56q6):is(html,#hf56q7):is(html,#hf56q8):is(html,#hf56q9):is(html,#hf56q10):is(html,#hf56q11):is(html,#hf56q12):is(html,#hf56q13) .shell .head .word{
+color:#70BD46!important;
+}
+html[data-wired-page="menu"][data-wired-style="astral"]:is(html,#hf56q0):is(html,#hf56q1):is(html,#hf56q2):is(html,#hf56q3):is(html,#hf56q4):is(html,#hf56q5):is(html,#hf56q6):is(html,#hf56q7):is(html,#hf56q8):is(html,#hf56q9):is(html,#hf56q10):is(html,#hf56q11):is(html,#hf56q12):is(html,#hf56q13) .wired-progression-bar .wp-section-button{
+background-image:linear-gradient(180deg,#28425b,#0a1728 55%,#172e46)!important; border-color:#86a8c4!important;
+}
+html[data-wired-page="menu"][data-wired-style="astral"]:is(html,#hf56q0):is(html,#hf56q1):is(html,#hf56q2):is(html,#hf56q3):is(html,#hf56q4):is(html,#hf56q5):is(html,#hf56q6):is(html,#hf56q7):is(html,#hf56q8):is(html,#hf56q9):is(html,#hf56q10):is(html,#hf56q11):is(html,#hf56q12):is(html,#hf56q13) .shell #wired-v0985-mode-selection .mode{
+background-image:linear-gradient(180deg,color-mix(in srgb,var(--mode-color) 50%,#7994a8),color-mix(in srgb,var(--mode-color) 25%,#071322) 57%,color-mix(in srgb,var(--mode-color) 42%,#15263b))!important; border:1px solid var(--mode-color)!important; box-shadow:inset 0 1px 0 #ffffff42,0 3px 6px #0007!important;
+}
+html[data-wired-page="menu"][data-wired-style="astral"]:is(html,#hf56q0):is(html,#hf56q1):is(html,#hf56q2):is(html,#hf56q3):is(html,#hf56q4):is(html,#hf56q5):is(html,#hf56q6):is(html,#hf56q7):is(html,#hf56q8):is(html,#hf56q9):is(html,#hf56q10):is(html,#hf56q11):is(html,#hf56q12):is(html,#hf56q13) .shell #wired-v0985-mode-selection .mode::before{
+content:none!important; background:none!important;
+}
+html[data-wired-page="menu"][data-wired-style="astral"]:is(html,#hf56q0):is(html,#hf56q1):is(html,#hf56q2):is(html,#hf56q3):is(html,#hf56q4):is(html,#hf56q5):is(html,#hf56q6):is(html,#hf56q7):is(html,#hf56q8):is(html,#hf56q9):is(html,#hf56q10):is(html,#hf56q11):is(html,#hf56q12):is(html,#hf56q13) .shell #wired-v0985-mode-selection .mode[aria-pressed=true]{
+box-shadow:inset 0 1px 0 #ffffff66,0 0 9px var(--mode-color)!important;
+}
+html[data-wired-page="menu"][data-wired-style="astral"]:is(html,#hf56q0):is(html,#hf56q1):is(html,#hf56q2):is(html,#hf56q3):is(html,#hf56q4):is(html,#hf56q5):is(html,#hf56q6):is(html,#hf56q7):is(html,#hf56q8):is(html,#hf56q9):is(html,#hf56q10):is(html,#hf56q11):is(html,#hf56q12):is(html,#hf56q13) .shell #wired-v0985-start{
+--hf56c-face:linear-gradient(180deg,#559675,#204d3a 55%,#32694e); border:1px solid #bce9cd!important; box-shadow:inset 0 1px 0 #ffffff4a,0 3px 8px #0008!important;
+}
+
+html[data-wired-page="menu"][data-wired-style="astral"]:is(html,#hf56q0):is(html,#hf56q1):is(html,#hf56q2):is(html,#hf56q3):is(html,#hf56q4):is(html,#hf56q5):is(html,#hf56q6):is(html,#hf56q7):is(html,#hf56q8):is(html,#hf56q9):is(html,#hf56q10):is(html,#hf56q11):is(html,#hf56q12):is(html,#hf56q13) .shell #wired-v0985-mode-selection{
+background-image:url("assets/ui/materials/hf56r-menu-mode.webp")!important; background-size:100% 100%!important; background-position:center!important; background-repeat:no-repeat!important;
+}

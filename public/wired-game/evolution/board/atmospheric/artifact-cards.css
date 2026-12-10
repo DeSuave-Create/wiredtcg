@@ -1,0 +1,69 @@
+/* Single owner for Evolution artifact card surfaces, type frames and hover. */
+body.atmospheric-board :is([data-living-card="common"],.artifact-hover-tip[data-rarity="common"]){--card-frame:url("../../assets/fantasy-art-v029/compact-frame-common.png");--frame-accent:#a9b1bd;}
+body.atmospheric-board :is([data-living-card="uncommon"],.artifact-hover-tip[data-rarity="uncommon"]){--card-frame:url("../../assets/fantasy-art-v029/compact-frame-uncommon.png");--frame-accent:#67c681;}
+body.atmospheric-board :is([data-living-card="rare"],.artifact-hover-tip[data-rarity="rare"]){--card-frame:url("../../assets/fantasy-art-v029/compact-frame-rare.png");--frame-accent:#5b9feb;}
+body.atmospheric-board :is([data-living-card="epic"],.artifact-hover-tip[data-rarity="epic"]){--card-frame:url("../../assets/fantasy-art-v029/compact-frame-epic.png");--frame-accent:#b282e5;}
+body.atmospheric-board :is([data-living-card="legendary"],.artifact-hover-tip[data-rarity="legendary"]){--card-frame:url("../../assets/fantasy-art-v029/compact-frame-legendary.png");--frame-accent:#e9b850;}
+body.atmospheric-board :is([data-living-card="mythic"],.artifact-hover-tip[data-rarity="mythic"]){--card-frame:url("../../assets/fantasy-art-v029/compact-frame-mythic.png");--frame-accent:#ef6d79;}
+body.atmospheric-board :is([data-living-card="core"],.artifact-hover-tip[data-rarity="core"]){--card-frame:url("../../assets/fantasy-art-v029/compact-frame-core.png");--frame-accent:#63d8df;}
+body.atmospheric-board [data-living-card]{position:relative;isolation:isolate;--edge:clamp(8px,.78vw,16px);--card-light:transparent;--frame-light:drop-shadow(0 2px 2px #000a);--card-shadow:0 5px 9px #0008;background:radial-gradient(ellipse at 50% 35%,color-mix(in srgb,var(--frame-accent) 13%,transparent),transparent 72%),radial-gradient(ellipse at 50% 0%,var(--card-light),transparent 85%),linear-gradient(150deg,#57514646,#1c2721a8),var(--dim-stone) center/cover;border:0;border-radius:5px;box-shadow:var(--card-shadow);transition:box-shadow .16s ease;}
+body.atmospheric-board [data-living-card]::after{content:'';position:absolute;inset:0;border:var(--edge) solid transparent;border-image-source:var(--card-frame);border-image-slice:19% 12% 14% 12%;border-image-repeat:stretch;pointer-events:none;z-index:3;filter:var(--frame-light);transition:filter .18s ease;}
+/* Hover and keyboard focus light the complete frame and interior, never an inner artwork box. */
+body.atmospheric-board [data-living-card]:is(:hover,:has(:focus-visible)){--card-light:#e8bd6c36;--frame-light:brightness(1.42) drop-shadow(0 0 5px #f2c475) drop-shadow(0 0 9px #e4b76b88);--card-shadow:0 0 15px #e9bc6355,0 8px 12px #000a;}
+body.atmospheric-board [data-living-card]:is(.chosen,[aria-selected="true"]){--card-light:#dbb66a24;}
+body.atmospheric-board [data-living-card]:has(:focus-visible){outline:2px solid #f5d99b;outline-offset:2px;}
+body.atmospheric-board [data-living-card] .inspect-icon{background:none!important;border:0!important;box-shadow:none!important;outline:none;filter:none;}
+body.atmospheric-board [data-living-card] .gearicon{filter:drop-shadow(0 4px 5px #000a);transition:filter .18s ease;}
+body.atmospheric-board [data-living-card]:is(:hover,:has(:focus-visible)) .gearicon{filter:drop-shadow(0 5px 6px #000b) drop-shadow(0 0 5px #e0c38755);}
+/* Portrait offers display the existing full perimeter, with room for live text and actions. */
+body.atmospheric-board #merchantModal .shop-offer[data-living-card]::after{border:0;background:var(--card-frame) center/100% 100% no-repeat;filter:var(--frame-light) drop-shadow(0 5px 3px #0009);}
+body.atmospheric-board #merchantModal .shop-offer[data-living-card]{container-type:size;padding:0;gap:0;overflow:visible;background:none;box-shadow:none;}
+body.atmospheric-board #merchantModal .shop-offer[data-living-card]>:is(b,small){position:relative;z-index:4;}
+body.atmospheric-board #merchantModal .shop-offer[data-living-card]>small:first-child{position:absolute;top:var(--plaque-y,12%);left:32%;width:36%;height:5%;display:grid;place-items:center;z-index:4;color:var(--frame-accent);font-weight:bold;font-size:min(5.7cqw,4.3cqh);line-height:1;white-space:nowrap;letter-spacing:0;}
+body.atmospheric-board #merchantModal .shop-owned[data-living-card]{--edge:clamp(10px,1.05vw,21px);padding:clamp(9px,1.45vh,16px) clamp(10px,1.05vw,21px);overflow:visible;}
+body.atmospheric-board :is(.loadout-slot-card,.loadout-mod-chip,.merchant-mini-slot)[data-living-card]{--edge:clamp(5px,.52vw,10px);}
+body.atmospheric-board #loadout :is(.loadout-slot-card,.loadout-mod-chip)[data-living-card]{padding:clamp(8px,.66vw,15px)!important;}
+body.atmospheric-board :is(.shop-owned,.loadout-slot-card,.merchant-mini-slot):not([data-living-card]){border:1px solid #9a825e;border-radius:4px;background:radial-gradient(ellipse,#776d5530,transparent 60%),linear-gradient(145deg,#171d1a,#30352c);box-shadow:var(--dim-inset);}
+/* Standalone inspect controls retain a real keyboard focus indicator. */
+body.atmospheric-board .inspect-icon:focus-visible{outline:2px solid #edc77f;outline-offset:2px;}
+body.atmospheric-board [data-living-card] .inspect-icon:focus-visible{outline:none;}
+body.atmospheric-board .artifact-hover-tip{padding:17px 18px 14px;max-width:min(350px,calc(100vw - 20px));background:radial-gradient(ellipse at 16% 3%,color-mix(in srgb,var(--tip-rarity) 19%,transparent),transparent 55%),linear-gradient(155deg,#4c443a55,#15201cf2),var(--dim-stone) center/cover;border:1px solid var(--tip-rarity);box-shadow:0 10px 30px #000c,inset 0 0 0 3px #211a13,inset 0 0 0 4px #98754866;overflow:visible;}
+.artifact-hover-tip::before{content:'';position:absolute;inset:0;border:12px solid transparent;border-image-source:var(--card-frame);border-image-slice:19% 12% 14% 12%;pointer-events:none;z-index:1;}
+.artifact-hover-tip[data-side=right]::after,.artifact-hover-tip[data-side=left]::after{content:'';position:absolute;top:var(--anchor-y);height:9px;width:9px;background:#292217;border:1px solid var(--tip-rarity);transform:translateY(-50%) rotate(45deg);}
+.artifact-hover-tip[data-side=right]::after{left:-5px;border-top:0;border-right:0}.artifact-hover-tip[data-side=left]::after{right:-5px;border-bottom:0;border-left:0}
+.artifact-hover-tip .artifact-tip-head{border-bottom:1px solid color-mix(in srgb,var(--tip-rarity) 45%,#423523);padding-bottom:8px;}
+.artifact-hover-tip .artifact-tip-head img{background:radial-gradient(ellipse,#a9926540,transparent 70%);filter:drop-shadow(0 4px 5px #000a);}
+.artifact-hover-tip .artifact-tip-head small{color:var(--tip-rarity);text-transform:uppercase;letter-spacing:.045em;font-size:11px;}
+.artifact-hover-tip .tip-evolution{display:grid;gap:4px;border-left:2px solid var(--tip-rarity);padding:6px 9px;margin:8px 0;background:#aa885014;line-height:1.3;font-size:12px;}
+.artifact-hover-tip .tip-evolution small{font-weight:bold;letter-spacing:.05em;color:#e0bd7b;font-size:10px;}
+.artifact-hover-tip .artifact-tip-hint{opacity:.75;font-size:11px;}
+
+@media(prefers-reduced-motion:reduce){body.atmospheric-board [data-living-card],body.atmospheric-board [data-living-card]::after,body.atmospheric-board [data-living-card] .gearicon{transition:none;}}
+html[data-immersion-motion=off] body.atmospheric-board [data-living-card],html[data-immersion-motion=off] body.atmospheric-board [data-living-card]::after,html[data-immersion-motion=off] body.atmospheric-board [data-living-card] .gearicon{transition:none;}
+
+/* Combat upgrades retain subdued idle illumination; hover still uses the common card response. */
+body.atmospheric-board #battleArena .arena-skill[data-level="5"]:not(:hover){--card-light:#d6b57522;--card-shadow:0 0 7px #d6b57544,0 3px 6px #0008;}
+
+/* Full portrait frames define the card boundary. The label and actions occupy safe zones inside the art. */
+body.atmospheric-board #merchantModal .shop-offer[data-living-card]::before{content:"";position:absolute;inset:8% 6% 7%;border-radius:9%;background:radial-gradient(ellipse at 50% 35%,color-mix(in srgb,var(--frame-accent) 13%,transparent),transparent 72%),radial-gradient(ellipse at 50% 20%,var(--card-light),transparent 85%),var(--dim-card);z-index:-1;pointer-events:none;}
+body.atmospheric-board #merchantModal .shop-offer[data-living-card]{--plaque-y:11.5%;}
+body.atmospheric-board #merchantModal .shop-offer[data-living-card="common"]{--plaque-y:5.5%;}
+body.atmospheric-board #merchantModal .shop-offer[data-living-card="rare"]{--plaque-y:9.5%;}
+body.atmospheric-board #merchantModal .shop-offer[data-living-card="uncommon"]{--plaque-y:9.5%;}
+body.atmospheric-board #merchantModal .shop-offer[data-living-card="epic"]{--plaque-y:9.5%;}
+body.atmospheric-board #merchantModal .shop-offer[data-living-card="legendary"]{--plaque-y:11.5%;}
+body.atmospheric-board #merchantModal .shop-offer[data-living-card="mythic"]{--plaque-y:12.5%;}
+body.atmospheric-board #merchantModal .shop-offer[data-living-card]>.offer-content{position:absolute;inset:19% 12% 12%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:.18em;min-height:0;z-index:4;text-align:center;}
+#merchantModal .offer-content>b{font-size:clamp(11px,6.1cqw,22px);line-height:1.12;overflow-wrap:anywhere;}
+#merchantModal .offer-content>small{font-size:clamp(10px,4.9cqw,17px);line-height:1.12;overflow-wrap:anywhere;}
+body.atmospheric-board #merchantModal .offer-content>.inspect-icon{width:100%;min-height:16px;flex:1 1 0;}
+body.atmospheric-board #merchantModal .offer-content>.shop-select{width:100%;min-height:24px;flex:none;font-size:clamp(10px,5.7cqw,18px);padding:.34em .35em;}
+body.atmospheric-board #merchantModal .shop-offer.chosen .offer-content>.shop-select{background:var(--dim-emerald);border-color:#cbab73;}
+body.atmospheric-board #merchantModal .shop-offer[data-living-card]>.offer-plaque{font-size:min(5.7cqw,4.3cqh);}
+
+/* Small cards must grow with their labels rather than cover their artwork. */
+body.atmospheric-board #loadout [data-living-card] .slot-topline{flex:0 0 auto;line-height:1.15;}
+body.atmospheric-board #loadout [data-living-card] .slot-name{display:block;max-width:100%;white-space:normal;overflow-wrap:anywhere;flex:0 0 auto;}
+body.atmospheric-board #loadout [data-living-card] .slot-desc{max-width:100%;white-space:normal;overflow-wrap:anywhere;flex:0 0 auto;}
+body.atmospheric-board #loadout [data-living-card] .slot-linked-mods{display:flex;flex-wrap:wrap;justify-content:center;max-width:100%;}
+body.atmospheric-board #activity .reward-item[data-living-card]{padding:clamp(9px,2.3cqw,18px)!important;}

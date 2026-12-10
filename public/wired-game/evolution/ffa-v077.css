@@ -1,0 +1,16 @@
+/* WIRED v0.77: Head Hunter failed uses the approved blue event theme. */
+#audit-failed-modal[data-event-theme="hunter"] .audit-failed-shell {
+ background:linear-gradient(155deg,#0b2850 0%,#091b36 53%,#071323 100%);
+ border-color:#399cff;
+ box-shadow:0 0 0 4px #399cff1a,0 0 35px #248eff55,inset 0 0 36px #248eff1c;
+}
+#audit-failed-modal[data-event-theme="hunter"] .audit-failed-symbol {filter:drop-shadow(0 0 18px #298fff)}
+#audit-failed-modal[data-event-theme="hunter"] .audit-failed-symbol path:first-child {fill:#081e39;stroke:#51a7ff}
+#audit-failed-modal[data-event-theme="hunter"] .audit-failed-symbol path:last-child {stroke:#d9eeff}
+#audit-failed-modal[data-event-theme="hunter"] .audit-failed-eyebrow {color:#9ed6ff}
+#audit-failed-modal[data-event-theme="hunter"] #audit-failed-title {text-shadow:0 0 19px #318fff,0 2px 1px #153b75}
+#audit-failed-modal[data-event-theme="hunter"] #audit-failed-message {color:#c9e1fc}
+#audit-failed-modal[data-event-theme="hunter"] .audit-failed-continue {
+ border-color:#58b6ff;background:linear-gradient(180deg,#216cbd,#144076);
+ box-shadow:0 0 20px #277bff66;
+}

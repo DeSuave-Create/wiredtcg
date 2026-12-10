@@ -1,0 +1,116 @@
+/* WIRED v0.91.4 — TRON LITE. These rules only affect appearance.
+   Disable the heavy mechanical frames from 0.91.3 but KEEP all cyan circuitry,
+   neon rails, gridlines, glows, dark backgrounds and original card pixels. */
+html[data-wired-style="scifi"] :is(.player-board,.neutral,.handbar,.move-panel,.opponents-area,
+ .gallery-featured,.gallery-thumbnail,.gallery-summary,.ai-board,
+ .class-slot,.gallery-class-item,.mini-equipment,.hand-card,.hand .card,
+ #event-modal,#target-modal,#connectmodal,#auditmodal,#huntermodal,
+ #finish-modal,#guide-modal,.shell,.mode)::after{
+ content:none!important;border-image:none!important;animation:none!important;
+}
+html[data-wired-style="scifi"] .battleboard > :is(.network-side.yours,.network-side.rival){
+ border-image:none!important;
+}
+html[data-wired-style="scifi"] :is(.player-board,.neutral,.handbar,.opponents-area,
+ .gallery-featured,.gallery-thumbnail,.gallery-summary,.ai-board,.move-panel,
+ .network-side,.shell,.mode){
+ outline:none!important;border-radius:10px!important;
+ box-shadow:inset 0 0 10px #31dbff10,0 0 11px #20efff20!important;
+}
+html[data-wired-style="scifi"] :is(.player-board,.neutral,.handbar,.network-side,.gallery-featured){
+ border:1.5px solid #44cde5a8!important;
+ box-shadow:inset 0 0 22px #32edff18,0 0 17px #19dfff3a!important;
+}
+html[data-wired-style="scifi"] :is(.gallery-featured,.gallery-thumbnail,.gallery-summary,.ai-board){
+ border-color:#f46d9c92!important;
+ box-shadow:inset 0 0 15px #f5568517,0 0 11px #f8477933!important;
+}
+html[data-wired-style="scifi"] .gallery-summary.gallery-active{
+ border-color:#ff8fb9!important;box-shadow:inset 0 0 14px #ff7ba432,0 0 16px #ff5a92a6!important;
+}
+/* Neon/TRON light rails remain. No opaque frame graphics at card edges. */
+html[data-wired-style="scifi"] :is(.hand-card,.hand .card){
+ filter:drop-shadow(0 0 5px #4defff66)!important;
+}
+html[data-wired-style="scifi"] :is(.hand-card,.hand .card):hover{
+ filter:drop-shadow(0 0 10px #51f6ffa6)!important;
+}
+html[data-wired-style="scifi"] :is(.class-slot,.gallery-class-item,.mini-equipment){
+ border:1px solid #62daef8a!important;box-shadow:0 0 8px #41edff3b!important;
+}
+html[data-wired-style="scifi"] :is(.minor,.primary,.end-turn,.gallery-expand,.opponents-switcher button,
+ .wired-v090-style-open,.wired-v0911-style-button,.wired-v091-launch-choice,
+ .hand-actions button,.hand-controls button,#event-options button,#target-options button,
+ #auditmodal button,#huntermodal button,#connectmodal button){
+ border-width:1px!important;border-color:#7de5f6b9!important;
+ box-shadow:inset 0 0 9px #39deff14,0 0 11px #3de5ff48!important;
+}
+html[data-wired-style="scifi"] :is(.primary,.end-turn,.gallery-expand){
+ border-color:#77f5d7c2!important;box-shadow:0 0 12px #2affc048!important;
+}
+html[data-wired-style="scifi"] :is(#event-modal,#target-modal,#connectmodal,#auditmodal,#huntermodal,#finish-modal,#guide-modal){
+ border-width:1px!important;box-shadow:0 0 22px #31d6f15a,0 20px 65px #000d!important;
+}
+html[data-wired-style="scifi"] :is(#auditmodal,#event-modal[data-theme="audit"]){
+ border-color:#ff709a!important;box-shadow:0 0 25px #ff688e75,0 20px 65px #000d!important;
+}
+html[data-wired-style="scifi"] :is(#huntermodal,#event-modal[data-theme="hunter"]){
+ border-color:#6dbfff!important;box-shadow:0 0 25px #68baff65,0 20px 65px #000d!important;
+}
+/* Center AI name and BTC on two clear lines, never under old corner art. */
+html[data-wired-style="scifi"] .gallery-feature-head,html[data-wired-style="scifi"] .gallery-summary-head,html[data-wired-style="scifi"] .gallery-thumb-head,html[data-wired-style="scifi"] .ai-board .ai-head{
+ text-align:center;justify-content:center!important;
+}
+html[data-wired-style="scifi"] .gallery-feature-head{height:auto!important;min-height:57px!important;flex-wrap:wrap;align-content:center;row-gap:2px!important;padding:6px 13px!important}
+html[data-wired-style="scifi"] .gallery-feature-head strong{flex-basis:100%;text-align:center;max-width:100%;font-size:clamp(12px,1.1vw,16px)!important}
+html[data-wired-style="scifi"] .gallery-feature-head>span{display:none!important}
+html[data-wired-style="scifi"] .gallery-feature-head>b{margin:0 auto!important;flex-basis:100%;text-align:center;font-size:clamp(13px,1.13vw,18px)!important}
+html[data-wired-style="scifi"] .gallery-summary-head,html[data-wired-style="scifi"] .gallery-thumb-head{display:flex!important;flex-direction:column!important;align-items:center!important;gap:3px!important}
+html[data-wired-style="scifi"] .gallery-summary-head strong,html[data-wired-style="scifi"] .gallery-thumb-head strong{display:block;text-align:center!important;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+html[data-wired-style="scifi"] .gallery-summary-head b,html[data-wired-style="scifi"] .gallery-thumb-head b{display:block!important;margin:0 auto!important;text-align:center;white-space:nowrap}
+html[data-wired-style="scifi"] .gallery-summary-head{min-height:44px;padding:4px 5px!important}
+html[data-wired-style="scifi"] .gallery-thumb-head{min-height:34px;padding:3px!important}
+html[data-wired-style="scifi"] .ai-board .ai-head{display:flex!important;flex-direction:column!important;align-items:center!important;gap:2px;padding:5px 4px!important}
+html[data-wired-style="scifi"] .ai-board .ai-head>div,html[data-wired-style="scifi"] .ai-board .ai-head>.score{margin:0 auto!important;text-align:center!important}
+/* Persistent portraits remain in right-side AI summary tiles and beside Moves Left. */
+/* The six-second action cameo is anchored to the lower neutral column. */
+#wired-v089-character-moment.wired-v0914-neutral-cameo{
+ position:fixed!important;left:var(--wired-v0914-left)!important;
+ top:var(--wired-v0914-top)!important;bottom:auto!important;right:auto!important;
+ width:var(--wired-v0914-width)!important;max-height:var(--wired-v0914-height)!important;
+ z-index:9999!important;overflow:visible;pointer-events:none!important;
+ filter:drop-shadow(0 1px 8px #0ff7ff80);
+}
+#wired-v089-character-moment.wired-v0914-neutral-cameo .wired-v089-character-frame{
+ min-height:0!important;max-height:var(--wired-v0914-height)!important;
+ justify-content:flex-end!important;
+}
+#wired-v089-character-moment.wired-v0914-neutral-cameo .wired-v089-avatar{
+ height:calc(var(--wired-v0914-height) - 29px)!important;max-height:145px!important;
+ width:100%!important;object-fit:contain!important;
+}
+#wired-v089-character-moment.wired-v0914-neutral-cameo .wired-v089-character-copy{
+ min-width:0!important;width:100%;padding:2px!important;gap:0!important;
+ border-radius:5px!important;box-sizing:border-box;
+}
+#wired-v089-character-moment.wired-v0914-neutral-cameo :is(small,span){display:none!important}
+#wired-v089-character-moment.wired-v0914-neutral-cameo strong{
+ font-size:clamp(8px,.62vw,10px)!important;line-height:1.1!important;
+ white-space:normal;overflow-wrap:anywhere;
+}
+
+
+/* v0.98.6 — AI side redder, less purple in sci-fi */
+html[data-wired-style="scifi"] :is(.gallery-featured,.gallery-thumbnail,.gallery-summary,.ai-board){
+ border-color:#ff6e78c4!important;
+ box-shadow:inset 0 0 16px rgba(255,95,111,.14),0 0 13px rgba(255,72,93,.32)!important;
+}
+html[data-wired-style="scifi"] .gallery-summary.gallery-active,
+html[data-wired-style="scifi"] .gallery-featured.gallery-active,
+html[data-wired-style="scifi"] .ai-board.is-active{
+ border-color:#ff8a8ac9!important;
+ box-shadow:inset 0 0 20px rgba(255,124,134,.18),0 0 18px rgba(255,94,112,.48)!important;
+}
+html[data-wired-style="scifi"] :is(.gallery-feature-head,.gallery-summary-head,.gallery-thumb-head,.ai-board .ai-head){
+ background-image:linear-gradient(90deg,rgba(255,105,125,.78) 0 10%,transparent 10% 16%,rgba(255,105,125,.30) 16% 84%,transparent 84% 90%,rgba(255,105,125,.78) 90% 100%)!important;
+}

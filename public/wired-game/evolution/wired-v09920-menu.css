@@ -1,0 +1,30 @@
+/* Responsive menu: preserve art containment, distribute extra height to the two-column workspace. */
+html[data-wired-page="menu"][data-wired-style] body:has(.shell) .shell {display:flex; flex-direction:column; width:100%; max-width:none; min-height:calc(100dvh - 16px); height:auto; max-height:none;}
+html[data-wired-page="menu"][data-wired-style] body:has(.shell) .shell .head {flex:0 0 auto; background:linear-gradient(90deg,#030504,#081b10 55%,#174225)!important; border-bottom:1px solid #70BD46; padding:8px 12px;}
+.shell .head .identity {position:relative; width:max-content; margin:auto; gap:0;}
+html[data-wired-page="menu"][data-wired-style] body:has(.shell) .head .word {color:#70BD46!important; margin:0; padding:0; text-shadow:none!important;}
+.shell .head .logo {position:absolute; left:100%; margin-left:9px; width:clamp(22px,3vw,40px); height:clamp(22px,3vw,40px); object-fit:contain;}
+.shell .head .sub {text-align:center; margin:2px auto 0;}
+@media(min-width:781px) {
+ html[data-wired-page="menu"][data-wired-style] body:has(.shell) .shell .body {flex:1 0 auto; display:grid; grid-template-rows:auto minmax(min-content,1fr); align-content:stretch; align-items:stretch;}
+ html[data-wired-page="menu"][data-wired-style] body:has(.shell) #wired-v091-character-selection {display:flex; flex-direction:column;}
+ .shell .wired-showcase {flex:1 0 clamp(160px,32vh,440px); height:auto; min-height:160px; grid-template-rows:minmax(0,1fr);}
+ .shell .wired-showcase-art {height:100%; min-height:0;}
+ .shell .wired-menu-right {display:flex; flex-direction:column; align-self:stretch;}
+ html[data-wired-page="menu"][data-wired-style] body:has(.shell) #wired-v0985-mode-selection {flex:1 0 auto; display:flex; flex-direction:column;}
+ .shell #wired-v0985-mode-selection .modes {flex:1 0 auto; grid-template-rows:repeat(2,minmax(80px,1fr));}
+ .shell #wired-v0985-mode-selection .mode {min-height:80px;}
+ .shell #wired-v0985-ready {margin-top:auto;}
+}
+@media(max-width:780px) {
+ html[data-wired-page="menu"][data-wired-style] body:has(.shell) .shell .body {flex:1 0 auto; grid-template-rows:none; grid-auto-rows:auto;}
+ .shell .wired-showcase {height:clamp(160px,38vh,340px);}
+}
+
+/* v0.99.23: inset branding and character-specific showcase safe areas. */
+html[data-wired-page="menu"][data-wired-style] body:has(.shell) .shell > .head {
+  align-self:stretch; width:auto!important; max-width:100%; margin:6px 8px 0!important;
+  border-radius:12px!important; box-sizing:border-box; overflow:hidden;
+}
+html[data-wired-page="menu"][data-wired-style] body:has(.shell) .shell {overflow:hidden!important;}
+/* Character positioning is owned by wired-premium-menu.css. */

@@ -1,0 +1,51 @@
+/* WIRED TCG v0.72 — readable compact opponent Classifications.
+   Presentation-only. Preserve original card imagery and all gameplay logic.
+   The earlier compact cards were <=35x50px; at desktop size they are now
+   up to 70x100px, with adaptive sizing to prevent clipping. */
+.ai-board .mini-dock{
+  box-sizing:border-box;
+  width:clamp(154px,15.5vw,184px)!important;
+  min-width:0;
+  min-height:0;
+  padding:8px 6px 16px!important;
+  display:flex;
+  gap:clamp(4px,.6vw,8px);
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+}
+.ai-board .mini-dock > img{
+  box-sizing:border-box;
+  display:block;
+  flex:0 1 auto;
+  width:auto!important;
+  height:min(100px,calc((100dvh - 330px)/4),100%)!important;
+  min-height:0;
+  max-height:100%!important;
+  max-width:70px!important;
+  object-fit:contain;
+  filter:drop-shadow(0 0 6px #47deff55);
+}
+.ai-board .mini-dock .empty{
+  box-sizing:border-box;
+  width:min(70px,45%);
+  height:min(100px,calc((100dvh - 330px)/4));
+  flex:0 1 70px;
+  min-width:0;
+  max-height:100%;
+  border-radius:7px;
+  border:1px dashed #6ad9f1;
+  font-size:17px;
+}
+/* Four AI opponents must continue fitting in the existing column.
+   Scale the same two slots instead of permitting off-panel overflow. */
+@media(max-height:780px){
+ .ai-board .mini-dock{padding:4px 4px 13px!important;gap:4px}
+ .ai-board .mini-dock > img{height:min(78px,calc((100dvh - 300px)/4),100%)!important}
+ .ai-board .mini-dock .empty{height:min(78px,calc((100dvh - 300px)/4))}
+}
+@media(max-width:1050px){
+ .ai-board .mini-dock{width:clamp(114px,16vw,154px)!important;gap:3px;padding:5px 3px 13px!important}
+ .ai-board .mini-dock > img{max-width:49%!important}
+ .ai-board .mini-dock .empty{max-width:49%}
+}

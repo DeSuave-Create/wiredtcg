@@ -1,0 +1,1514 @@
+<!DOCTYPE html>
+<html data-wired-opening="" data-wired-page="solo" lang="en"><head><script src="../web-progression.js"></script><script src="../web-runtime.js"></script><script>if(new URLSearchParams(location.search).has('evolution')&&new URLSearchParams(location.search).get('battleground')==='1'){document.documentElement.dataset.immersion="solo";document.documentElement.setAttribute("data-immersion-cover","")}</script><script>if(document.documentElement.hasAttribute('data-immersion'))setTimeout(()=>{if(window.WiredImmersion)return;const n=document.createElement('div');n.style.cssText='position:fixed;inset:0;display:grid;place-content:center;text-align:center;background:#100e0c;color:#dfbe89;z-index:2147483647;font:18px Georgia';n.innerHTML='<p>Presentation could not load. Retry the screen.</p><button type="button">Retry</button>';n.querySelector('button').onclick=()=>location.reload();document.documentElement.append(n)},10000)</script><style id="immersion-early">html[data-immersion-cover]{background:#100e0c!important}html[data-immersion-cover] body,html[data-immersion-cover] dialog[open]{opacity:0!important;pointer-events:none!important}html[data-immersion-cover] dialog[open]::backdrop{background:#100e0c!important;backdrop-filter:none!important}</style><link rel="stylesheet" href="../immersion/immersion.css"><script src="../immersion/immersion.js"></script><style id="wired-opening-style">html[data-wired-opening] body{background-color:#08131b}html[data-wired-opening] #wired-opening-cover{display:block}#wired-opening-cover{display:none;position:fixed;inset:0;z-index:2147483647;background:radial-gradient(ellipse at center,#142b32,#071019 75%);pointer-events:none}</style><script src="wired-progression.js"></script><link rel="stylesheet" href="wired-progression.css"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>WIRED THE CARD GAME</title><link rel="icon" type="image/x-icon" href="assets/wired-official-logo.ico"><style>
+:root{color-scheme:dark;--bg:#0b1018;--panel:#121c28;--panel2:#172333;--line:#263747;--txt:#eaf3fa;--muted:#93a9b9;--green:#39d99a;--red:#ff7486;--blue:#77b7ff;--amber:#ffd078}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -5%,#193045 0%,var(--bg) 60%);font:14px/1.45 system-ui,Segoe UI,sans-serif;color:var(--txt)}button{cursor:pointer;background:#20364b;border:1px solid #36536b;border-radius:9px;color:var(--txt);font:inherit;padding:9px 13px}button:hover:not(:disabled){filter:brightness(1.25)}button:disabled{opacity:.35;cursor:not-allowed}button.primary{background:#1d835f;border-color:#3acc95;color:white;font-weight:700}button.danger{background:#783747;border-color:#b25365}header{display:flex;gap:16px;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:14px 24px;background:#0a141dd9}header .brand{font-size:22px;font-weight:900;letter-spacing:2px}header .brand span{color:var(--green)}small,.muted{color:var(--muted)}.wrap{max-width:1580px;margin:0 auto;padding:20px}.overview{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:stretch}.score{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px}.score.current{border-color:var(--green);box-shadow:0 0 0 1px #39d99a33}.score .big{font-size:30px;font-weight:900}.score .big span{font-size:13px;font-weight:normal;color:var(--muted)}.centerhead{text-align:center;padding:8px 22px;background:#13212f;border-radius:14px;border:1px solid #354d61;min-width:240px}.centerhead strong{display:block;font-size:19px}.layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:16px;margin-top:16px}.panel{border:1px solid var(--line);border-radius:14px;background:var(--panel);overflow:hidden}.panehead{padding:14px 17px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px}.panehead b{font-size:16px}.board{padding:16px;min-height:360px}.zone{margin-bottom:22px}.zonetitle{font-size:12px;letter-spacing:1.2px;font-weight:800;color:var(--muted);margin-bottom:11px;text-transform:uppercase}.equipment{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-start}.switch{border:1px solid #36516a;border-radius:12px;background:#142637;padding:12px;min-width:225px;max-width:340px;flex:1}.node{border:1px solid #315b52;border-radius:9px;padding:9px;background:#13352f;min-width:100px;cursor:pointer;position:relative}.node:hover{border-color:#62eac1}.node.selected{box-shadow:0 0 0 2px var(--amber)}.node.off{background:#442832;border-color:#a65966}.node .type{font-size:10px;letter-spacing:1px;color:#b1dbc8}.node .label{font-size:13px;font-weight:800}.node .detail{color:var(--muted);font-size:11px}.cables{display:grid;gap:9px;margin-top:9px}.cable{border-left:2px solid #3b8a7b;padding-left:12px}.computers{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}.computers .node{min-width:75px;padding:7px}.floaters{display:flex;gap:8px;flex-wrap:wrap}.empty{color:#8199a9;border:1px dashed #345064;border-radius:10px;padding:22px;text-align:center}.classifications,.hand{display:flex;gap:9px;flex-wrap:wrap;padding:15px}.hand{min-height:158px}.card{width:133px;min-height:146px;border:1px solid #42635c;border-radius:12px;background:linear-gradient(145deg,#194438,#102d2b);padding:12px;display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:8px}.card.action{background:linear-gradient(145deg,#4e2935,#251f2d);border-color:#885267}.card.classification{background:linear-gradient(145deg,#254661,#172c45);border-color:#4d7ca1}.card.active{outline:2px solid var(--amber)}.card .emoji{font-size:24px}.card b{font-size:12px}.card p{margin:0;color:#c3d3de;font-size:11px}.card small{margin-top:auto;color:#bcced6;font-size:10px}.sidebar{display:flex;flex-direction:column;gap:16px}.actions{padding:16px}.actions .btnrow{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.guide{border:1px solid #415d67;background:#162a35;padding:12px;border-radius:9px;margin:12px 0;min-height:78px}.log{padding:14px;max-height:300px;overflow:auto}.log div{padding:8px 0;border-bottom:1px solid #283846;font-size:12px}.log div:first-child{color:#e1f3ff}.chip{background:#294353;border:1px solid #49677b;border-radius:999px;padding:4px 10px;color:#c0d7e7;font-size:12px}.handbar{margin-top:16px}.handbar .panehead{flex-wrap:wrap}.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted)}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}.footer{padding:14px 20px;color:var(--muted);font-size:12px;text-align:center}dialog{background:#152333;color:var(--txt);border:1px solid #527185;border-radius:16px;padding:26px;max-width:530px;width:90%;box-shadow:0 30px 100px #000b}dialog::backdrop{background:#000b}dialog h2{margin-top:0}dialog li{margin-bottom:9px}dialog label{display:block;margin:10px 0}dialog input{background:#0c1622;border:1px solid #395268;border-radius:8px;color:white;padding:10px;width:100%}.line{height:1px;background:var(--line);margin:12px 0}@media(max-width:1050px){.layout{grid-template-columns:1fr}.sidebar{display:grid;grid-template-columns:1fr 1fr}.overview{grid-template-columns:1fr 1fr}.centerhead{grid-column:1/-1;grid-row:1}.board{min-height:180px}}@media(max-width:650px){.wrap{padding:9px}.sidebar{display:flex}.card{width:calc(50% - 5px)}.overview{gap:6px}.score{padding:10px}.score .big{font-size:23px}header{padding:10px}.switch{min-width:180px}}
+
+/* Original WIRED light-mode artwork */
+.card{padding:6px;min-height:0;width:144px;gap:5px;overflow:hidden;background:#142230!important;border:1px solid #547080;transition:transform .12s,box-shadow .12s}
+.card:hover{transform:translateY(-5px);box-shadow:0 12px 22px #0009}
+.card.active{outline:3px solid #ffd078;transform:translateY(-7px)}
+.card-art{width:100%;height:auto;aspect-ratio:678/1054;object-fit:contain;border-radius:7px;display:block;background:#f8faf9}
+.card b{font-size:11px;padding:0 4px}.card small{padding:2px 5px 4px;color:#cbd9e0;font-size:10px}
+.classifications .card{width:105px;cursor:pointer}.classifications .card b{font-size:10px}
+.node-art{width:41px;aspect-ratio:678/1054;object-fit:contain;border-radius:3px;float:left;margin-right:9px}
+.node{min-height:76px;overflow:hidden}.computers .node{min-width:115px}.hand{gap:10px}.handbar{background:#101b28}
+@media(max-width:650px){.card{width:calc(33.333% - 7px)}.classifications .card{width:105px}}
+
+/* v0.4: responsive side-by-side auto-fitting vector tabletop */
+.wrap{max-width:none;padding:12px 18px}.table-layout{display:grid;grid-template-columns:minmax(0,1fr) 284px;gap:12px;margin-top:12px;align-items:stretch}
+.battlefield{min-width:0;display:flex;flex-direction:column;background:linear-gradient(155deg,#111f2b,#0b1720)}
+.battleboard{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 92px minmax(0,1fr);min-width:0;min-height:420px;height:clamp(420px,55vh,750px);padding:10px;gap:4px;flex:1;background:radial-gradient(ellipse at 50% 45%,#13374355,transparent 65%)}
+.network-side{min-width:0;min-height:0;border:1px solid #255447;border-radius:12px;display:flex;flex-direction:column;overflow:hidden;background:linear-gradient(#0c382620,#0b2f2612)}
+.network-side.rival{border-color:#7b3548;background:linear-gradient(#4c202621,#36172410)}
+.network-heading{flex:none;min-height:35px;padding:8px 12px;display:flex;align-items:center;justify-content:space-between;font-size:12px;color:#62f5b6;border-bottom:1px solid #225843}
+.network-side.rival .network-heading{color:#ff8996;border-bottom-color:#713447}.network-heading span{color:#e5e9e0;font-weight:700}
+.network-svg{width:100%;min-height:0;flex:1;display:block;overflow:hidden;touch-action:none}
+.internet-spine{align-self:center;justify-self:center;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;color:#7ee9ff;font-size:11px;font-weight:800;letter-spacing:1px}
+.internet-spine img{width:71px;max-width:100%;max-height:114px;object-fit:contain;filter:drop-shadow(0 0 12px #42daf36f)}
+.internet-spine:before,.internet-spine:after{content:'';position:absolute;top:48%;height:2px;width:22px;background:#56dafa;box-shadow:0 0 10px #37e1ff}.internet-spine:before{transform:translateX(-58px)}.internet-spine:after{transform:translateX(58px)}
+.board-classes{display:flex;flex:none;gap:5px;min-height:48px;align-items:center;padding:5px 8px;border-top:1px solid #304b50;overflow:hidden}
+.board-classes .employee{display:flex;align-items:center;gap:5px;cursor:pointer;border-radius:6px;border:1px solid #456b8a;background:#142d43;padding:3px 7px;font-size:10px;max-width:48%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#bfe7ff}
+.board-classes .employee img{width:22px;height:34px;object-fit:contain}.board-classes .none{font-size:10px;color:#738b99}
+.table-bottom{display:flex;justify-content:space-between;gap:12px;padding:8px 14px;font-size:11px;color:#86a3ae;border-top:1px solid #25414a}
+.sidebar .actions{padding:15px}.sidebar .btnrow button{flex:1}.wide-end{width:100%;padding:14px;letter-spacing:1px;font-size:16px}
+.inspector{min-height:94px;padding:12px;display:flex;align-items:center;gap:12px;font-size:12px}.inspector img{width:60px;max-height:96px;object-fit:contain;flex:none}.inspector b{display:block}.inspector .bad{color:var(--red)}.inspector .good{color:var(--green)}
+.handbar{margin-top:12px}.hand{justify-content:center;min-height:0;padding:9px;gap:8px}.card{width:108px}.card:hover{transform:translateY(-3px)}.card-art{max-height:151px;object-fit:contain}
+.log{max-height:220px}.guide{min-height:62px}.panehead{padding:10px 14px}.overview{gap:10px}.score{padding:8px 14px}.score .big{font-size:25px}
+.node-svg{cursor:pointer}.node-svg .node-frame{fill:#0b1822;stroke:#365e57;stroke-width:2}.node-svg.online .node-frame{stroke:#50e9a1}.node-svg.offline .node-frame{stroke:#ff7186}.node-svg.target .node-frame{stroke:#ffd078;stroke-width:4}.node-svg:hover .node-frame{stroke:#fff7a2;stroke-width:4}
+.netlink{fill:none;stroke:#49d99c;stroke-width:3;stroke-linecap:round;opacity:.8;vector-effect:non-scaling-stroke}.netlink.offline{stroke:#db6076;stroke-dasharray:5 5;opacity:.65}
+@media(max-width:1160px){.table-layout{grid-template-columns:minmax(0,1fr) 235px}.battleboard{grid-template-columns:minmax(0,1fr) 68px minmax(0,1fr)}.internet-spine img{width:55px}.internet-spine:before,.internet-spine:after{display:none}}
+@media(max-width:850px){.table-layout{grid-template-columns:1fr}.sidebar{display:grid;grid-template-columns:1fr 1fr}.sidebar>.panel:last-child{grid-column:1/-1}.battleboard{height:520px}.hand{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto}.card{flex:none}}
+@media(max-width:540px){.wrap{padding:7px}.battleboard{height:430px;grid-template-columns:minmax(0,1fr) 48px minmax(0,1fr);padding:5px}.internet-spine img{width:40px}.internet-spine span{font-size:8px}.network-heading{padding:5px;font-size:9px}.board-classes .employee{font-size:8px}.table-bottom{display:none}.sidebar{display:flex}.score .big{font-size:19px}}
+
+/* v0.5: permanent slots, drop zone, event stack */
+.zone-slots{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:9px 12px;border-top:1px solid #28454b;background:#0b1722}
+.slot-wrap .slot-title{font-size:10px;color:#9fbbcb;text-transform:uppercase;font-weight:800;letter-spacing:.6px;margin-bottom:5px}
+.slot-strip{display:flex;gap:6px;min-height:65px}
+.slot{width:50%;max-width:140px;border:1px dashed #426079;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:10px;color:#829caa;text-align:center;padding:5px;min-width:0;background:#132435}
+.slot.filled{border-style:solid;color:#e4f1fa;cursor:pointer;justify-content:flex-start}
+.slot img{width:35px;height:52px;object-fit:contain;flex-shrink:0;margin-right:5px}
+.slot.selected{outline:2px solid #ffcb6a}
+.dropzone{margin:10px 0;border:2px dashed #66869c;background:#172b3a;border-radius:12px;min-height:89px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:2px;cursor:pointer;transition:background .15s,border-color .15s}
+.dropzone.over{background:#25503f;border-color:#50e5ad}.dropzone b{color:#d8f2ff}.dropzone small{color:#9cb7c7}
+.drag-target{outline:2px dashed #ffd078;outline-offset:2px}
+.event-zone{display:flex;align-items:center;gap:8px;padding:8px 12px;border-top:1px solid #345268;background:#152231;min-height:58px}
+.event-zone img{width:28px;height:44px;object-fit:contain}.event-zone b{font-size:11px;color:#8bd9f8}.event-zone small{color:#91a6b7}
+.audit-dialog{max-width:750px;width:min(94vw,750px);padding:0;overflow:hidden}
+.audit-header{display:flex;gap:13px;align-items:center;padding:17px 20px;border-bottom:1px solid #47657c;background:#182a39}
+.audit-header img{width:66px;height:98px;object-fit:contain}.audit-header h2{margin:0 0 4px;color:#ffb0b8}.audit-content{padding:16px 20px}
+.audit-stack{display:flex;gap:8px;flex-wrap:wrap;padding:8px 0}.audit-stack .stack-card{display:flex;align-items:center;gap:5px;border:1px solid #4c647c;padding:6px 8px;border-radius:8px;background:#112535;font-size:12px}.audit-stack img{width:27px;height:39px;object-fit:contain}
+.audit-choices{display:grid;grid-template-columns:repeat(auto-fill,minmax(91px,1fr));gap:10px;max-height:260px;overflow-y:auto;margin:12px 0}
+.audit-choices button{padding:5px;text-align:center;border-color:#467a88;background:#122835;font-size:11px}.audit-choices button.checked{outline:3px solid #6cf3b5;background:#205342}.audit-choices img{width:68px;max-width:100%;height:105px;object-fit:contain;display:block;margin:auto}
+.audit-buttons{display:flex;gap:9px;flex-wrap:wrap;justify-content:flex-end;margin:12px 0}
+.audit-buttons button{display:flex;align-items:center;gap:7px}.audit-buttons img{width:23px;height:34px;object-fit:contain}
+.board-classes{display:none}.network-side{min-height:0}.network-svg{flex:1}.battleboard{height:clamp(560px,64vh,850px)}
+@media(max-width:1050px){.zone-slots{grid-template-columns:1fr}.slot-strip{min-height:54px}.battleboard{height:650px}}
+
+/* v0.6: safe drag targeting, visual previews, vertical network */
+.placement-hint{padding:10px 12px;margin:8px 0 11px;border:1px solid #37695d;border-radius:9px;background:#102f2a;color:#b8f6da;font-weight:650;font-size:12px;transition:background .16s,border-color .16s}
+.placement-hint.warning{border-color:#ffaa65;background:#4a3427;color:#ffe4bc}
+.card{transition:transform .17s ease,box-shadow .17s ease,outline-color .17s ease;touch-action:pan-y;user-select:none;cursor:grab}
+.card:active{cursor:grabbing}.card.dragging{opacity:.48;transform:scale(.96)}.card.active{outline:3px solid #ffdb7b;box-shadow:0 0 18px #ffdb7b55;transform:translateY(-8px)}
+.node-svg .node-frame{transition:stroke .15s ease,stroke-width .15s ease,fill .15s ease}
+.node-svg.drag-legal .node-frame{stroke:#ffdf77;stroke-width:5;fill:#24443b}
+.network-svg.board-ready{outline:2px dashed #ffd77277;outline-offset:-7px;border-radius:9px;background:#2d503323}
+.event-zone.event-ready,.event-zone:hover:has(+.nothing){border-color:#ffd078}
+.slot-strip.class-ready{outline:2px dashed #ffd078;outline-offset:2px;border-radius:6px}
+.card:focus-visible,.node-svg:focus-visible{outline:3px solid #ffd078;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.card,.node-svg .node-frame{transition:none}}
+
+/* v0.7 — full viewport desktop layout. No document scroll on desktop. */
+@media(min-width: 851px){
+ html,body{height:100%;max-height:100%;overflow:hidden}
+ body{display:flex;flex-direction:column;min-height:0}
+ header{height:48px;flex:0 0 48px;padding:5px 14px}
+ header .brand{font-size:18px}
+ header button{padding:5px 10px;font-size:12px}
+ .wrap{height:calc(100dvh - 48px);min-height:0;flex:1;display:grid;grid-template-rows:54px minmax(0,1fr) minmax(120px,22vh);gap:8px;padding:8px 12px}
+ .overview{min-height:0;gap:8px}
+ .score{padding:4px 12px;border-radius:9px}
+ .score .big{font-size:22px}
+ .centerhead{padding:2px 10px;min-width:200px;border-radius:9px}
+ .centerhead strong{font-size:14px}
+ .centerhead img{height:40px!important;width:28px!important}
+ .chip{padding:2px 7px;font-size:10px}
+ .table-layout{min-height:0;margin:0;gap:8px;grid-template-columns:minmax(0,1fr) clamp(220px,18vw,280px)}
+ .battlefield{min-height:0;height:100%;display:flex;flex-direction:column}
+ .battlefield>.panehead{flex:0 0 auto;min-height:30px;padding:5px 10px}
+ .panehead b{font-size:12px}
+ .battleboard{height:auto!important;min-height:0!important;flex:1;min-width:0;padding:5px;grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr);gap:4px}
+ .network-side{height:100%;min-height:0!important}
+ .network-heading{min-height:25px;padding:4px 8px;font-size:11px}
+ .network-svg{min-height:0;flex:1;height:100%;width:100%}
+ .internet-spine img{width:51px;max-height:84px}
+ .internet-spine{font-size:9px}
+ .internet-spine:before,.internet-spine:after{display:none}
+ .zone-slots{padding:4px 6px;gap:6px;min-height:0;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .slot-wrap .slot-title{font-size:8px;margin-bottom:2px;letter-spacing:0}
+ .slot-strip{min-height:36px;gap:3px}
+ .slot{min-height:35px;max-width:none;padding:2px 3px;font-size:9px}
+ .slot img{width:20px;height:29px;margin-right:2px}
+ .table-bottom{flex:none;padding:3px 10px;font-size:10px;white-space:nowrap;overflow:hidden}
+ .event-zone{flex:0 0 33px;min-height:0;padding:3px 9px;overflow:hidden}
+ .event-zone img{width:18px;height:25px}
+ .sidebar{display:flex!important;flex-direction:column;min-height:0;height:100%;gap:7px;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin}
+ .sidebar .panel{flex:none}
+ .sidebar .actions{padding:8px}
+ .sidebar .actions .panehead{padding:0 0 5px!important}
+ .sidebar .btnrow{gap:5px;margin:5px 0}
+ .sidebar .btnrow button{font-size:11px;padding:5px 4px;min-height:29px}
+ .guide{min-height:0;margin:5px 0;padding:7px;font-size:11px}
+ .placement-hint{font-size:10px;padding:5px 7px;margin:5px 0}
+ .wide-end{padding:8px;font-size:13px}
+ .dropzone{min-height:48px;margin:6px 0;padding:5px 3px;font-size:11px}
+ .dropzone small{font-size:9px}
+ .sidebar .actions>.line{margin:6px 0}
+ .sidebar .actions>small{font-size:10px}
+ .inspector{min-height:50px;padding:6px;font-size:10px;gap:6px}
+ .inspector img{width:35px;max-height:53px}
+ .log{max-height:120px;padding:5px 8px;overflow:auto}
+ .log div{font-size:10px;padding:4px 0}
+ .handbar{height:100%;min-height:0;margin:0;display:flex;flex-direction:column}
+ .handbar .panehead{flex:0 0 28px;padding:5px 12px}
+ .hand{min-height:0;flex:1;overflow-x:auto;overflow-y:hidden;flex-wrap:nowrap;align-items:center;justify-content:center;padding:5px;gap:6px}
+ .hand .card{flex:0 0 auto;width:auto;height:100%;aspect-ratio:0.66;min-height:0;max-width:104px;padding:3px;gap:2px;overflow:hidden}
+ .hand .card-art{height:auto;min-height:0;max-height:none;max-width:100%;flex:1;object-fit:contain}
+ .hand .card b{font-size:9px;padding:0 2px;line-height:1.1}
+ .hand .card small{font-size:8px;padding:0 2px 1px;line-height:1.1}
+ .footer{display:none}
+}
+@media (min-width:851px) and (max-height:740px){
+ .wrap{grid-template-rows:45px minmax(0,1fr) minmax(104px,20vh);gap:5px;padding:5px 9px}
+ header{height:42px;flex-basis:42px}
+ .wrap{height:calc(100dvh - 42px)}
+ .score .big{font-size:19px}
+ .battlefield>.panehead{min-height:25px}
+ .zone-slots{grid-template-columns:1fr 1fr}
+ .slot{min-height:30px}.slot-strip{min-height:31px}
+ .table-bottom{display:none}
+ .event-zone{flex-basis:28px}
+ .sidebar .actions>small{display:none}
+ .log{max-height:75px}
+}
+@media(max-width:850px){
+ /* On genuinely narrow screens, scrolling is preferable to microscopic cards. */
+ .battleboard{height:clamp(380px,65vh,650px);min-height:0}
+}
+
+/* v0.10 — larger Classification zones, clean card dock, Audit board target */
+@media(min-width:851px){
+ .wrap{grid-template-rows:54px minmax(0,1fr) minmax(145px,23vh)}
+ .zone-slots{grid-template-columns:minmax(0,1.45fr) minmax(0,.55fr);gap:6px;padding:7px}
+ .slot-wrap .slot-title{font-size:9px;margin-bottom:4px;white-space:nowrap}
+ .slot-strip{min-height:82px;align-items:stretch;gap:6px}
+ .slot{min-height:80px;width:50%;font-size:10px;max-width:none}
+ .slot.filled{flex-direction:column;justify-content:center;gap:2px;padding:3px;overflow:hidden}
+ .slot.filled img{height:57px;width:40px;object-fit:contain;margin:0}
+ .slot.filled span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:9px}
+ .handbar{background:transparent!important;border:0!important;box-shadow:none!important}
+ .handbar .panehead{background:transparent;border-bottom:0}
+ .hand{background:transparent!important;padding:2px 8px 5px;gap:10px}
+ .hand .card{background:transparent!important;border:0!important;box-shadow:none;padding:0;max-width:114px;overflow:visible}
+ .hand .card .card-art{width:100%;object-fit:contain;filter:drop-shadow(0 4px 5px #0009)}
+ .hand .card.active{outline:0;transform:translateY(-5px);filter:drop-shadow(0 0 7px #ffd078)}
+ .hand .card small{display:none}.hand .card-art{background:transparent!important;border:0!important;border-radius:0!important;max-height:100%;height:100%;width:100%;object-fit:contain}.hand .card{border:0!important;background:none!important;outline:none!important;box-shadow:none!important}.hand .card.active{filter:drop-shadow(0 0 7px #ffd078)}
+}
+.audit-board-ready{outline:3px dashed #ffc366bb;outline-offset:-5px;border-radius:8px;background:#6c52331d;cursor:crosshair}
+.network-side.rival:has(.audit-board-ready){box-shadow:inset 0 0 0 2px #ffc36655}
+@media(min-width:851px) and (max-height:760px){.slot-strip{min-height:57px}.slot{min-height:56px}.slot.filled img{height:35px;width:28px}.zone-slots{padding:3px 5px}.wrap{grid-template-rows:45px minmax(0,1fr) minmax(115px,22vh)}}
+
+/* v0.10 card-only dock, visible debuffs and larger employees */
+@media(min-width:851px){.handbar,.handbar .panehead,.hand{background:transparent!important;box-shadow:none!important;border-color:transparent!important}.hand .card{padding:0!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important}.hand .card .card-art{background:none!important;border:0!important;border-radius:0!important;height:100%!important;object-fit:contain!important}.hand .card small{display:none!important}.zone-slots{grid-template-columns:minmax(0,1.7fr) minmax(0,.3fr)}.slot-strip{min-height:88px}.slot{min-height:85px}.slot.filled img{height:72px;width:48px}.network-svg .debuff-overlay image{filter:drop-shadow(0 0 3px #000)}.network-svg .node-svg{touch-action:none}.sidebar #difficulty{font-size:10px}}
+
+/* v0.10 - visible, mouse-following drag preview */
+#drag-avatar{position:fixed;left:0;top:0;width:99px;height:auto;max-height:155px;object-fit:contain;z-index:100000;pointer-events:none;opacity:.94;filter:drop-shadow(0 14px 18px #000e) drop-shadow(0 0 9px #4be9a7c0);transform:translate(-50%,-45%);display:none;will-change:left,top}
+#drag-avatar.visible{display:block}
+.node-svg.pointer-valid .node-frame,.node-svg.drag-legal .node-frame,.node-svg.drop-target .node-frame{stroke:#ffd96d;stroke-width:5}
+.is-dragging .network-side.yours{box-shadow:inset 0 0 0 2px #49d79d55}
+
+/* v0.11: pointer drag and event feedback */
+.hand .card{touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+.hand .card img{pointer-events:none;user-select:none;-webkit-user-drag:none}
+body.drag-active,body.drag-active *{cursor:grabbing!important}
+#drag-avatar{transition:none;opacity:1;filter:drop-shadow(0 16px 19px #000f) drop-shadow(0 0 12px #70edbd);z-index:99999}
+#event-toast{position:fixed;top:14%;left:50%;transform:translate(-50%,-18px) scale(.94);opacity:0;z-index:100005;pointer-events:none;background:#1b1923f5;border:2px solid #ffb962;color:#fff;border-radius:16px;padding:16px 24px;max-width:min(550px,90vw);text-align:center;box-shadow:0 20px 65px #000c;transition:transform .22s,opacity .22s}
+#event-toast.active{transform:translate(-50%,0) scale(1);opacity:1}
+#event-toast b{display:block;font-size:22px;margin-bottom:5px}
+#event-toast small{color:#f8d9a0}
+.network-side.shield-flash{animation:shieldflash .75s ease-in-out 2}
+@keyframes shieldflash{0%,100%{box-shadow:inset 0 0 0 1px #77b7ff22}40%{box-shadow:inset 0 0 0 6px #82bbff,0 0 50px #82bbff9a}}
+.hunter-dialog{width:min(740px,94vw);max-width:740px}
+.hunter-dialog .audit-header{border-color:#4c98cb}
+.hunter-counter-stack{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px;margin:20px auto}
+.hunter-counter-stack img{width:80px;max-height:135px;object-fit:contain;animation:hunterplay .33s backwards;filter:drop-shadow(0 8px 8px #000a)}
+.hunter-counter-stack .counter-arrow{font-size:25px;color:#98c6f8}
+@keyframes hunterplay{from{opacity:0;transform:translateY(-30px) rotate(-13deg) scale(1.2)}to{opacity:1;transform:translateY(0) rotate(0deg) scale(1)}}
+.hunter-buttons{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:15px 0}
+.hunter-buttons button{padding:13px 18px}
+.hunter-buttons button:disabled{opacity:.4}
+.hunter-replace-options{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;padding:15px 0}
+.hunter-replace-options button{display:flex;flex-direction:column;align-items:center;gap:9px;padding:10px;background:#132b38;border:2px solid #4b9ec6;border-radius:13px;color:white;cursor:pointer;max-width:185px}
+.hunter-replace-options button:hover{border-color:#9df0ca;box-shadow:0 0 18px #79f5cb70;transform:translateY(-3px)}
+.hunter-replace-options img{width:120px;height:175px;object-fit:contain}
+.hunter-replace-options span{font-size:11px;font-weight:800}
+
+/* WIRED v0.14 — premium single-viewport UI. Actual card faces stay 678:1054. */
+:root{--face-ratio:678 / 1054;--full-card-height:clamp(110px,18.5dvh,190px);--full-card-width:calc(var(--full-card-height)*678/1054);--ui-cyan:#55e9dc;--ui-pink:#fb6c9c}
+body{background:radial-gradient(ellipse at 46% 0%,#163043 0%,#08131f 61%,#07121c 100%);color:#eaf7f8}
+header{background:#091520ef;border-bottom:1px solid #25556a;box-shadow:0 5px 28px #0006}
+header .brand{font-weight:900;letter-spacing:2.7px}
+header .brand span{color:#73e9d0}
+.score{background:linear-gradient(112deg,#112739,#0e1d30);border-color:#28667b}
+.score.current{border-color:#41dcc9;box-shadow:inset 0 0 15px #2af4c20c}
+.centerhead{background:#12283c;border-color:#315e76}
+.battlefield{border-color:#24596c;background:linear-gradient(145deg,#102538,#0a1724);box-shadow:0 10px 28px #0005}
+.network-side.yours{border-color:#239e91;background:linear-gradient(180deg,#0b33372e,#071c2d85)}
+.network-side.rival{border-color:#a94c72;background:linear-gradient(180deg,#42213c35,#1b162c54)}
+.network-heading{color:#63e9cc;border-bottom-color:#247d7a}
+.network-side.rival .network-heading{color:#ff91b9;border-bottom-color:#933b65}
+.network-svg{background-image:linear-gradient(#5e9caa08 1px,transparent 1px),linear-gradient(90deg,#5e9caa08 1px,transparent 1px);background-size:24px 24px}
+.sidebar{overflow:hidden!important;min-height:0}
+.activity-panel{display:flex;flex-direction:column;min-height:0;height:100%;background:linear-gradient(#102638,#0a1928);border-color:#32627a}
+.activity-panel .panehead{padding:11px 13px;flex:0 0 auto;border-bottom-color:#2b5269}
+.activity-panel .log{flex:1;max-height:none;min-height:0;overflow-y:auto;padding:8px 11px}
+.activity-panel .log div{padding:9px 3px;border-bottom:1px solid #263e4e;color:#c3dce5}
+.zone-slots{grid-template-columns:minmax(0,1fr) clamp(68px,20%,105px)!important;gap:9px;background:#091a288c;overflow:visible;align-items:end}
+.slot-wrap{min-width:0}
+.slot-wrap .slot-title{font-size:9px;line-height:1.2;color:#8ce4dc;white-space:normal}
+.network-side.rival .slot-title{color:#ff9cc4}
+.slot-strip{height:var(--full-card-height)!important;min-height:0!important;display:flex;justify-content:center;gap:9px;align-items:center;overflow:visible}
+.slot{height:var(--full-card-height)!important;min-height:0!important;max-height:none!important;aspect-ratio:var(--face-ratio)!important;min-width:0;max-width:none!important;width:auto!important;flex:0 1 var(--full-card-width);padding:0!important;background:linear-gradient(160deg,#152d3d,#102230);border:1px dashed #3b7889;border-radius:8px;font-size:11px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.slot.filled{border:0;background:none;display:block;cursor:pointer;box-shadow:0 0 0 1px #2c6e87;border-radius:5px}
+.slot.filled img{display:block;width:100%!important;height:100%!important;max-width:100%;object-fit:contain;margin:0!important;aspect-ratio:var(--face-ratio)}
+.slot.filled:hover{box-shadow:0 0 0 2px #a6ffff,0 0 14px #4af1d955}
+.slot-strip .slot:only-child{aspect-ratio:auto!important;width:100%!important;flex:1;min-height:0;height:var(--full-card-height)!important;max-height:none;overflow:hidden;font-size:10px;padding:6px!important}
+.handbar{border:1px solid #246477!important;background:linear-gradient(95deg,#0e2637d9,#0c1d2bcc)!important;box-shadow:0 4px 20px #0003!important;overflow:visible}
+.handbar .panehead{border:0!important;background:none!important}
+.hand-row{display:flex;min-height:0;flex:1;gap:10px;align-items:center;justify-content:center;padding:4px 10px 8px}
+.hand{flex:1;min-width:0;min-height:0;overflow-x:auto;overflow-y:visible;justify-content:center;align-items:center;gap:9px;padding:0!important}
+.hand .card{flex:0 0 var(--full-card-width)!important;width:var(--full-card-width)!important;max-width:none!important;height:var(--full-card-height)!important;aspect-ratio:var(--face-ratio)!important;min-height:0;transition:filter .12s,transform .12s}
+.hand .card-art{width:100%!important;height:100%!important;object-fit:contain!important;aspect-ratio:var(--face-ratio)}
+.hand-actions{flex:0 0 clamp(138px,15vw,206px);min-width:0;align-self:center;position:relative;display:flex;flex-direction:column;gap:5px}
+.hand-actions .moves-display{font-size:12px;font-weight:800;color:#8df5c5;text-align:center;letter-spacing:1.3px}
+.hand-actions .wide-end{padding:10px 5px;font-size:14px;letter-spacing:.7px;background:linear-gradient(#169b76,#077558);border:1px solid #62e5c0;box-shadow:0 0 11px #14cf9b30}
+.hand-actions>button:not(.primary){background:#142c3b;padding:5px 7px;font-size:11px}
+.hand-actions details{position:relative;font-size:11px}
+.hand-actions summary{cursor:pointer;list-style:none;text-align:center;color:#c3d7e8;font-weight:700;padding:5px;border:1px solid #33596a;border-radius:6px;background:#152a3b}
+.hand-actions summary::-webkit-details-marker{display:none}
+.advanced-content{position:absolute;right:0;bottom:calc(100% + 8px);width:min(290px,70vw);max-height:65dvh;overflow-y:auto;z-index:100;border:1px solid #4899a8;background:#102638f7;padding:12px;border-radius:12px;box-shadow:0 14px 28px #000c}
+.advanced-content .btnrow{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.advanced-content .btnrow button{font-size:11px;padding:7px 4px}
+.advanced-content .guide,.advanced-content .placement-hint{margin:5px 0;min-height:0;padding:7px;font-size:11px}
+.advanced-content .dropzone{min-height:55px;margin:7px 0}
+@media(min-width:851px){
+ html,body{height:100%;max-height:100%;overflow:hidden}
+ .wrap{grid-template-rows:54px minmax(0,1fr) clamp(150px,24dvh,225px)!important;gap:8px;padding:8px 12px}
+ .table-layout{grid-template-columns:minmax(0,1fr) clamp(190px,18vw,276px)}
+ .battleboard{grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr);padding:7px;gap:5px}
+ .zone-slots{flex:0 0 auto;padding:6px 8px 8px;max-height:calc(var(--full-card-height) + 42px)}
+ .slot-wrap .slot-title{margin-bottom:4px}
+ .handbar{min-height:0}
+ .handbar .panehead{flex:0 0 25px;padding:5px 12px}
+ .hand-row{min-height:0}
+ .hand{overflow-y:hidden}
+ .hand .card{height:min(var(--full-card-height),100%)!important;aspect-ratio:var(--face-ratio)}
+}
+@media(min-width:851px) and (max-height:760px){:root{--full-card-height:clamp(102px,17.5dvh,148px)}.wrap{grid-template-rows:43px minmax(0,1fr) clamp(133px,23dvh,175px)!important}.activity-panel .log div{padding:5px 3px}}
+@media(min-width:851px) and (max-width:1110px){:root{--full-card-height:clamp(100px,15dvh,150px)}.slot-strip{gap:4px}.zone-slots{grid-template-columns:minmax(0,1fr) 60px!important;gap:3px}}
+@media(max-width:850px){.hand-row{flex-direction:column}.hand-actions{width:100%;flex:none;display:flex;flex-direction:row;justify-content:center;flex-wrap:wrap}.hand-actions details{align-self:center}.slot-strip{height:125px!important}.slot{height:125px!important}.activity-panel{min-height:130px}}
+@media(prefers-reduced-motion:reduce){.hand .card,.slot.filled{transition:none!important}}
+
+
+/* v0.14: card-shaped discard target and accurate topology-selection modal */
+.hand-discard{flex:0 0 auto;width:clamp(74px,6.2vw,100px);height:min(var(--full-card-height),100%);aspect-ratio:var(--face-ratio);border:2px dashed #638394;border-radius:9px;color:#9eb8c7;background:linear-gradient(145deg,#122230,#0b1b27);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;cursor:pointer;transition:border-color .15s,background .15s,transform .15s;color-scheme:dark;min-height:100px;align-self:center;text-align:center}
+.hand-discard:hover,.hand-discard.over{border-color:#4ee7b1;background:#123d36;transform:translateY(-2px);color:#91f9d9;box-shadow:0 0 0 2px #35ce9533}
+.hand-discard b{font-size:11px;letter-spacing:1px}.hand-discard span{font-size:10px;color:#84a7b6}
+.connect-dialog{max-width:820px;width:min(94vw,820px);max-height:min(90dvh,800px);padding:0;overflow:hidden;border-radius:16px;border:1px solid #3a9caa;background:#0b1a28;color:#eff9ff;box-shadow:0 32px 120px #000e}
+.connect-dialog::backdrop{background:#020b14dc;backdrop-filter:blur(4px)}
+.connect-top{display:flex;justify-content:space-between;gap:18px;align-items:start;padding:19px 22px 8px;border-bottom:1px solid #22435a}
+.connect-top h2{font-size:21px;margin:3px 0}.connect-top p{margin:5px 0 12px;color:#bfd3de;font-size:12px}
+.connect-eyebrow{color:#6ee6cc;font-weight:800;font-size:10px;letter-spacing:1.5px}
+.connect-close{padding:5px 10px;font-size:18px}
+.connect-map-wrap{margin:14px 20px 8px;background:radial-gradient(ellipse at center,#123d4244,transparent 75%),linear-gradient(135deg,#0e2c34,#0d1d30);border:1px solid #326173;border-radius:12px;padding:12px;min-height:230px}
+.connect-map-label{font-size:10px;font-weight:800;letter-spacing:1.2px;color:#77cfc8;padding-bottom:6px}
+.connect-map{display:block;width:100%;height:clamp(240px,43dvh,410px);overflow:hidden}
+.connect-map .preview-node{cursor:default}
+.connect-map .preview-node.eligible{cursor:pointer}
+.connect-map .preview-node .preview-card{opacity:.34}
+.connect-map .preview-node.eligible .preview-card{opacity:1}
+.connect-map .preview-node.eligible:hover .preview-frame{stroke:#81ffe4;stroke-width:4}
+.connect-map .preview-node.picked .preview-frame{stroke:#73ffe1;stroke-width:5;fill:#163b37}
+.connect-map .preview-node.eligible .preview-frame{stroke:#45bf9a;stroke-width:2;fill:#163029}
+.connect-map .preview-node.ineligible .preview-frame{stroke:#45566b;stroke-width:1;fill:#101b28}
+.connect-map .preview-link{fill:none;stroke:#538a96;stroke-width:2;opacity:.55}
+.connect-map .preview-node .preview-status{font-size:10px;font-weight:800;fill:#e7ffff;text-anchor:middle;pointer-events:none}
+.connect-map .preview-node .preview-check{font-size:17px;fill:#8affcd;font-weight:900;text-anchor:middle;pointer-events:none}
+.connect-map .preview-node:focus{outline:none}.connect-map .preview-node:focus .preview-frame{stroke:#fff09e;stroke-width:4}
+.connect-footer{padding:12px 20px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.connect-footer #connect-count{color:#c6e9e2;font-size:12px;font-weight:800}.connect-buttons{display:flex;gap:10px}.connect-buttons button{font-size:12px;padding:9px 14px}
+@media(max-height:730px){.connect-map{height:32dvh}.connect-map-wrap{min-height:0}.connect-dialog{max-height:94dvh}}
+@media(max-width:950px){.hand-discard{width:72px;min-height:105px}.connect-dialog{width:96vw}.connect-map{height:36dvh}}
+
+/* v0.16: consistent proportional card affordances and safe pointer targeting */
+.hand .card{position:relative;transition:transform .16s ease,filter .16s ease,opacity .12s ease;transform-origin:center bottom}
+.hand .card:hover{transform:translateY(-9px) scale(1.045);z-index:4;filter:drop-shadow(0 10px 15px #000a)}
+.hand .card.pointer-source{opacity:.35;transform:translateY(-4px)}
+.network-side.drop-zone-valid .network-svg{outline:2px dashed #42d99b88;outline-offset:-3px;border-radius:10px}
+.network-side.rival.drop-zone-valid .network-svg{outline-color:#ffc46eaa}
+.slot-strip.drop-zone-valid{outline:2px dashed #8fe5fb;outline-offset:2px;border-radius:10px}
+.slot.filled.hunt-legal{outline:3px solid #ffbf69;outline-offset:2px;filter:drop-shadow(0 0 9px #ffbf6990);cursor:crosshair}
+.node-svg.pointer-valid .node-frame{stroke:#fff1a6!important;stroke-width:6;filter:drop-shadow(0 0 9px #ffc858)}
+#dropzone.drag-snap{border-color:#f2b870!important;background:#f7a84724!important;transform:scale(1.035)}
+#drag-avatar.drag-invalid{filter:drop-shadow(0 15px 22px #000b) grayscale(.35);opacity:.7}
+#drag-avatar.drag-valid{filter:drop-shadow(0 15px 22px #000e) drop-shadow(0 0 13px #5cfabb);opacity:1}
+#card-peek{display:none;position:fixed;z-index:99998;pointer-events:none;width:175px;max-height:290px;object-fit:contain;filter:drop-shadow(0 16px 20px #000c);border-radius:5px}
+#card-peek.visible{display:block}
+@media(max-width:1100px){#card-peek{width:145px}}
+@media(prefers-reduced-motion:reduce){.hand .card{transition:none}}
+
+/* WIRED launch sequence: original card-back art, reduced-motion accessible */
+#wired-launch{position:fixed;inset:0;z-index:99000;background:radial-gradient(circle at 50% 42%,#163544,#050b12 70%);display:grid;place-items:center;isolation:isolate;overflow:hidden;transition:opacity .45s ease,visibility .45s ease}
+#wired-launch.leave{opacity:0;visibility:hidden;pointer-events:none}
+.wired-launch-inner{text-align:center;display:flex;align-items:center;flex-direction:column;gap:12px}
+.wired-launch-card{width:clamp(110px,18vh,180px);aspect-ratio:678/1054;object-fit:contain;filter:drop-shadow(0 20px 28px #000c);animation:wiredFlyIn 1.05s cubic-bezier(.15,.8,.2,1) both}
+.wired-launch-wordmark{font-size:clamp(36px,7vw,82px);font-weight:950;letter-spacing:.22em;color:#70BD46;text-shadow:none;animation:wiredReveal .7s .7s both;margin-left:.22em}
+.wired-launch-sub{font:600 13px system-ui;letter-spacing:.34em;color:#a6c5bd;animation:wiredReveal .65s 1s both}
+.wired-launch-skip{margin-top:12px;background:#14332c;border:1px solid #3d9471;border-radius:18px;font-size:12px;padding:8px 20px;animation:wiredReveal .5s 1.2s both}
+@keyframes wiredFlyIn{0%{opacity:0;transform:translate3d(-55vw,20vh,0) rotate(-33deg) scale(.25)}65%{opacity:1;transform:translate3d(20px,-8px,0) rotate(7deg) scale(1.08)}100%{transform:translate3d(0,0,0) rotate(0) scale(1)}}
+@keyframes wiredReveal{from{opacity:0;transform:translateY(15px);filter:blur(7px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+@media(prefers-reduced-motion:reduce){.wired-launch-card,.wired-launch-wordmark,.wired-launch-sub,.wired-launch-skip{animation:none!important}}
+
+/* v0.18: Clean, uninterrupted original card faces on the battlefield. */
+.node-svg .node-frame { fill: transparent !important; stroke: transparent !important; stroke-width: 0 !important; filter: none; }
+.node-svg.offline .node-frame, .node-svg.online .node-frame { stroke: transparent !important; }
+.node-svg:hover .node-frame, .node-svg:focus-visible .node-frame,
+.node-svg.target .node-frame, .node-svg.drag-legal .node-frame,
+.node-svg.pointer-valid .node-frame, .node-svg.drop-target .node-frame {
+  fill: transparent !important;
+  stroke: #ffe58b !important;
+  stroke-width: 2.5px !important;
+  filter: drop-shadow(0 0 3px #c89e55);
+}
+.node-svg .equipment-status {font-size: 10px; font-weight: 700; letter-spacing: .25px; pointer-events:none; paint-order:stroke; stroke:#081722; stroke-width:2.5px; stroke-linejoin:round;}
+.node-svg .status-online {fill:#5ce4a7;}
+.node-svg .status-floating {fill:#f4c976;}
+.node-svg .status-offline {fill:#ff8996;}
+.activity-panel .log .log-attack-name{color:#ff657b;font-weight:800}
+
+/* End-of-match presentation: no artwork obscured and usable at 768px. */
+dialog.match-results{width:min(640px,calc(100vw - 28px));max-height:calc(100dvh - 32px);padding:0;border:1px solid #38a5aa;border-radius:18px;background:linear-gradient(160deg,#12364b,#091927 65%);color:#e9fcff;box-shadow:0 32px 100px #000d,0 0 45px #17caca30;overflow:auto}
+dialog.match-results::backdrop{background:rgba(1,8,18,.78);backdrop-filter:blur(8px)}
+.results-header{text-align:center;padding:24px 24px 10px}
+.results-kicker{letter-spacing:.24em;color:#73e0db;font-size:11px;font-weight:900}
+.results-header h2{font-size:clamp(24px,4vw,38px);margin:8px 0;color:#f6fffa}
+.results-header p{color:#b1cdd5;margin:0}
+.results-scores{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px 22px}
+.results-score{background:#0a2435;border:1px solid #326477;border-radius:12px;padding:13px;text-align:center}
+.results-score.won{border-color:#47deaf;box-shadow:inset 0 0 20px #1bbe9140}
+.results-score small{display:block;color:#9dc8cf;letter-spacing:.06em}
+.results-score strong{display:block;font-size:32px;margin-top:7px;color:#fff}
+.results-score span{font-size:12px;color:#bcd8df}
+.results-metrics{padding:8px 22px 16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.results-metric{background:#122f40;border:1px solid #26546b;border-radius:10px;padding:12px 6px;text-align:center}
+.results-metric b{font-size:24px;color:#89efd6;display:block}
+.results-metric small{color:#abc5d0;display:block;line-height:1.4}
+.results-actions{display:flex;gap:12px;padding:0 22px 22px}
+.results-actions button{flex:1;min-height:44px}
+@media(max-width:500px){.results-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.results-actions{flex-direction:column}}
+
+/* v0.23: clear yellow lift / glow in the guided connection chooser. */
+.connect-map .preview-node{transform-box:fill-box;transform-origin:center;transition:transform 160ms ease,filter 160ms ease}
+.connect-map .preview-node.picked{transform:translateY(-9px) scale(1.045);filter:drop-shadow(0 0 7px #ffdb37) drop-shadow(0 0 16px #ffbe33)}
+.connect-map .preview-node.picked .preview-frame,
+.connect-map .preview-node.eligible.picked .preview-frame{stroke:#ffe654;stroke-width:5;fill:#694d0a}
+.connect-map .preview-node.picked .preview-status{fill:#fff2ac}
+.connect-map .preview-node.picked .preview-check{fill:#ffe654;font-size:23px;paint-order:stroke;stroke:#423100;stroke-width:3px}
+@media(prefers-reduced-motion:reduce){.connect-map .preview-node{transition:none}}
+.back-to-launcher{position:fixed;top:7px;right:240px;z-index:60;padding:6px 12px;background:#16374a;color:#bffbe5;border:1px solid #376679;border-radius:7px;font:800 11px Segoe UI,system-ui;text-decoration:none}.back-to-launcher:hover{background:#22536b}@media(max-width:850px){.back-to-launcher{right:140px}}
+
+/* Official Bitcoin-orange coin used wherever BTC is displayed. */
+.bitcoin-icon{display:inline-block!important;vertical-align:-.12em;width:.88em;height:.88em;flex:none;background:center/contain no-repeat url('assets/bitcoin.svg');margin-left:.15em;margin-right:.12em;font-size:1em!important;color:transparent!important}
+.results-score strong .bitcoin-icon{width:.8em;height:.8em;vertical-align:-.07em;margin-left:.22em}
+.score .big .bitcoin-icon{width:.86em;height:.86em;margin-right:0}
+.network-heading .bitcoin-icon{width:1em;height:1em;vertical-align:-.18em}
+
+/* v0.27 — classifications keep original portrait ratio at 67% of the hand size. */
+.zone-slots .slot-wrap:first-child .slot-strip {
+  height:calc(var(--full-card-height) * .67)!important;
+  min-height:0!important;
+  gap:clamp(5px,0.5vw,9px);
+}
+.zone-slots .slot-wrap:first-child .slot-strip .slot {
+  height:calc(var(--full-card-height) * .67)!important;
+  max-height:calc(var(--full-card-height) * .67)!important;
+  width:calc(var(--full-card-width) * .67)!important;
+  max-width:calc(var(--full-card-width) * .67)!important;
+  flex:0 0 calc(var(--full-card-width) * .67)!important;
+  aspect-ratio:678 / 1054!important;
+}
+.zone-slots .slot-wrap:first-child .slot-strip .slot img {
+  width:100%!important;height:100%!important;object-fit:contain!important;
+}
+.zone-slots .slot-wrap:first-child .slot-strip .slot.filled.drop-zone-valid {
+  outline:3px solid #ffe07d;outline-offset:3px;
+  box-shadow:0 0 15px #ffe07d88;
+}
+@media(max-width:850px){
+ .zone-slots .slot-wrap:first-child .slot-strip{height:calc(var(--full-card-height) * .67)!important}
+ .zone-slots .slot-wrap:first-child .slot-strip .slot{height:calc(var(--full-card-height) * .67)!important}
+}
+.moves-display{font-weight:900!important;color:#7bf0ba!important;letter-spacing:.03em}.centerhead small{font-weight:900}</style><link rel="stylesheet" href="effects.css"><style>
+/* WIRED v0.40: global screen wallpaper. Change only assets/ui/screen-background.webp
+   to use another picture. The network play areas deliberately keep their own surfaces. */
+html { min-height:100%; background:#061019; }
+body { min-height:100vh; background-image:linear-gradient(180deg,rgba(3,11,19,.34),rgba(3,11,19,.46)),url('assets/ui/screen-background.webp')!important; background-position:center center!important; background-size:cover!important; background-attachment:fixed!important; background-repeat:no-repeat!important; }
+.network-side,.network-side.rival,.network,.network.enemy { background-color:#0b1e29!important; background-blend-mode:normal!important; }
+.network-side.yours,.network.yours { background-color:#0b2425!important; }
+.network-side.rival,.network.enemy { background-color:#251b2b!important; }
+</style><style>
+/* v0.40 — compact consistent WIRED identity in gameplay headers */
+.wired-identity{display:inline-flex;align-items:center;gap:7px;min-width:0;white-space:nowrap;line-height:1}
+.wired-word{font-weight:950;letter-spacing:.16em;color:#70BD46!important;text-shadow:0 0 12px #70BD4620}
+.wired-symbol{display:inline-block;width:27px;height:27px;object-fit:contain;flex:0 0 auto;vertical-align:middle;filter:drop-shadow(0 0 2px #70BD4633)}
+.wired-slashes{font-size:.96em;color:#c2d7e9;font-weight:800;letter-spacing:.09em;margin-left:2px}
+.wired-meta{color:#9ec0c7;font-size:10px;font-weight:650;letter-spacing:.05em;margin-left:7px;white-space:nowrap}
+header .brand,.topbar .brand{display:flex;align-items:center;gap:9px;flex-wrap:nowrap}
+header .brand .wired-word,.topbar .brand .wired-word{color:#70BD46!important}
+@media(max-width:680px){.wired-symbol{width:20px;height:20px}.wired-meta{font-size:8px;margin-left:2px}.wired-identity{gap:4px}header .brand,.topbar .brand{gap:4px}}
+</style><style>
+/* v0.40 — transparent animated Botnet character and audio, no card frame. */
+.botnet-match-stats>summary{display:none}
+.match-results.botnet-loss .botnet-match-stats>summary{display:list-item;cursor:pointer;margin:0 22px 12px;padding:10px 15px;border:1px solid #315468;border-radius:8px;color:#acc8d4;font-size:12px}
+.match-results.botnet-loss .botnet-match-stats .results-metrics{max-height:190px;overflow:auto;padding-top:0}
+
+.match-results.botnet-loss{border-color:#df3f57;box-shadow:0 28px 110px #000f,0 0 75px #e321453f;}
+.botnet-defeat{display:none;position:relative;overflow:hidden;margin:0 22px 8px;min-height:235px;border:1px solid #d74a596b;border-radius:16px;background:radial-gradient(circle at 50% 35%,#6e122e88,#190d1c 63%,#080f1d 100%);text-align:center;isolation:isolate}
+.match-results.botnet-loss .botnet-defeat{display:flex;align-items:center;justify-content:center;flex-direction:column}
+.botnet-defeat:before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(180deg,transparent 0 5px,#fb38630b 6px 7px);pointer-events:none;z-index:4}
+.botnet-lightning{position:absolute;inset:0;background:radial-gradient(circle at 50% 35%,#ff276b43,transparent 60%);animation:botnet-flicker .23s steps(2,end) infinite;z-index:0}
+.botnet-heads{position:relative;width:min(255px,72vw);height:190px;flex:0 0 auto;background-image:url('assets/animations/botnet-evil-laugh-transparent.gif');background-repeat:no-repeat;background-size:contain;background-position:center;filter:drop-shadow(0 0 16px #ff244b82);z-index:2}
+.botnet-laugh-text{position:relative;font-weight:1000;font-size:clamp(22px,4vw,36px);letter-spacing:.14em;color:#ff6d83;text-shadow:0 0 13px #ff244b9d;transform:rotate(-2deg);animation:botnet-laugh-words .43s ease-in-out infinite alternate;z-index:3}
+.botnet-subtitle{position:relative;margin:3px 8px 11px;font-size:10px;letter-spacing:.18em;font-weight:800;color:#eec2d1;z-index:3}
+.botnet-defeat.is-still .botnet-heads,.botnet-defeat.is-still .botnet-laugh-text,.botnet-defeat.is-still .botnet-lightning{animation:none!important}
+.match-results.botnet-loss .results-header h2{color:#ff667d;text-shadow:0 0 18px #db204b88}
+.match-results.botnet-loss .results-kicker{color:#ffa6b0}
+.botnet-replay{margin:0 22px 12px;display:none;text-align:center;gap:8px;justify-content:center}
+.match-results.botnet-loss .botnet-replay{display:flex}
+.botnet-replay button{padding:8px 15px;font-size:11px}
+@keyframes botnet-laugh{0%{transform:translateY(8px) scale(1.01) rotate(-2deg)}100%{transform:translateY(-7px) scale(1.07) rotate(2deg)}}
+@keyframes botnet-laugh-words{0%{transform:scale(.93) rotate(-4deg)}100%{transform:scale(1.05) rotate(3deg)}}
+@keyframes botnet-flicker{0%,70%{opacity:.36}72%,100%{opacity:.78}}
+@media(max-height:700px){.botnet-defeat{min-height:176px}.botnet-heads{width:174px;height:137px;background-size:contain}.botnet-laugh-text{font-size:22px}}
+@media(prefers-reduced-motion:reduce){.botnet-defeat *{animation:none!important}.botnet-heads{background-image:url('assets/animations/botnet-idle.png')}}
+</style><style>
+/* v0.43 — equally divided player / neutral / opponent battlefield */
+.battleboard{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;padding:8px!important}
+.network-side.yours{background:linear-gradient(160deg,#103e34,#092722)!important;border-color:#2aa678!important}
+.network-side.rival{background:linear-gradient(160deg,#422431,#261822)!important;border-color:#bb5972!important}
+.internet-spine{position:relative;align-self:stretch;justify-self:stretch;border:1px solid #2a799d;border-radius:10px;background:linear-gradient(145deg,#11384d,#0b2239);min-width:0;min-height:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px;color:#8fd7ff;font-size:clamp(10px,1vw,16px);letter-spacing:.14em}
+.internet-spine:before,.internet-spine:after{display:none!important}
+.internet-spine img{width:clamp(54px,7vw,105px);max-height:160px;filter:drop-shadow(0 0 15px #40bfe059)}
+.internet-spine span{font-weight:900}
+.internet-spine::after{content:'NEUTRAL ZONE';display:block!important;position:absolute;top:12px;left:0;right:0;text-align:center;transform:none!important;width:auto!important;height:auto!important;background:none!important;box-shadow:none!important;font-size:11px;color:#83c9e9;letter-spacing:.14em}
+@media(max-width:900px){.battleboard{gap:4px!important;padding:4px!important}.network-heading{font-size:9px;padding:5px}.internet-spine img{width:46px}.internet-spine::after{font-size:8px}}
+</style><link rel="stylesheet" href="network-online-fx.css"><link rel="stylesheet" href="battlefield-ambient.css"><link rel="stylesheet" href="botnet-victory.css"><link rel="stylesheet" href="moves-panel.css"><link rel="stylesheet" href="battlefield-flow.css"><link rel="stylesheet" href="battlefield-414.css"><link rel="stylesheet" href="scoreboard-layout-fix.css"><link rel="stylesheet" href="scoreboard-activity-alignment.css"><link rel="stylesheet" href="online-card-idle.css"><script src="moves-panel.js"></script><style id="wired-v064-header-menu">header .solo-header-menu{display:inline-flex;align-items:center;justify-content:center;padding:9px 13px;border-radius:9px;border:1px solid #36536b;background:#20364b;color:#eaf3fa;text-decoration:none;font:inherit;white-space:nowrap}header .solo-header-menu:hover{filter:brightness(1.25)}header>div:last-child{display:flex;align-items:center;gap:7px;flex-wrap:wrap;justify-content:flex-end}@media(max-width:680px){header .solo-header-menu{padding:7px 9px;font-size:12px}}</style><link rel="stylesheet" href="solo-v068.css"><link rel="stylesheet" href="solo-v069.css"><link rel="stylesheet" href="solo-v071.css"><link rel="stylesheet" href="solo-v083.css"><link rel="stylesheet" href="solo-v084-events.css"><link rel="stylesheet" href="wired-v087-polish.css"><link rel="stylesheet" href="wired-v088-tutorial.css"><link rel="stylesheet" href="shield-announcement.css"><script defer src="shield-announcement.js"></script><link rel="stylesheet" href="wired-v089-chibi.css"><script defer src="wired-v089-chibi.js"></script><link rel="stylesheet" href="wired-v090-style.css"><script defer src="wired-v090-style.js"></script><link rel="stylesheet" href="wired-v091-identity.css"><link rel="stylesheet" href="wired-v0912-scifi-battlefield.css"><link rel="stylesheet" href="wired-v0913-tron-frames.css"><link rel="stylesheet" href="wired-v0914-tron-lite.css"><script defer src="wired-v091-identity.js"></script><script defer src="wired-v0915-ai-pacing.js"></script><script defer src="wired-v0914-hunter.js"></script><link rel="stylesheet" href="wired-v0914-hunter.css"><link rel="stylesheet" href="wired-v0916-turn-highlights.css"><script defer src="wired-v0916-solo-turn.js"></script><link rel="stylesheet" href="wired-v0917-controls.css"><link rel="stylesheet" href="wired-v0917-cameo.css"><script defer src="wired-v0917-ai-speed.js"></script><script defer src="wired-v0917-avatar-size.js"></script><link rel="stylesheet" href="wired-audit-analyst.css"><script defer src="wired-audit-analyst.js"></script><link rel="stylesheet" href="wired-draw-reveal.css"><script defer src="wired-draw-reveal.js"></script><link rel="stylesheet" href="wired-human-leader.css"><link rel="stylesheet" href="wired-sci-fi-prismana-turn.css"><link rel="stylesheet" href="wired-approved-turn-leader.css"><link rel="stylesheet" href="wired-v0918-events.css"><link rel="stylesheet" href="wired-v0987-styles.css"><link rel="stylesheet" href="wired-v09900-release.css"><link rel="stylesheet" href="wired-v09901-dice.css"><script defer src="wired-v0918-events.js"></script><link rel="stylesheet" href="solo-v09909.css"><link rel="stylesheet" href="wired-v09918-backdrop.css"><link rel="stylesheet" href="wired-v09924-ui.css"><link rel="stylesheet" href="wired-v09931-astral.css"><link rel="stylesheet" href="wired-v09932-polish.css"><link rel="stylesheet" href="wired-v09933-popups.css"><link rel="stylesheet" href="wired-v09934-status.css">
+<link rel="stylesheet" href="wired-v09939-results.css"><link rel="stylesheet" href="wired-guide.css"><link rel="stylesheet" href="wired-motion.css"><script src="wired-motion.js"></script><link rel="stylesheet" href="wired-physical-cards.css"><script src="wired-physical-cards.js"></script><link rel="stylesheet" href="wired-dynamic-events.css"><link rel="stylesheet" href="wired-3d-dice.css"><link rel="stylesheet" href="wired-chibi-chat.css"><link rel="stylesheet" href="wired-encounters.css"><link rel="stylesheet" href="wired-event-perch.css"><link rel="stylesheet" href="wired-hotfix5.css"><script src="wired-dialogue.js"></script><script src="wired-dialogue-context.js"></script><script src="wired-chibi-chat.js"></script><script src="wired-encounters.js"></script><link rel="stylesheet" href="wired-decision-actions.css"><link rel="stylesheet" href="wired-hf18-layout.css"><link rel="stylesheet" href="wired-hf19-polish.css"><link rel="stylesheet" href="wired-live-network.css"><link rel="stylesheet" href="wired-attack-status.css"><script src="wired-attack-status.js"></script><link rel="stylesheet" href="wired-hf49.css"><link rel="stylesheet" href="wired-hf53-theme.css"><link rel="stylesheet" href="wired-battle-theme.css"><link rel="stylesheet" href="wired-hf56y-scifi.css"><style>html[data-evolution] a[href="launcher.html"],html[data-evolution] button[onclick="newGame()"],html[data-evolution] button[onclick="rematchNow()"]{display:none!important}</style><script>if(new URLSearchParams(location.search).has("evolution")){document.documentElement.dataset.evolution="1";if(new URLSearchParams(location.search).get("battleground")==="1")document.documentElement.dataset.evolutionBattleground="1";}</script><link rel="stylesheet" href="evolution-contract.css"><script defer src="evolution-characters.js"></script><script defer src="evolution-contract.js"></script><link rel="stylesheet" href="premium.css"><link rel="stylesheet" href="evolution-battleground.css"><script src="evolution-battleground.js" defer></script></head><body class="wired-solo-09909"><div id="wired-opening-cover" aria-hidden="true"></div><div id="event-toast" role="status" aria-live="assertive"></div><img id="drag-avatar" alt="Dragging card" aria-hidden="true"><img id="card-peek" alt="Card preview" aria-hidden="true">
+<header><div class="brand"><span class="wired-identity"><span class="wired-word">WIRED</span><img class="wired-symbol" src="assets/wired-official-logo.png" alt="" aria-hidden="true"><span class="wired-slashes">//</span></span><small class="wired-meta">SOLO VS AI · v0.99.46</small></div><div><button type="button" id="wired-v090-style-open" class="wired-v090-style-open" aria-haspopup="dialog" onclick="WiredV090.openSettings()">◈ STYLE: CLASSIC</button> <button id="fx-sound-toggle" onclick="WiredFX.toggleSound()" title="Toggle sound effects" aria-pressed="true">♪ SOUND ON</button> <button data-wired-guide>HOW TO PLAY</button> <button onclick="newGame()">New game</button> <a href="launcher.html" class="solo-header-menu wired-back-mode wired-header-back" title="Choose game mode" aria-label="Back to WIRED launcher">MENU</a></div></header>
+<div class="wrap"><section class="overview"><div id="score0" class="score"></div><div class="centerhead"><img src="assets/cards/internet.webp" alt="Internet card" style="width:35px;height:55px;object-fit:contain;float:left;margin-right:10px"><small>TURN <span id="turnnum">1</span></small><strong id="phase">BUILD NETWORK</strong><span id="deck" class="chip">Deck: 0</span></div><div id="score1" class="score"></div></section>
+<div class="table-layout"><main class="panel battlefield"><div class="panehead"><b>⚡ NETWORK BATTLEFIELD <span class="muted">/ Auto-Fit</span></b><span class="legend"><span><i class="dot" style="background:#39d99a"></i>Online</span><span><i class="dot" style="background:#ff7486"></i>Offline</span><span class="chip">ALL CARDS IN VIEW ✓</span></span></div>
+<div class="battleboard" id="board"><section class="network-side yours"><div class="network-heading"><b>● YOUR NETWORK</b><span id="yield0">+0 <span class="bitcoin-icon" role="img" aria-label="Bitcoin"></span> / turn</span></div><svg id="svg0" class="network-svg" role="img" aria-label="Your network diagram" preserveAspectRatio="xMidYMid meet" ondragover="allowBoardDrop(event)" ondrop="dropOnBoard(event)" onclick="clickBoardBackground(event)"></svg><div id="zones0" class="zone-slots"></div></section><div class="internet-spine wired-ambient-net"><div class="wired-neutral-core" aria-label="Internet uplink"><div class="wired-neutral-ring"></div><div class="wired-neutral-ring second"></div><i class="wired-neutral-packet"></i><i class="wired-neutral-packet"></i><i class="wired-neutral-packet"></i><img data-wired-neutral-internet src="assets/cards/internet.webp" alt="Internet"><span class="wired-neutral-label">INTERNET UPLINK</span><div class="wired-neutral-heartbeat" aria-hidden="true"></div><small class="wired-neutral-caption">DATA ROUTING</small></div></div><section class="network-side rival"><div class="network-heading"><b>◈ AI NETWORK</b><span id="yield1">+0 <span class="bitcoin-icon" role="img" aria-label="Bitcoin"></span> / turn</span></div><svg id="svg1" class="network-svg" role="img" aria-label="AI network diagram" preserveAspectRatio="xMidYMid meet" ondragover="allowBoardDrop(event,1)" ondrop="dropOnBoard(event,1)" onclick="clickBoardBackground(event,1)"></svg><div id="zones1" class="zone-slots"></div></section></div>
+<div class="table-bottom"><span>Automatic layout: Switch → Cable → Computers</span><span>Select or drag a card onto a glowing valid target · Esc cancels without spending a move</span></div><div class="event-zone" id="eventzone" ondragover="allowEventDrop(event)" ondrop="dropEvent(event)" onclick="clickEventZone()"><b>EVENT AREA</b><small>Audit / counter stack appears here during resolution</small></div></main>
+<aside class="sidebar"><div class="panel activity-panel"><div class="panehead"><b>☷ ACTIVITY LOG</b><small>Latest first</small></div><div id="log" class="log"></div></div></aside></div>
+<div class="panel handbar"><div class="panehead"><b id="handtitle">YOUR HAND</b><span class="chip">Deck / discard: <span id="discardcount">0</span> discarded</span></div><div class="hand-row"><div id="wired-move-meter" class="wired-move-meter" aria-live="polite"></div><div id="hand" class="hand"></div><div class="hand-discard" id="dropzone" role="button" tabindex="0" aria-label="Discard selected card or drop a card here" ondragover="allowDrop(event)" ondragleave="this.classList.remove('over')" ondrop="dropDiscard(event)" onclick="discardSelected()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();discardSelected()}"><svg viewBox="0 0 48 48" aria-hidden="true" width="36" height="36"><path d="M14 13h20M20 9h8M17 15l1 23h12l1-23M22 20v13M26 20v13" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><b>DISCARD</b><span>Drop here</span></div><div class="hand-actions"><button class="primary wide-end" id="end" onclick="endTurn()">END TURN ››</button><button id="discard" onclick="discardSelected()">Discard selected</button><details id="advanced-actions"><summary>More actions <span aria-hidden="true">⌄</span></summary><div class="advanced-content"><div class="guide" id="guide"></div><div class="placement-hint" id="placementhint" aria-live="polite">Select a card to see placement targets.</div><div class="btnrow"><button id="difficulty" onclick="toggleConnectionMode()">GUIDED · ON</button><button id="move" onclick="beginMove()">Relocate</button><button id="cancel" onclick="cancelSelection()">Cancel selection</button><button id="pass" onclick="passTurn()">Pass &amp; draw</button></div></div></details></div></div><div id="inspector" style="display:none"></div></div></div><div class="footer">WIRED Solo vs AI · v0.89 · Branch Alignment + Smart Attacks + Results & Six-Card Deal · Visual auto-connection selector · Official light-mode artwork and 143-card deck. Audit counters are interactive; Head Hunter counters are interactive. Trading remains unimplemented.</div>
+<dialog id="rules" class="wired-tutorial-dialog" onclose="this.querySelector('video')?.pause()"><h2>WIRED — HOW TO PLAY</h2><section class="wired-v088-video-panel" aria-label="Animated how-to-play tutorial">
+ <div class="wired-v088-video-header"><b>▶ HOW TO PLAY — VIDEO GUIDE</b><small>70 seconds · Real WIRED game artwork</small></div>
+ <video id="wired-how-to-play-video" class="wired-v088-tutorial-video" controls preload="metadata" playsinline poster="assets/tutorial/WIRED_How_To_Play_Cover.jpg">
+  <source src="assets/tutorial/WIRED_TCG_How_To_Play.mp4" type="video/mp4">
+  Your browser cannot play the tutorial video. The written rules remain available below.
+ </video>
+ <p class="wired-v088-video-caption">Watch how to earn BTC, connect equipment, repair attacks, use Classifications, and counter Audit and Head Hunter. Animated guide; not a recorded match.</p>
+</section><p>The provided WIRED instructions define a 2–6 player network-building game. This build supports <b>one human against a computer-controlled opponent</b>.</p><ul><li>Each player begins with 6 random cards. Discard any number of cards from your hand for free during your turn, including after running out of moves. Play up to 3 moves per turn, then draw to 6 and score 1 Bitcoin per connected, active computer.</li><li>Connect SWITCH → CABLE → COMPUTER. Cable capacities are 2 or 3.</li><li>Debuffs stack without limit on any equipment and appear sideways over the card until fixed. SECURED fixes one HACKED; TRAINED fixes one NEW HIRE; POWERED fixes one POWER OUTAGE; HELPDESK fixes ALL debuffs on one equipment.</li><li>Floating cables and computers may be placed without connections. Drag floating cards to valid parents to reconnect; invalid drops spend zero moves.</li><li>Guided mode asks for a connection when possible; Pro mode places freely.</li><li>Play up to two employees. Each FIELD TECH grants one equipment-only bonus move per turn. Equipment spends these bonuses first; other Classifications provide protective passives.</li><li>Reach 25 Bitcoin to win. Deck: 143 cards, 18 types, shuffled and shared by both players.</li></ul><p><b>Not yet implemented:</b> player-to-player trading, 4–6 player overtime rules, and house rules. AUDIT includes a two-player HACKED/SECURED response chain and manual computer selection. HEAD HUNTER events use alternating HEAD HUNTER counters. An initiating SEAL THE DEAL cannot be countered; defensive Seal the Deal can be countered by another HEAD HUNTER. Trading is not implemented in Solo. The deck uses the 143-card counts you supplied.</p><button class="primary" onclick="document.getElementById('rules').close()">Understood</button></dialog>
+<dialog id="names"><h2>Start a WIRED match</h2><p>Single-player mode: build your network and compete against an AI opponent.</p><label>Your company <input id="name0" value="Company Alpha" maxlength="26"></label><label>AI company <input id="name1" value="MicroForge AI" maxlength="26"></label><button class="primary" onclick="startGame()">Start match</button></dialog>
+<dialog id="handoff" class="match-results" aria-labelledby="handofftitle">
+ <div class="results-header"><span class="results-kicker">MATCH COMPLETE</span><h2 id="handofftitle">Victory</h2><p id="handoffbody">Final result</p></div>
+ <div id="botnet-defeat" class="botnet-defeat" aria-label="Botnet opponent laughing after defeating the player"><div class="botnet-lightning"></div><div class="botnet-heads" role="img" aria-label="Animated Botnet character made of red computer screens laughing and making evil gestures"></div><div class="botnet-laugh-text">HA! HA! HA!</div><div class="botnet-subtitle">YOUR NETWORK HAS FALLEN</div></div>
+ <div id="botnet-victory" class="botnet-victory" aria-label="Botnet losing power after your victory"><img id="botnet-victory-character" class="botnet-victory-character" alt="Botnet character glitching, losing power and collapsing"><div class="botnet-victory-title">BOTNET DEFEATED</div><div class="botnet-victory-sub">ENEMY NETWORK OFFLINE</div></div>
+ <div class="botnet-replay"><button type="button" id="botnet-laugh-replay" onclick="WiredDefeat.replay()">♪ Replay evil laugh</button></div>
+ <div class="results-scores" id="result-scores"></div>
+ <details id="botnet-match-stats" class="botnet-match-stats" open><summary data-result-action="stats">Battle Stats</summary><div class="results-metrics" id="result-metrics"></div></details>
+ <div class="results-actions"><button data-result-action="new" class="primary" onclick="rematchNow()">↻ New Game</button><button data-result-action="review" onclick="closeHandoff()">Review Battlefield</button><button id="evo-return-map" data-result-action="map" type="button" onclick="returnEvolutionMap()">Return to City Map</button><a data-result-action="menu" href="launcher.html">Main Menu</a></div>
+ </dialog>
+<dialog id="connectmodal" class="connect-dialog" aria-labelledby="connect-title">
+ <div class="connect-top"><div><div class="connect-eyebrow">◈ GUIDED CONNECTION · NO EXTRA CONNECTION MOVES</div><h2 id="connect-title">Connect equipment</h2><p id="connect-help">Choose which cards to connect.</p></div><button type="button" class="connect-close" onclick="finishAutoConnect(true)" aria-label="Skip automatic connection">✕</button></div>
+ <div class="connect-map-wrap"><div class="connect-map-label">YOUR NETWORK · ACTUAL TABLE POSITIONS</div><svg id="connect-map" class="connect-map" preserveAspectRatio="xMidYMid meet" role="group" aria-label="Available equipment in its current board position"></svg></div>
+ <div class="connect-footer"><div id="connect-count" aria-live="polite">0 selected</div><div class="connect-buttons"><button type="button" onclick="finishAutoConnect(true)">KEEP FLOATING · SKIP CONNECTION</button><button type="button" class="primary" id="connect-confirm" onclick="finishAutoConnect(false)">Connect selected · Free</button></div></div>
+ </dialog>
+<dialog id="auditmodal" class="audit-dialog"><div class="audit-header"><img src="assets/cards/audit.webp" alt="Audit"><div><h2>⚠ AUDIT EVENT</h2><div id="audithead"></div></div></div><div id="auditbody" class="audit-content"></div></dialog>
+<dialog id="huntermodal" class="hunter-dialog"><div class="audit-header"><img src="assets/cards/hunter.webp" alt="Head Hunter"><div><h2>HEAD HUNTER EVENT</h2><div id="hunterhead"></div></div></div><div id="hunterbody" class="audit-content"></div></dialog>
+<link rel="stylesheet" href="wired-v0984-dice.css"><script src="wired-ai-rosters.js"></script><script src="wired-theme-audio.js"></script><script src="wired-v0984-dice.js"></script><script src="wired-shared-core.js"></script><script src="wired-dynamic-events.js"></script><script src="wired-themed-announcements.js"></script><script src="wired-dynamic-events-ui.js"></script><script src="wired-shared-actions.js"></script><script src="wired-ai-balance.js"></script><script src="wired-ai-tactics.js"></script><script src="wired-ai-discard.js"></script><script src="strategic-ai.js"></script><script src="effects.js"></script><script src="wired-v087-polish.js"></script><script src="wired-boss-sync-data.js"></script><script src="wired-boss-sync.js"></script><script src="botnet-defeat.js"></script><script src="botnet-victory.js"></script><script src="network-online-fx.js"></script>
+<script>
+const DEF={switch:{label:'SWITCH',icon:'🔀',desc:'Connects directly to Internet',kind:'equipment'},cable2:{label:'CABLE ×2',icon:'🔌',desc:'Holds 2 computers',kind:'equipment'},cable3:{label:'CABLE ×3',icon:'🔌',desc:'Holds 3 computers',kind:'equipment'},computer:{label:'COMPUTER',icon:'💻',desc:'Earns 1 Bitcoin each turn if online',kind:'equipment'},hacked:{label:'HACKED',icon:'☠️',desc:'Disable rival equipment',kind:'action'},outage:{label:'POWER OUTAGE',icon:'⚡',desc:'Disable rival equipment',kind:'action'},newhire:{label:'NEW HIRE',icon:'👤',desc:'Disable rival equipment',kind:'action'},helpdesk:{label:'HELPDESK',icon:'🛠️',desc:'Remove all issues from equipment',kind:'action'},secured:{label:'SECURED',icon:'🛡️',desc:'Remove one HACKED issue',kind:'action'},powered:{label:'POWERED',icon:'🔋',desc:'Remove one POWER OUTAGE issue',kind:'action'},trained:{label:'TRAINED',icon:'🎓',desc:'Remove one NEW HIRE issue',kind:'action'},security:{label:'SECURITY SPECIALIST',icon:'🔐',desc:'Protect against HACKED',kind:'classification'},facilities:{label:'FACILITIES',icon:'🏭',desc:'Protect against POWER OUTAGE',kind:'classification'},supervisor:{label:'SUPERVISOR',icon:'📋',desc:'Protect against NEW HIRE',kind:'classification'},fieldtech:{label:'FIELD TECH',icon:'🧰',desc:'One extra equipment move / turn',kind:'classification'},audit:{label:'AUDIT',icon:'📑',desc:'Return half rival computers to hand',kind:'action'},hunter:{label:'HEAD HUNTER',icon:'🕵️',desc:'Steal a rival employee',kind:'classification'},seal:{label:'SEAL THE DEAL',icon:'🎯',desc:'Unblockable employee theft',kind:'classification'}};
+function art(t){return 'assets/cards/'+t+'.webp'}
+function cardArt(t,extra=''){return `<img class="card-art ${extra}" src="${art(t)}" alt="${esc(d(t).label)}" loading="lazy">`}
+let g=null,selection=null,view='self',idSeq=0;let draggingCard=null,pendingSoloDraw=null;const rand=(n)=>Math.floor(Math.random()*n);const id=()=>++idSeq;
+const fresh=(name)=>({name,score:0,hand:[],equipment:[],classes:[],fieldUsed:0});
+const me=()=>g.players[g.player],them=()=>g.players[1-g.player];const pool=(p)=>p.equipment;const equip=(p,i)=>p.equipment.find(x=>x.id===i);const d=(type)=>DEF[type];const has=(p,type)=>p.classes.some(c=>c.type===type);
+const DECK_COUNTS=WiredSharedCore.DECK_COUNTS;
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=rand(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
+function makeDeck(){return WiredSharedCore.makeDeck()}
+function newGame(){
+ const aiField=document.getElementById('name1');
+ const approvedNames=['classic','scifi','tron','space','fantasy','astral'].flatMap(s=>WiredAIRosters.names(s));
+ if(aiField&&approvedNames.includes(aiField.value.trim()))aiField.value=WiredAIRosters.first(WiredAIRosters.currentStyle());
+ document.getElementById('names').showModal();
+}
+function startGame(){window.WiredMusic?.resumeMatch();
+ const names=[document.getElementById('name0').value||'Company Alpha',document.getElementById('name1').value||WiredAIRosters.first(WiredAIRosters.currentStyle())];
+ document.getElementById('names').close();
+ if(window.WiredFirstRoll){window.WiredFirstRoll.show(names,first=>beginSoloMatch(first),()=>{if(new URLSearchParams(location.search).has('evolution')){parent.postMessage({type:'evolution-forfeit',token:new URLSearchParams(location.search).get('evolution')},location.origin);return;}if(new URLSearchParams(location.search).get('from')==='menu'){if(window.WiredMotion)window.WiredMotion.navigate('launcher.html');else location.href='launcher.html';}else document.getElementById('names').showModal()});return;}
+ beginSoloMatch(0);
+}
+function beginSoloMatch(firstPlayer=0){window.WiredImmersion?.cover();window.WiredPhysical?.reset();window.WiredDrawReveal?.hide();pendingSoloDraw=null;WiredNetworkOnline.reset();WiredDefeat.stop();WiredVictory.stop();document.getElementById('handoff').classList.remove('botnet-win');document.getElementById('handoff').classList.remove('botnet-loss');WiredFX.reset();autoQueue=[];autoStep=null;autoPicked=[];document.getElementById('connectmodal')?.close();idSeq=0;g={players:[fresh(document.getElementById('name0').value||'Company Alpha'),fresh(document.getElementById('name1').value||'Company Beta')],deck:makeDeck(),discard:[],player:firstPlayer,moves:3,turn:1,ended:false,stats:[{moves:0,equipmentPlayed:0},{moves:0,equipmentPlayed:0}],log:[],audit:null,hunter:null};g.evoOpening=new URLSearchParams(location.search).has("evolution");g.wiredProgressionId=g.evoOpening?null:window.WiredProgression?.newMatch();WiredDynamic.init(g,WiredDynamicUI.matchSettings());for(let p of g.players)draw(p,6);document.getElementById('names').close();selection=null;view='self';msg(g.players[firstPlayer].name+' won the dice roll and goes first.');render();document.documentElement.removeAttribute("data-wired-opening");window.WiredImmersion?.refresh();const resume=async()=>{await window.WiredImmersion?.waitVisible();if(firstPlayer===1)window.setTimeout(runAITurn,650)};if(window.EvoLeader)EvoLeader.open(resume);else resume()}
+function draw(p,target){while(p.hand.length<target){if(!g.deck.length){if(!g.discard.length)break;g.deck=shuffle(g.discard.splice(0))}p.hand.push(g.deck.pop())}}
+// Only the human player's refill is held for review; AI draws and initial dealing remain unchanged.
+function revealHumanRefill(p,target,after){
+ const cards=[];while(p.hand.length+cards.length<target){
+  if(!g.deck.length){if(!g.discard.length)break;g.deck=shuffle(g.discard.splice(0))}
+  cards.push(g.deck.pop());
+ }
+ if(!cards.length){after();return}
+ const match=g,pending={cards,player:p};pendingSoloDraw=pending;render();
+ const commit=()=>{if(g!==match||pendingSoloDraw!==pending)return;
+  p.hand.push(...cards);pendingSoloDraw=null;after();};
+ if(!window.WiredDrawReveal?.show(cards,commit))commit();
+}
+function msg(t){g.log.unshift(t);g.log=g.log.slice(0,40)}
+function fieldBonusRemaining(p){return WiredSharedCore.fieldBonus(p)+(window.EvoLeader?.bonus(p)||0)}
+function myMove(isEquipment){if(window.EvoLeader?.spendBonus(isEquipment)){g.stats[g.player].moves++;return true;}if(isEquipment&&WiredSharedCore.fieldBonus(me())>0){me().fieldUsed=Number(me().fieldUsed||0)+1;g.stats[g.player].moves++;g.stats[g.player].fieldTechMoves=(g.stats[g.player].fieldTechMoves||0)+1;return true}if(g.moves>0){g.moves--;g.stats[g.player].moves++;return true}return false}
+function available(isEquipment,type=selection?.type){return !pendingSoloDraw&&!g.dynamic?.pending&&(g.moves>0||(isEquipment&&(WiredSharedCore.fieldBonus(me())>0||window.EvoLeader?.eligibleBonus(type))))}
+function online(p,node,visited=new Set()){return WiredSharedCore.online(p,node,visited)}
+function mineCount(p){return WiredSharedCore.mining(p)}
+// Pure, deterministic tree layout. Coordinates expand as cards are added;
+// independent viewBoxes auto-fit the complete network on either side.
+const CARD_W=77,CARD_H=77*1054/678,ROW_GAP=43,COL_GAP=17,TOP=22;
+// Top-down tree: switches above cables above computers. Each subtree receives
+// the width it needs, so adjacent branches never overlap at their natural size.
+function networkGeometry(p){
+ // Branch-first layout. Measure descendants before placing parents so every
+ // SWITCH is horizontally centered over its CABLES, and every CABLE over its PCs.
+ // Disconnected items remain in their fixed vertical tier, in a separate group.
+ const items=p.equipment,byId=new Map(items.map(n=>[n.id,n]));
+ const switches=items.filter(n=>n.type==='switch');
+ const cables=items.filter(n=>n.type==='cable2'||n.type==='cable3');
+ const computers=items.filter(n=>n.type==='computer');
+ const belongs=(child,parent)=>parent&&child.parent===parent.id;
+ const cableChildren=new Map(cables.map(c=>[c.id,computers.filter(pc=>belongs(pc,c))]));
+ const switchChildren=new Map(switches.map(sw=>[sw.id,cables.filter(c=>belongs(c,sw))]));
+ const attachedCables=new Set([...switchChildren.values()].flat().map(c=>c.id));
+ const attachedComputers=new Set([...cableChildren.values()].flat().map(pc=>pc.id));
+ const floatingCables=cables.filter(c=>!attachedCables.has(c.id));
+ const floatingComputers=computers.filter(pc=>!attachedComputers.has(pc.id));
+ const slot=CARD_W+COL_GAP;
+ const clusterGap=COL_GAP*1.75;
+ // Floating PCs may be visually staged below an unattached Switch. This
+ // assigns them a screen position only; it does NOT connect them or earn BTC.
+ // Prefer an empty Switch, then use a separate lane beside occupied branches.
+ const idleSwitches=switches.filter(sw=>!(switchChildren.get(sw.id)||[]).length);
+ const stagingSwitches=idleSwitches.length?idleSwitches:switches;
+ const staged=new Map(switches.map(sw=>[sw.id,[]]));
+ const ungrouped=[];
+ for(const pc of floatingComputers){
+   const preferred=stagingSwitches.find(sw=>sw.id===pc.parent);
+   const target=preferred|| (stagingSwitches.length?stagingSwitches.reduce((best,sw)=>!best||staged.get(sw.id).length<staged.get(best.id).length?sw:best,null):null);
+   if(target)staged.get(target.id).push(pc);else ungrouped.push(pc);
+ }
+ const cableWidth=c=>Math.max(1,cableChildren.get(c.id).length)*slot;
+ const connectedWidth=sw=>switchChildren.get(sw.id).reduce((sum,c)=>sum+cableWidth(c),0);
+ const switchWidth=sw=>{
+   const connected=connectedWidth(sw),floating=staged.get(sw.id).length*slot;
+   return Math.max(slot,connected+(connected&&floating?floating:0),floating);
+ };
+ const roots=[
+   ...switches.map(sw=>({kind:'switch',card:sw,width:switchWidth(sw)})),
+   ...floatingCables.map(c=>({kind:'cable',card:c,width:cableWidth(c)})),
+   ...ungrouped.map(pc=>({kind:'computer',card:pc,width:slot}))
+ ];
+ const needed=roots.reduce((sum,r)=>sum+r.width,0)+Math.max(0,roots.length-1)*clusterGap;
+ const contentWidth=Math.max(300,needed+TOP*2);
+ const positions=new Map();
+ const rowY=tier=>TOP+tier*(CARD_H+ROW_GAP);
+ const setPos=(card,x,tier)=>positions.set(card.id,{x,y:rowY(tier)});
+ function placeCable(c,left){
+   const pcs=cableChildren.get(c.id),width=cableWidth(c);
+   setPos(c,left+width/2,1);
+   pcs.forEach((pc,i)=>setPos(pc,left+width*(i+.5)/pcs.length,2));
+ }
+ function placeSwitch(sw,left){
+   const width=switchWidth(sw),children=switchChildren.get(sw.id);
+   setPos(sw,left+width/2,0);
+   const connected=connectedWidth(sw);
+   let childLeft=left;
+   for(const cable of children){placeCable(cable,childLeft);childLeft+=cableWidth(cable);}
+   const unconnected=staged.get(sw.id),pcLeft=connected?left+connected:left+(width-unconnected.length*slot)/2;
+   unconnected.forEach((pc,i)=>setPos(pc,pcLeft+slot*(i+.5),2));
+ }
+ let left=(contentWidth-needed)/2;
+ for(const r of roots){
+   if(r.kind==='switch')placeSwitch(r.card,left);
+   else if(r.kind==='cable')placeCable(r.card,left);
+   else setPos(r.card,left+r.width/2,2);
+   left+=r.width+clusterGap;
+ }
+ return {positions,width:contentWidth,height:TOP*2+3*CARD_H+2*ROW_GAP};
+}
+function renderNetworkSvg(p,index){
+ const geo=networkGeometry(p),{positions,width,height}=geo;
+ const svg=document.getElementById('svg'+index);svg.setAttribute('viewBox',`0 0 ${width} ${height}`);
+ const links=[];
+ for(const n of p.equipment){const a=positions.get(n.id),b=positions.get(n.parent);if(!a||!b||!validConnectionType(n.type,equip(p,n.parent)?.type))continue;
+  const x1=b.x, x2=a.x, y1=b.y+CARD_H,y2=a.y;
+  const bend=(y1+y2)/2, offline=!online(p,n);
+  links.push(`<path data-wp-child="${n.id}" data-wp-parent="${n.parent}" class="netlink ${offline?'offline':''}" d="M ${x1} ${y1} C ${x1} ${bend}, ${x2} ${bend}, ${x2} ${y2}"/>`);
+ }
+ const nodes=[];
+ for(const n of p.equipment){const pos=positions.get(n.id);if(!pos)continue;const up=online(p,n),effects=WiredAttackStatus.state(p,n),floating=!effects.length&&n.type!=='switch'&&!validExistingConnection(n,p),x=pos.x-CARD_W/2,y=pos.y;
+  const title=esc(`${d(n.type).label} #${n.id} • ${up?'ONLINE':floating?'FLOATING':'OFFLINE'}${n.issues.length?' • '+n.issues.join(', '):''}`);
+  const potential=isLegalNodeTarget(index,n,selection) || (draggingCard!==null && isLegalNodeTarget(index,n,handSelection(draggingCard))) || (selection?.mode==='relocate-from'&&index===0&&n.type!=='switch');
+  const attackOverlays=n.issues.map((t,j)=>{const many=n.issues.length>3,ow=CARD_W*(many?.48:.63),oh=ow*1.55,ox=x+(CARD_W-ow)/2+(many?0:((j%3)-1)*3),oy=many?y+CARD_H*.12+j*(CARD_H*.54/(n.issues.length-1))-(oh-ow)/2:y+CARD_H*.18+(Math.floor(j/3)*11)+(j%3)*7;return `<g class="debuff-overlay" pointer-events="none"><image data-wp-issue="${t}" href="${art(t)}" x="${ox}" y="${oy}" width="${ow}" height="${oh}" preserveAspectRatio="xMidYMid meet" transform="rotate(90 ${ox+ow/2} ${oy+oh/2})"/><title>${n.issues.length} debuff${n.issues.length>1?'s':''} attached</title></g>`}).join('');
+  nodes.push(`<g data-wm-node="${n.id}"${WiredAttackStatus.attrs(effects,!up&&!floating)} class="node-svg ${up?'online':'offline'} ${potential?'target':''}" style="--wired-idle-delay:-${(n.id % 7)*0.43}s" onclick="selectBoardNode(${index},${n.id})" ondragover="allowNodeDrop(event,${index},${n.id})" ondrop="dropNode(event,${index},${n.id})" onmouseenter="inspectEquipment(${index},${n.id})" onpointerdown="equipPointerDown(event,${index},${n.id})" onpointermove="equipPointerMove(event)" onpointerup="equipPointerUp(event)" onpointercancel="equipPointerCancel(event)" tabindex="0" role="button" aria-label="${title}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectBoardNode(${index},${n.id})}"><title>${title}</title><rect class="node-frame wired-attack-base-frame" x="${x-3}" y="${y-3}" width="${CARD_W+6}" height="${CARD_H+6}" rx="7"/><image class="wired-attack-art" href="${art(n.type)}" x="${x}" y="${y}" width="${CARD_W}" height="${CARD_H}" preserveAspectRatio="xMidYMid meet"/><text class="equipment-status ${up?'status-online':floating?'status-floating':'status-offline'}" x="${x+CARD_W/2}" y="${y+CARD_H+14}" text-anchor="middle">${up?'● ONLINE':floating?'◇ FLOATING':'✕ OFFLINE'}</text>${WiredAttackStatus.effects(effects,x,y,CARD_W,CARD_H)}${attackOverlays}</g>`)
+ }
+ if(!nodes.length)nodes.push(`<text x="${width/2}" y="${height/2}" fill="#9cc9c4" font-size="13" text-anchor="middle" pointer-events="none">${index===0?'SELECT A CARD TO BUILD':'AI has no equipment yet'}</text>`);
+ svg.innerHTML=links.join('')+nodes.join('');
+ document.getElementById('yield'+index).innerHTML=`+${mineCount(p)} <span class="bitcoin-icon" role="img" aria-label="Bitcoin"></span> / turn`;
+ document.getElementById('zones'+index).innerHTML=`<div class="slot-wrap"><div class="slot-title">CLASSIFICATIONS · 2 SLOTS</div><div class="slot-strip" ondragover="allowClassDrop(event,${index})" ondrop="dropClassification(event,${index})" onclick="clickClassificationZone(${index},event)">${[0,1].map(k=>{let c=p.classes[k];return c?`<button class="slot filled"${WiredAttackStatus.pairAttrs(WiredDynamic.protectedPair(g,p,c))} data-wp-class="${c.id}" onclick="event.stopPropagation();selectBoardClass(${index},${c.id})" title="${esc(d(c.type).label)}"><img src="${art(c.type)}" alt="${esc(d(c.type).label)}"></button>`:`<div class="slot">+ Empty</div>`}).join('')}</div></div><div class="slot-wrap"><div class="slot-title">Audit / returned computers</div><div class="slot-strip">${g.audit&&g.audit.defender===index&&g.audit.stage==='select'?`<div class="slot" style="width:100%">${g.audit.selected.map(id=>`<img src=\"${art('computer')}\" style=\"height:37px;width:24px;object-fit:contain\" title=\"Computer #${id}\">`).join('')||'0 selected'} / ${g.audit.required}</div>`:`<div class="slot" style="width:100%">Awaiting event</div>`}</div></div>`;
+}
+
+// The original full card face follows the cursor during all drag operations.
+function showDragAvatar(src,x,y){const a=document.getElementById('drag-avatar');if(!a)return;a.src=src;a.style.left=x+'px';a.style.top=y+'px';a.classList.add('visible')}
+function moveDragAvatar(x,y){const a=document.getElementById('drag-avatar');if(a&&a.classList.contains('visible')){a.style.left=x+'px';a.style.top=y+'px'}}
+function hideDragAvatar(){document.getElementById('drag-avatar')?.classList.remove('visible')}
+document.addEventListener('dragover',e=>{if(draggingCard!==null)moveDragAvatar(e.clientX,e.clientY)},true);
+document.addEventListener('dragend',hideDragAvatar,true);
+// Floating equipment drag: dragging never spends a move until a valid target is released.
+let equipmentDrag=null,suppressNodeClick=false;
+function svgNodeAt(clientX,clientY,side){
+ const el=document.elementFromPoint(clientX,clientY);
+ const node=el?.closest?.('.node-svg');
+ if(!node)return null;
+ const m=/selectBoardNode\((\d+),(\d+)\)/.exec(node.getAttribute('onclick')||'');
+ return m&&Number(m[1])===side?Number(m[2]):null;
+}
+function equipPointerDown(e,side,nodeId){
+ if(side!==0||!g||g.player!==0||g.audit||g.ended||!available(true))return;
+ const node=equip(g.players[0],nodeId);
+ if(!node||node.type==='switch')return;
+ equipmentDrag={side,nodeId,x:e.clientX,y:e.clientY,moved:false};
+ e.currentTarget.setPointerCapture?.(e.pointerId);
+}
+function equipPointerMove(e){
+ if(!equipmentDrag)return;
+ const a=equipmentDrag;
+ if(Math.hypot(e.clientX-a.x,e.clientY-a.y)<7&&!a.moved)return;
+ a.moved=true;
+ showDragAvatar(art(equip(g.players[0],a.nodeId).type),e.clientX,e.clientY);
+ const target=svgNodeAt(e.clientX,e.clientY,0),moving=equip(g.players[0],a.nodeId);
+ const valid=target!==null&&target!==a.nodeId&&validParent(moving.type,equip(g.players[0],target),g.players[0])&&target!==moving.parent;
+ document.getElementById('placementhint').textContent=valid?'Release to connect · 1 move':'Drag onto a compatible parent; release elsewhere to cancel';
+}
+function equipPointerUp(e){
+ if(!equipmentDrag)return;
+ const a=equipmentDrag;equipmentDrag=null;const release=window.WiredPhysical?.releasePoint(document.getElementById("drag-avatar"));hideDragAvatar();
+ if(!a.moved)return;
+ suppressNodeClick=true;setTimeout(()=>suppressNodeClick=false,0);
+ const target=svgNodeAt(e.clientX,e.clientY,0),moving=equip(g.players[0],a.nodeId);
+ if(moving&&target!==null&&target!==a.nodeId&&target!==moving.parent&&validParent(moving.type,equip(g.players[0],target),g.players[0])&&available(true)){
+  window.WiredPhysical?.equipmentDrop(moving.type,moving.id,release);moving.parent=target;myMove(true);selection=null;msg(`Connected floating ${d(moving.type).label} #${moving.id}.`);window.WiredChibiChat?.commentOnAction(g,0,'relocate');render();window.WiredPhysical?.clearManual();
+ }else{gentleHint('No connection made. Floating equipment unchanged; 0 moves spent.');render()}
+}
+function equipPointerCancel(e){equipmentDrag=null;hideDragAvatar();}
+
+let toastHandle=null;
+function eventToast(title,description){
+ const el=document.getElementById('event-toast');if(!el)return;
+ el.innerHTML=`<b>${esc(title)}</b><small>${esc(description)}</small>`;
+ el.classList.remove('active');void el.offsetWidth;el.classList.add('active');
+ if(toastHandle)clearTimeout(toastHandle);
+ toastHandle=setTimeout(()=>el.classList.remove('active'),2100);
+}
+function showShieldWarning(protectedBy,side){
+ const area=document.querySelector(side===0?'.network-side.yours':'.network-side.rival');
+ if(area){area.classList.remove('shield-flash');void area.offsetWidth;area.classList.add('shield-flash');setTimeout(()=>area.classList.remove('shield-flash'),1650)}
+ eventToast('🛡 ATTACK BLOCKED',`${d(protectedBy).label} prevents this attack. No card or MOVE spent.`);
+}
+function selectBoardNode(side,nodeId){
+ if(suppressNodeClick)return;
+ if(side===1&&selection?.mode==='audit-ready'){commitAudit();return;}
+ if(selection && !isLegalNodeTarget(side,equip(g.players[side],nodeId),selection) && selection.mode!=='relocate-from'){
+  gentleHint('Not a valid target — no move spent. Choose a glowing location or cancel.');return;
+ }
+ view=side===0?'self':'enemy';chooseNode(nodeId)
+}
+function selectBoardClass(side,classId){view=side===0?'self':'enemy';chooseClass(classId)}
+function inspectEquipment(side,nodeId){if(!g)return;const p=g.players[side],n=equip(p,nodeId);if(!n)return;let up=online(p,n);document.getElementById('inspector').innerHTML=`<img src="${art(n.type)}" alt=""><div><b>${esc(d(n.type).label)} #${n.id}</b><span class="${up?'good':'bad'}">${up?'● ONLINE':'● OFFLINE'}</span><div class="muted">${esc(d(n.type).desc)}</div>${n.issues.length?`<div class="bad">Issues: ${esc(n.issues.join(', '))}</div>`:''}</div>`}
+function render(){if(!g)return;if(!autoStep&&!pendingSoloDraw&&!g.evoOpening){g.nextId=idSeq+1;WiredDynamic.check(g);WiredDynamic.auto(g,i=>i===1);idSeq=g.nextId-1}let p=g.players[0],enemy=g.players[1];for(let i=0;i<2;i++){let x=g.players[i],el=document.getElementById('score'+i);el.className='score'+(i===0?' current':'');el.innerHTML=`<div class="solo-company"><small>${i===0?'● YOU':'● AI OPPONENT'}</small><div><b>${esc(x.name)}</b></div><small>${x.equipment.filter(e=>e.type==='computer'&&online(x,e)).length} mining computer(s)</small></div><div class="big">${x.score}<span> / ${WiredDynamic.threshold(g)} <span class="bitcoin-icon" role="img" aria-label="Bitcoin"></span></span></div>`}
+document.getElementById('turnnum').textContent=g.turn;document.getElementById('phase').textContent=g.ended?'MATCH COMPLETE':g.player===1?'AI THINKING…':'YOUR TURN';document.getElementById('deck').textContent='Deck: '+g.deck.length;renderNetworkSvg(p,0);renderNetworkSvg(enemy,1);WiredNetworkOnline.observe('solo-player',mineCount(p),document.querySelector('.network-side.yours'));WiredNetworkOnline.observe('solo-ai',mineCount(enemy),document.querySelector('.network-side.rival'));
+
+document.getElementById('discardcount').textContent=g.discard.length;document.getElementById('handtitle').textContent=p.name+' — Hand';WiredMoves.render(document.getElementById('wired-move-meter'),{regular:g.moves,bonus:fieldBonusRemaining(p),bonusMax:p.classes.filter(c=>c.type==='fieldtech').length+(window.EvoLeader?.bonus(p)||0),active:!g.ended&&g.player===0});document.getElementById('hand').innerHTML=p.hand.map((t,i)=>`<button draggable="false" onpointerdown="handPointerDown(event,${i})" onpointerenter="showCardPeek(event,${i})" onpointermove="moveCardPeek(event)" onpointerleave="hideCardPeek()" onfocus="showCardPeek(event,${i})" onblur="hideCardPeek()" class="card ${d(t).kind} ${selection?.index===i?'active':''}" onclick="if(!suppressHandClick)chooseCard(${i})" aria-pressed="${selection?.index===i}" title="Click to select; drag onto highlighted target">${cardArt(t)}<small>${d(t).label} · 1 MOVE</small></button>`).join('')||'<div class="empty">No cards in hand</div>';document.getElementById('log').innerHTML=g.log.map(t=>`<div>${formatActivityLog(t)}</div>`).join('');document.getElementById('guide').innerHTML=guide();document.getElementById('end').disabled=g.ended||g.player!==0||!!autoStep;document.getElementById('placementhint').innerHTML=placementHint();document.getElementById('svg0').classList.toggle('board-ready',['place-switch','place'].includes(selection?.mode)||(draggingCard!==null&&d(me().hand[draggingCard]).kind==='equipment'));document.getElementById('svg1').classList.toggle('audit-board-ready',selection?.mode==='audit-ready'||(draggingCard!==null&&me().hand[draggingCard]==='audit'));document.getElementById('pass').disabled=g.ended||g.player!==0;document.getElementById('move').disabled=g.ended||g.player!==0||!available(true);renderEventZone();renderAuditModal();renderHunterModal();WiredDynamicUI.present(WiredDynamic.publicView(g,0),g.players,0,a=>{g.nextId=idSeq+1;WiredDynamic.respond(g,0,a);WiredDynamic.auto(g,i=>i===1);idSeq=g.nextId-1;selection=null;render();if(!g.dynamic.pending&&g.player===1&&!g.audit&&!g.hunter)setTimeout(runAITurn,300)},g.ended);window.WiredHF49?.render(g.players,0,g.player,g.turn,WiredDynamic.threshold(g),g.deck.length,g.ended);window.WiredPhysical?.update(g.players,0,g.player,g,g.deck.length);window.EvoLeader?.refresh()}
+function guide(){if(g.ended)return 'Game complete. Choose <b>New game</b> to play again.';if(g.hunter)return '<b>HEAD HUNTER EVENT:</b> Respond or pass in the event window.';if(g.audit)return '<b>AUDIT EVENT:</b> Use the event dialog to counter or select computers.';if(g.player===1)return '<b>AI is taking its turn.</b> It may build, repair, attack, or relocate equipment.';if(!selection)return '<b>Choose a card</b> from your hand, or relocate network equipment. Both networks remain visible, so click equipment on the appropriate side.';if(selection.mode==='relocate-from')return 'Select your own <b>CABLE or COMPUTER</b> to relocate.';if(selection.mode==='relocate-to')return 'Select a valid new parent: a SWITCH for a cable, or a CABLE with capacity for a computer.';if(selection.mode==='hunt')return 'Select a rival <b>employee</b> to initiate Head Hunter. The defender may counter with another Head Hunter.';if(selection.mode==='target')return selection.enemy?'Select <b>rival equipment</b> to disable.':'Select <b>your equipment</b> to repair.';if(selection.mode==='place')return 'Drop on empty space for FLOATING equipment, or click a glowing parent to connect. A Computer can sit beneath a Switch but earns no Bitcoin without a Cable.';if(selection.mode==='place-switch')return 'Place SWITCH by clicking the empty player network background.';if(selection.mode==='class-ready')return 'Place this employee in the classification slots below your network.';if(selection.mode==='audit-ready')return 'Click or drop AUDIT anywhere on the AI board. Counterplay begins only after the valid board target is confirmed.';return 'Choose an action.'}
+function formatActivityLog(text){
+  return esc(text).replace(/\b(HACKED|NEW HIRE|POWER OUTAGE)\b/gi,
+    '<span class="log-attack-name">$1</span>');
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function cancelSelection(){selection=null;view='self';render()}
+function discardHandIndex(index){
+ // Discarding is free and does not require any remaining moves.
+ // Invalid/cancelled drags must never mutate the hand or discard pile.
+ if(!g||g.audit||g.hunter||g.player!==0||g.ended||!Number.isInteger(index)||index<0||index>=g.players[0].hand.length)return false;
+ const card=g.players[0].hand.splice(index,1)[0];
+ g.discard.push(card);window.WiredAudio?.play("discard");
+ msg(`${g.players[0].name} discarded ${d(card).label}.`);window.WiredChibiChat?.commentOnAction(g,0,'discard');
+ selection=null;view='self';render();return true;
+}
+function discardSelected(){
+ if(!selection||selection.index===undefined){gentleHint('Select a hand card, or drag any card into the trash slot.');return false;}
+ return discardHandIndex(selection.index);
+}
+function setView(v){view=v;render()}
+function useCard(index){let type=me().hand.splice(index,1)[0];window.WiredAudio?.play(type==="seal"?"seal":"place");if(d(type).kind==='equipment')g.stats[g.player].equipmentPlayed++;if((d(type).kind==='action'&&!['hacked','newhire','outage'].includes(type))||type==='hunter'||type==='seal')g.discard.push(type);myMove(d(type).kind==='equipment');msg(`${me().name} played ${d(type).label}.`);const kind=d(type).kind==='equipment'?'build':['analyst','facilities','fieldtech','security','supervisor','vendor'].includes(type)?'hire':['helpdesk','secured','powered','trained'].includes(type)?'repair':null;if(kind)window.WiredChibiChat?.commentOnAction(g,g.player,kind);selection=null;render()}
+function chooseCard(index){if(g?.hunter||g?.audit)return;
+ if(!g||g.audit||g.ended||g.player!==0||index<0||index>=me().hand.length)return;window.WiredAudio?.play("select");
+ if(selection?.index===index){cancelSelection();return}
+ const type=me().hand[index],spec=d(type);
+ // You may always select and discard any hand card, even with zero moves.
+ // Legal-play functions check moves at the time of actual commitment.
+ selection=handSelection(index);
+ view=selection.enemy?'enemy':'self';render();
+}
+function handSelection(index){
+ const type=g?.players[0].hand[index];if(!type)return null;
+ const spec=d(type),s={index,type};if(window.EvoLeader?.forbidden(type)){s.mode='restricted';return s;}
+ if(type==='switch'){s.mode='place-switch';}
+ else if(type==='audit'){s.mode='audit-ready';}
+ else if(type==='hunter'||type==='seal'){s.mode='hunt';s.enemy=true;}
+ else if(spec.kind==='classification'){s.mode=g.players[0].classes.length>=2?'replace-class':'class-ready';}
+ else if(spec.kind==='equipment'){s.mode='place';}
+ else{s.mode='target';s.enemy=['hacked','outage','newhire'].includes(type)}
+ return s;
+}
+// Auto-attaching never calls myMove(): only the initial card play costs a move.
+// A floating PC includes PCs staged directly under a switch without a cable.
+function floatingNodes(p,type){return p.equipment.filter(n=>n.type===type&&!validExistingConnection(n,p));}
+function validExistingConnection(n,p){if(n.parent===null)return false;const parent=equip(p,n.parent);return !!parent&&validConnectionType(n.type,parent.type)}
+function validConnectionType(type,parentType){return type==='computer'?parentType.startsWith('cable'):type.startsWith('cable')?parentType==='switch':false}
+// Auto-connect decisions are queued after the card is played. They never call myMove().
+// Each step displays the complete current board geometry so choices are grounded in position.
+let autoQueue=[],autoStep=null,autoPicked=[];let autoSwitchChoice=null;
+function queueAutoStep(step){if(step.candidates.length&&step.max>0)autoQueue.push(step)}
+function autoCompleteForNewEquipment(newId){
+ if(!guidedMode||!g||g.player!==0)return;
+ const p=me(),created=equip(p,newId);if(!created)return;
+ if(created.type==='switch'){
+  const cables=p.equipment.filter(n=>n.type.startsWith('cable')&&!validExistingConnection(n,p));
+  queueAutoStep({kind:'children-cables',target:newId,candidates:cables.map(n=>n.id),max:cables.length,label:'floating Cables',followup:true});
+ }else if(created.type.startsWith('cable')){
+  if(!validExistingConnection(created,p)){
+   const switches=p.equipment.filter(n=>n.type==='switch');
+   const availablePCs=floatingNodes(p,'computer');
+   queueAutoStep({kind:'cable-combined',target:newId,candidates:[...switches,...availablePCs].map(n=>n.id),max:created.type==='cable2'?2:3,label:'Switch and Computers'});
+  }else{
+   queueComputersForCable(created.id);
+  }
+ }else if(created.type==='computer'&&!validExistingConnection(created,p)){
+  const cables=p.equipment.filter(n=>n.type.startsWith('cable')&&validParent('computer',n,p));
+  queueAutoStep({kind:'parent-cable',target:newId,candidates:cables.map(n=>n.id),max:1,label:'Cable'});
+ }
+ showNextAutoStep();
+}
+function queueComputersForCable(cableId){
+ const p=me(),cable=equip(p,cableId);if(!cable)return;
+ const cap=cable.type==='cable2'?2:3;
+ const attached=p.equipment.filter(n=>n.type==='computer'&&n.parent===cable.id).length;
+ const floating=floatingNodes(p,'computer');
+ queueAutoStep({kind:'children-computers',target:cable.id,candidates:floating.map(n=>n.id),max:Math.max(0,cap-attached),label:'floating Computers'});
+}
+function showNextAutoStep(){
+ if(autoStep)return;
+ while(autoQueue.length){
+  const next=autoQueue.shift(),p=me(),valid=next.candidates.filter(id=>{
+    const n=equip(p,id),target=equip(p,next.target);if(!n||!target)return false;
+    if(next.kind==='children-cables')return n.type.startsWith('cable')&&!validExistingConnection(n,p);
+    if(next.kind==='children-computers')return n.type==='computer'&&!validExistingConnection(n,p);
+    if(next.kind==='parent-switch')return n.type==='switch';
+    if(next.kind==='cable-combined')return n.type==='switch'||(n.type==='computer'&&!validExistingConnection(n,p));
+    return n.type.startsWith('cable')&&validParent('computer',n,p);
+  });
+  if(!valid.length||next.max<=0)continue;
+  autoStep={...next,candidates:valid};autoPicked=[];autoSwitchChoice=null;renderAutoConnectModal();return;
+ }
+}
+function renderAutoConnectModal(){
+ if(!autoStep)return;
+ const step=autoStep,p=me(),map=document.getElementById('connect-map'),modal=document.getElementById('connectmodal');
+ const geo=networkGeometry(p),{positions,width,height}=geo;
+ map.setAttribute('viewBox',`0 0 ${width} ${height}`);
+ const links=[];
+ for(const n of p.equipment){const a=positions.get(n.id),b=positions.get(n.parent);if(!a||!b||!validConnectionType(n.type,equip(p,n.parent)?.type))continue;
+  const y1=b.y+CARD_H,y2=a.y,bend=(y1+y2)/2;
+  links.push(`<path class="preview-link" d="M ${b.x} ${y1} C ${b.x} ${bend}, ${a.x} ${bend}, ${a.x} ${y2}"/>`);
+ }
+ const nodes=p.equipment.map(n=>{
+  const pos=positions.get(n.id);if(!pos)return '';
+  const eligible=step.candidates.includes(n.id),chosen=autoPicked.includes(n.id)||(step.kind==='cable-combined'&&autoSwitchChoice===n.id),x=pos.x-CARD_W/2,y=pos.y;
+  const label=esc(d(n.type).label),state=online(p,n)?'ONLINE':n.issues.length?'DISABLED':'FLOATING';
+  return `<g class="preview-node ${eligible?'eligible':'ineligible'} ${chosen?'picked':''}" ${eligible?`onclick="toggleAutoCandidate(${n.id})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleAutoCandidate(${n.id})}" role="checkbox" aria-checked="${chosen}" tabindex="0"`:'aria-hidden="true"'} aria-label="${label} #${n.id} ${state}"><title>${label} #${n.id} · ${state}${n.issues.length?' · '+n.issues.length+' debuffs':''}</title><rect class="preview-frame" x="${x-4}" y="${y-4}" width="${CARD_W+8}" height="${CARD_H+8}" rx="7"/><image class="preview-card" href="${art(n.type)}" x="${x}" y="${y}" width="${CARD_W}" height="${CARD_H}" preserveAspectRatio="xMidYMid meet"/><rect x="${x}" y="${y+CARD_H-17}" width="${CARD_W}" height="17" rx="2" fill="${chosen?'#11654b':eligible?'#28564a':'#1b2b38'}"/><text class="preview-status" x="${pos.x}" y="${y+CARD_H-5}">#${n.id} ${eligible?(chosen?'✓ SELECTED':'SELECT'):'· '+state}</text>${chosen?`<text class="preview-check" x="${x+CARD_W-8}" y="${y+18}">✓</text>`:''}</g>`;
+ }).join('');
+ map.innerHTML=links.join('')+nodes;
+ const subject=equip(p,step.target);
+ document.getElementById('connect-title').textContent=step.kind==='children-cables'?'Connect floating Cables':step.kind==='children-computers'?'Connect floating Computers':step.kind==='parent-switch'?'Choose a Switch':step.kind==='cable-combined'?(p.equipment.some(n=>n.type==='switch')?'Connect Cable: Switch + Computers':'Connect Cable to floating Computers'):'Choose a Cable';
+ document.getElementById('connect-help').textContent=(step.kind==='cable-combined'?`Select an optional Switch and up to ${step.max} floating Computers for ${d(subject.type).label} #${subject.id}. A Cable may hold Computers while floating; those Computers stay offline until the Cable reaches a Switch. All connections are free. `:step.kind==='parent-switch'?`Step 1 of 2: Choose the Switch for ${d(subject.type).label} #${subject.id}. Next, choose which floating Computers to attach for free. `:step.kind==='children-computers'?`Step 2 of 2: Choose up to ${step.max} floating Computers for ${d(subject.type).label} #${subject.id}. `:`Select up to ${step.max} ${step.label} for ${d(subject.type).label} #${subject.id}. `)+'Cards are displayed at their board positions. Unselected cards remain floating.';
+ document.getElementById('connect-count').textContent=step.kind==='cable-combined'?`${autoSwitchChoice?'1 Switch':'Floating Cable'} · ${autoPicked.length} / ${step.max} Computers · 0 extra moves`:`${autoPicked.length} / ${Math.min(step.max,step.candidates.length)} selected · 0 extra moves`;
+ document.getElementById('connect-confirm').disabled=step.kind==='cable-combined'?(!autoSwitchChoice&&autoPicked.length===0):!autoPicked.length;
+ if(!modal.open)modal.showModal();
+}
+function toggleAutoCandidate(id){
+ if(!autoStep||!autoStep.candidates.includes(id))return;
+ if(autoStep.kind==='cable-combined'&&equip(me(),id)?.type==='switch'){autoSwitchChoice=autoSwitchChoice===id?null:id;renderAutoConnectModal();return;}
+ if(autoPicked.includes(id))autoPicked=autoPicked.filter(x=>x!==id);
+ else if(autoPicked.length<autoStep.max)autoPicked.push(id);
+ else if(autoStep.max===1)autoPicked=[id];
+ renderAutoConnectModal();
+}
+function finishAutoConnect(skip=false){
+ const step=autoStep;if(!step)return;
+ document.getElementById('connectmodal').close();autoStep=null;
+ let count=0;
+ if(!skip){if(step.kind==='cable-combined'){const cable=equip(me(),step.target),sw=equip(me(),autoSwitchChoice);if(cable){if(sw&&validParent(cable.type,sw,me())){cable.parent=sw.id;count++;}for(const pcId of autoPicked){const pc=equip(me(),pcId);if(pc&&!validExistingConnection(pc,me())&&validParent('computer',cable,me())){pc.parent=cable.id;count++;}}}}for(const candidateId of step.kind==='cable-combined'?[]:autoPicked){
+  const n=equip(me(),candidateId),target=equip(me(),step.target);if(!n||!target)continue;
+  if(step.kind==='children-cables'||step.kind==='children-computers'){
+   if(!validParent(n.type,target,me()))continue;
+   n.parent=target.id;
+  } else {
+   if(!validParent(target.type,n,me()))continue;
+   target.parent=n.id;
+  }
+  count++;
+  // A moved node retains its issues array (and therefore all debuff overlays).
+  if(step.kind==='children-cables')queueComputersForCable(n.id);
+ }}
+ if(count)msg(`Auto-connected ${count} card${count===1?'':'s'} for free.`);
+ autoPicked=[];autoSwitchChoice=null;render();showNextAutoStep();
+}
+function autoFillCable(cable,p){if(g?.player!==0||!guidedMode)return 0;queueComputersForCable(cable.id);showNextAutoStep();return 0;}
+function commitSwitch(){
+ if(!selection||selection.mode!=='place-switch'||!available(true))return false;
+ const i=selection.index;const node={id:id(),type:'switch',parent:null,issues:[]};me().equipment.push(node);useCard(i);autoCompleteForNewEquipment(node.id);return true;
+}
+function commitAudit(){if(window.EvoLeader?.forbidden('audit'))return false;
+ if(!selection||selection.mode!=='audit-ready'||!available(false))return false;
+ if(!them().equipment.some(n=>n.type==='computer')){gentleHint('AI has no computers to Audit — no move spent.');return false}
+ const i=selection.index;useCard(i);startAudit(0);return true;
+}
+function commitClass(replaceId=null){
+ if(!selection||!['class-ready','replace-class'].includes(selection.mode)||!available(false))return false;
+ const p=me(),i=selection.index,type=selection.type;
+ if(p.classes.length>=2){
+  const oldIndex=p.classes.findIndex(c=>c.id===replaceId);
+  if(oldIndex>=0&&p.classes[oldIndex].contracted){gentleHint("Lifetime Contract cannot be replaced.");return false;}if(oldIndex<0){gentleHint('Choose an occupied Classification slot to replace — no move spent.');return false;}
+  // Only retire the prior card once the new card is legally playable.
+  if(!myMove(false))return false;
+  const removed=p.classes.splice(oldIndex,1)[0];g.discard.push(removed.type);
+  p.hand.splice(i,1);p.classes.push({id:id(),type});onHire(type);
+  msg(`${p.name} replaced ${d(removed.type).label} with ${d(type).label}.`);window.WiredChibiChat?.commentOnAction(g,0,'hire');
+  selection=null;render();return true;
+ }
+ const node={id:id(),type};p.classes.push(node);onHire(type);useCard(i);return true;
+}
+let guidedMode=true;
+function toggleConnectionMode(){guidedMode=!guidedMode;document.getElementById('difficulty').textContent=guidedMode?'GUIDED · ON':'PRO · ON';gentleHint(guidedMode?'Guided connection prompts enabled.':'Pro mode: free placement without prompts.');}
+function guidedPlacement(type){
+ if(!guidedMode)return undefined;
+ const parents=me().equipment.filter(n=>validParent(type,n,me()));
+ if(!parents.length)return null;
+ const names=parents.map((n,i)=>`${i+1}. ${d(n.type).label} #${n.id}${online(me(),n)?' (online)':' (offline)'}`).join('\n');
+ const text=`Choose connection for ${d(type).label}:\n${names}\n\nEnter a number, or Cancel to keep floating.`;
+ const answer=window.prompt(text,'1');
+ if(answer===null)return null;
+ const i=Number(answer)-1;
+ return Number.isInteger(i)&&parents[i]?parents[i].id:null;
+}
+function commitFloating(){
+ if(!selection||selection.mode!=='place'||!available(true))return false;
+ const type=selection.type;
+ if(type!=='computer'&&!type.startsWith('cable'))return false;
+ const i=selection.index;
+ const parent=null; // Guided connection choices are handled visually after placement.
+ const node={id:id(),type,parent:null,issues:[]};me().equipment.push(node);
+ useCard(i);msg(parent===null?`Placed floating ${d(type).label}. Connect it later to bring it online.`:`Placed ${d(type).label} on #${parent}.`);autoCompleteForNewEquipment(node.id);return true;
+}
+function clickBoardBackground(event,side=0){
+ if(event.target.closest('.node-svg'))return;
+ if(side===1){if(selection?.mode==='audit-ready')commitAudit();return;}
+ if(selection?.mode==='place-switch')commitSwitch();
+ else if(selection?.mode==='place')commitFloating();
+ else if(selection?.mode==='relocate-to'){const moving=equip(me(),selection.from);if(moving&&moving.parent!==null&&available(true)){moving.parent=null;myMove(true);msg('Equipment disconnected: now floating.');window.WiredChibiChat?.commentOnAction(g,0,'relocate');selection=null;render();}}
+}
+
+function clickEventZone(){if(selection?.mode==='audit-ready')commitAudit()}
+function clickClassificationZone(side,event){
+ if(side!==0||!selection)return;
+ if(selection.mode==='class-ready')commitClass();
+ else if(selection.mode==='replace-class')gentleHint('Click the Classification card you want to replace.');
+}
+function isLegalNodeTarget(side,n,s){
+ if(!n||!s||!g||g.player!==0||g.ended||g.audit||g.hunter)return false;
+ if(s.mode==='place')return side===0&&(validParent(s.type,n,g.players[0])||(s.type==='computer'&&n.type==='switch'));
+ if(s.mode==='target'){
+  if(side!==(s.enemy?1:0))return false;
+  if(s.enemy)return true; // protected equipment remains targetable so the player sees why it was blocked
+  return s.type==='helpdesk'?n.issues.length>0:n.issues.includes({secured:'hacked',powered:'outage',trained:'newhire'}[s.type]);
+ }
+ if(s.mode==='relocate-from')return side===0&&n.type!=='switch';
+ if(s.mode==='relocate-to'){
+  const moving=equip(g.players[0],s.from);
+  return side===0&&!!moving&&n.id!==moving.parent&&n.id!==moving.id&&validParent(moving.type,n,g.players[0]);
+ }
+ return false;
+}
+function placementHint(){
+ if(g.ended)return 'Match complete.';
+ if(g.player===1)return 'AI is playing…';
+ if(!selection)return 'Click a card to arm it; drag to a valid zone. Esc cancels without spending a move.';
+ return ({'place-switch':'SWITCH READY · click empty space in your network, or drag onto it.','place':'EQUIPMENT READY · drop on an empty space to FLOAT, or attach to a glowing parent.','target':'TARGET READY · choose a glowing equipment card on the correct side.','class-ready':'EMPLOYEE READY · click or drop onto your Classification slots.','replace-class':'SLOTS FULL · drag onto the employee to replace, or click it. Original goes to discard.','audit-ready':'AUDIT READY · target ANYWHERE on the AI board, or use the Event Area.','hunt':'HEAD HUNTER · choose an AI employee to steal.','relocate-from':'RELOCATE · click your cable or computer.','relocate-to':'RELOCATE · choose a glowing new connection.'})[selection.mode]||'Select a valid target';
+}
+function gentleHint(t){const el=document.getElementById('placementhint');if(el){el.textContent=t;el.classList.add('warning');setTimeout(()=>el.classList.remove('warning'),900)}}
+function onHire(type,p=me()){g.discard.push(...WiredSharedCore.cureClassification(p,type))}
+function chooseClass(classId){if(window.EvoLeader?.forbidden(selection?.type))return;
+ if(selection?.mode==='hunt'&&view==='enemy'){
+  const defender=them(),employee=defender.classes.find(c=>c.id===classId);
+  if(!employee||!available(false))return;
+  if(WiredDynamic.protectedPair(g,defender,employee)){window.WiredThemedAnnouncements.showProtected();return;}
+  const side=0,type=selection.type,ix=selection.index;
+  useCard(ix); // initial card costs one regular MOVE
+  beginHunter(side,classId,type==='seal');return;
+ }
+ if(selection?.mode==='replace-class'&&view==='self')commitClass(classId);
+}
+function validParent(type,n,p){return WiredSharedCore.parentOK(p,{type},n)}
+function chooseNode(nodeId){if(window.EvoLeader?.forbidden(selection?.type))return;if(g.audit||g.hunter||!selection||g.ended||g.player!==0)return;
+ if(!available(d(selection.type).kind==='equipment') && !selection.mode.startsWith('relocate')){gentleHint('No moves left to play this card. You may still discard it for free.');return;}let p=view==='self'?me():them(),n=equip(p,nodeId);if(!n)return;let s=selection;
+if(s.mode==='place'){if(view!=='self'||!(validParent(s.type,n,me())||(s.type==='computer'&&n.type==='switch'))){gentleHint('Invalid placement — no move spent.');return}const floating=s.type==='computer'&&n.type==='switch';const created={id:id(),type:s.type,parent:n.id,issues:[]};me().equipment.push(created);useCard(s.index);autoCompleteForNewEquipment(created.id);if(floating)msg('Computer placed beneath Switch as FLOATING equipment — add a Cable and relocate it to earn Bitcoin.');return}
+if(s.mode==='target'){if(view!==(s.enemy?'enemy':'self'))return;let t=s.type;if(s.enemy){const result=WiredSharedActions.attack(p,n,t);if(!result.ok){if(result.blockedBy){window.WiredChibiChat?.reactToAction(g,0,1,t,true);msg('Blocked by '+d(result.blockedBy).label+'!');showShieldWarning(result.blockedBy,view==='enemy'?1:0)}else gentleHint(result.error);render();return}window.WiredChibiChat?.reactToAction(g,0,1,t)}else{const result=WiredSharedActions.repair(p,n,t);if(!result.ok){msg(result.error);render();return}g.discard.push(...result.removed)}useCard(s.index);WiredFX.playAction(t,s.enemy?1:0,n.id,'human');return}
+if(s.mode==='relocate-from'){if(view!=='self'||n.type==='switch')return;selection={mode:'relocate-to',from:nodeId,type:n.type};render();return}
+if(s.mode==='relocate-to'){if(view!=='self'||!(g.moves>0||WiredSharedCore.fieldBonus(me())>0))return;let moving=equip(me(),s.from);if(n.id===moving.parent||!validParent(moving.type,n,me())){msg('Choose another valid parent.');render();return}moving.parent=n.id;myMove(true);msg(`${me().name} relocated ${d(moving.type).label} #${moving.id}.`);window.WiredChibiChat?.commentOnAction(g,0,'relocate');selection=null;render()}}
+function beginMove(){if(g.player!==0||!available(true))return;selection={mode:'relocate-from'};view='self';render()}
+function passTurn(){endTurn()}
+function endTurn(){if(g?.evoOpening)return;
+  if(!g||g.audit||g.hunter||g.dynamic?.pending||g.ended||g.player!==0||pendingSoloDraw)return;
+  const p=g.players[0];revealHumanRefill(p,6,()=>finishHumanTurnAfterDraw(p));
+}
+function finishHumanTurnAfterDraw(p){
+  const gain=WiredDynamic.score(g,0,mineCount(p));p.score+=gain;
+  msg(`${p.name} mined ${gain} Bitcoin; total ${p.score}.`);
+  if(gain>0)WiredFX.score(0,gain);
+  if(checkWin(p))return;
+  g.player=1;g.turn++;g.moves=3;g.players[1].fieldUsed=0;selection=null;view='self';render();
+  // AI actions execute on the next browser tick so the phase change is visible.
+  window.setTimeout(runAITurn,450);
+}
+// HEAD HUNTER event: defender and attacker alternate counter-HUNTER cards.
+// An odd number of counter plays blocks the steal; an even number succeeds.
+// Initiating or offensive SEAL THE DEAL resolves immediately; defensive use opens a counter.
+function beginHunter(attacker,targetId,sealed=false){
+ const defender=1-attacker, victim=g.players[defender].classes.find(c=>c.id===targetId);
+ if(!victim||WiredDynamic.protectedPair(g,g.players[defender],victim))return false;
+ g.hunter={attacker,defender,targetId,targetType:victim.type,sealed,
+  chain:[{side:attacker,type:sealed?'seal':'hunter'}],responder:defender,
+  outside:new Set(),status:sealed?'resolved':'counter'};
+ msg(`${g.players[attacker].name} played ${sealed?'SEAL THE DEAL':'HEAD HUNTER'} against ${d(victim.type).label}.`);window.WiredChibiChat?.reactToAction(g,attacker,defender,sealed?'seal':'hunter');
+ eventToast(sealed?'🔒 UNBLOCKABLE HEAD HUNTER':'🎯 HEAD HUNTER',`${g.players[defender].name}'s ${d(victim.type).label} is targeted.`);
+ render();
+ if(sealed)setTimeout(()=>finishHunter(true),850);else scheduleHunterAI();
+ return true;
+}
+function hunterPlayCounter(side,index){
+ const h=g?.hunter;if(!h||h.status!=='counter'||h.responder!==side)return false;
+ const p=g.players[side],type=p.hand[index];if(type!=='hunter'&&type!=='seal')return false;
+ p.hand.splice(index,1);g.discard.push(type);h.chain.push({side,type});
+ if(side!==g.player)h.outside.add(side);
+ if(type==='seal'&&side===h.attacker){finishHunter(true);return true;}
+ h.responder=1-side;
+ msg(`${p.name} COUNTERED Head Hunter with ${d(type).label}.`);
+ eventToast('⚡ HEAD HUNTER COUNTER',type==='hunter'&&h.chain.at(-2)?.type==='seal'?window.WiredThemedAnnouncements.withFlavor('sealCountered',`${p.name} played HEAD HUNTER · chain length ${h.chain.length}`):`${p.name} played ${d(type).label} · chain length ${h.chain.length}`);
+ render();scheduleHunterAI();return true;
+}
+function hunterPass(side){
+ const h=g?.hunter;if(!h||h.status!=='counter'||h.responder!==side)return;
+ const counterCount=h.chain.length-1;
+ finishHunter(WiredSharedActions.eventSucceeded('hunter',counterCount,h.sealed));
+}
+function shouldAICounterHunter(event){
+ // AI does not invent cards. It may decline to spend a legitimate HEAD HUNTER
+ // response when the contested employee has little strategic value.
+ const target=g.players[event.defender].classes.find(c=>c.id===event.targetId);
+ const value={fieldtech:5,security:3,facilities:3,supervisor:3}[target?.type]||2;
+ const myScore=g.players[1].score,oppScore=g.players[0].score;
+ const threatened=event.defender===1; // An AI employee is being stolen.
+ if(soloDifficulty()>=4)return threatened||value>=3||oppScore+mineCount(g.players[0])>=WiredDynamic.threshold(g);
+ return threatened ? value>=3||myScore>=18||oppScore>=18 : value>=4||oppScore>=20;
+}
+function shouldAICounterAudit(event,type){
+ const ai=g.players[1],human=g.players[0];
+ const endangered=event.defender===1?ai:human;
+ const affected=Math.min(event.required ?? WiredSharedCore.auditReturnCount(endangered.equipment.filter(n=>n.type==='computer').length),endangered.equipment.filter(n=>n.type==='computer'&&online(endangered,n)).length);
+ if(soloDifficulty()>=4 && affected>0 && (event.defender===1&&type==='hacked'||event.attacker===1&&type==='secured'))return true;
+ if(type==='hacked')return event.defender===1&&(affected>=2||ai.score+mineCount(ai)>=WiredDynamic.threshold(g)||human.score+mineCount(human)>=WiredDynamic.threshold(g)||ai.score>=15||human.score>=18);
+ return event.attacker===1&&(affected>=2||human.score>=18);
+}
+function scheduleHunterAI(){
+ const h=g?.hunter;if(!h||h.responder!==1||h.status!=='counter')return;
+ setTimeout(()=>{
+  if(g?.hunter!==h||h.status!=='counter'||h.responder!==1)return;
+  const ai=g.players[1],seal=ai.hand.indexOf('seal'),hunter=ai.hand.indexOf('hunter');
+  const urgent=g.players.some(p=>p.score+mineCount(p)>=WiredDynamic.threshold(g));
+  const index=seal>=0&&(urgent||hunter<0||h.chain.length>1)?seal:hunter;
+  if(index>=0&&(urgent||shouldAICounterHunter(h)))hunterPlayCounter(1,index);else hunterPass(1);
+ },750);
+}
+function finishHunter(success){
+ const h=g?.hunter;if(!h)return;
+ if(success){
+  const victim=g.players[h.defender].classes.find(c=>c.id===h.targetId);
+  if(victim && h.attacker===0){
+   // Pause the resolution. Theft is NOT committed until player picks a slot.
+   h.status='choose-hunt';h.responder=0;
+   eventToast('HEAD HUNTER SUCCESSFUL','Recruit or discard the captured Classification.');
+   render();return;
+  }
+  if(victim){const choice=WiredSharedActions.huntDecision(g.players[h.attacker],victim);return completeHunter(success,choice.replaceId,choice.decision);}
+
+ }
+ completeHunter(success,null);
+}
+function hunterChooseReplacement(classId){
+ const h=g?.hunter;if(!h||h.status!=='choose-hunt'||h.attacker!==0)return false;
+ if(!g.players[0].classes.some(c=>c.id===classId&&!c.contracted))return false;
+ completeHunter(true,classId);return true;
+}
+function hunterChooseOutcome(decision){const h=g?.hunter;if(!h||h.status!=='choose-hunt'||h.attacker!==0||!['recruit','discard'].includes(decision))return false;if(decision==='recruit'&&g.players[0].classes.length>=2)return false;completeHunter(true,null,decision);return true;}
+function completeHunter(success,replaceId,decision='recruit'){
+ const h=g?.hunter;if(!h)return;
+ if(success){
+  const victim=g.players[h.defender].classes.find(c=>c.id===h.targetId);
+  if(victim){
+   const target=g.players[h.attacker];
+   if(decision==='discard'){g.players[h.defender].classes=g.players[h.defender].classes.filter(c=>c.id!==h.targetId);g.discard.push(victim.type);}else{
+   if(target.classes.length>=2){
+    const i=target.classes.findIndex(c=>c.id===replaceId);
+    if(i<0){msg('Select a Classification to replace.');return;}
+    g.discard.push(target.classes[i].type);target.classes.splice(i,1);
+   }
+   g.players[h.defender].classes=g.players[h.defender].classes.filter(c=>c.id!==h.targetId);
+   target.classes.push({id:id(),type:victim.type});onHire(victim.type,target);}
+   window.WiredChibiChat?.huntOutcome?.(g,h.attacker,h.defender,decision);
+  }
+ }
+ msg(`HEAD HUNTER ${success?(decision==='discard'?'SUCCEEDED — employee discarded.':'SUCCEEDED — employee transferred.'):'BLOCKED — employee stays.'}`);
+ eventToast(success?'✅ HEAD HUNTER SUCCESS':'🛡 HEAD HUNTER BLOCKED',success?'Classification resolved.':window.WiredThemedAnnouncements.withFlavor('headHunterBlocked','The defender kept their employee.'));
+  const refillHuman=h.outside.has(0);
+  for(const side of h.outside)if(side!==0)draw(g.players[side],6);
+  g.hunter=null;
+  const modal=document.getElementById('huntermodal');if(modal.open)modal.close();
+  selection=null;view='self';
+  const proceed=()=>{render();if(g.player===1&&!g.ended)setTimeout(runAITurn,420)};
+  if(refillHuman)revealHumanRefill(g.players[0],6,proceed);else proceed();
+}
+function renderHunterModal(){
+ const h=g?.hunter,modal=document.getElementById('huntermodal');
+ if(!h){if(modal.open)modal.close();return}
+ modal.dataset.huntSource=h.sealed?'seal':'hunter';
+ window.WiredEncounter?.event(modal,g,h,'hunter');
+ if(!modal.open)modal.showModal();
+ document.getElementById('hunterhead').textContent=`${g.players[h.attacker].name} targets ${g.players[h.defender].name}'s ${d(h.targetType).label}`;
+ const stack=h.chain.map((entry,i)=>`<div class="stack-card"><img src="${art(entry.type)}" alt="${d(entry.type).label}"><span>${entry.side===0?'YOU':'AI'}${i?' · COUNTER':' · ATTACK'}</span></div>`).join('<span class="counter-arrow">↔</span>');
+ const body=document.getElementById('hunterbody');
+ if(h.status==='choose-hunt'){
+  const full=g.players[0].classes.length>=2;
+  body.innerHTML=`<h3>HEAD HUNTER SUCCESSFUL</h3><p>Recruit or discard the captured <b>${esc(d(h.targetType).label)}</b>. No additional move.</p><div class="wired-hunt-captured"><img src="${art(h.targetType)}" alt="${esc(d(h.targetType).label)}"></div><div class="hunter-replace-options">${full?g.players[0].classes.map(c=>`<button onclick="hunterChooseReplacement(${c.id})"><img src="${art(c.type)}" alt=""><span>RECRUIT · REPLACE ${esc(d(c.type).label)}</span></button>`).join(''):`<button class="primary" onclick="hunterChooseOutcome('recruit')">RECRUIT</button>`}<button class="wired-hunt-discard" onclick="hunterChooseOutcome('discard')">DISCARD CAPTURED EMPLOYEE</button></div>`;
+  return;
+ }
+ const idx=g.players[0].hand.indexOf('hunter'),sealIdx=g.players[0].hand.indexOf('seal');
+ body.innerHTML=`<p>${h.sealed?'SEAL THE DEAL cannot be countered.':'Players may counter with HEAD HUNTER or SEAL THE DEAL. A defensive SEAL THE DEAL can be countered by another HEAD HUNTER.'}</p><div class="hunter-counter-stack">${stack}</div>${h.status==='counter'?`<p><b>${h.responder===0?'YOUR RESPONSE':'AI IS DECIDING...'}</b> · ${h.chain.length-1} counter(s) played.</p>${h.responder===0?`<div class="hunter-buttons"><button class="primary" ${idx<0?'disabled':''} onclick="hunterPlayCounter(0,g.players[0].hand.indexOf('hunter'))">PLAY HEAD HUNTER (FREE RESPONSE)</button><button class="primary" ${sealIdx<0?'disabled':''} onclick="hunterPlayCounter(0,g.players[0].hand.indexOf('seal'))">SEAL THE DEAL</button><button onclick="hunterPass(0)">PASS / RESOLVE</button></div>`:'<p class="muted">AI is considering a counter…</p>'}`:'<p>Unblockable theft resolving…</p>'}<small>Counter cards cost 0 moves. Players responding outside their turn draw back to six when the event ends.</small>`;
+}
+// AUDIT (EVENT): alternating HACKED / SECURED counter chain.
+// The player who played Audit chooses the affected computers if the Audit succeeds.
+// The opponent may play a response outside their regular turn, free of MOVE cost.
+function startAudit(attacker){
+ const defender=1-attacker,required=WiredSharedCore.auditReturnCount(g.players[defender].equipment.filter(n=>n.type==='computer').length);
+ g.audit={attacker,defender,required,chain:[{side:attacker,type:'audit'}],responder:defender,stage:'counter',selected:[],respondedOutside:new Set()};
+ msg(`${g.players[attacker].name} began AUDIT; ${required} computers at risk.`);window.WiredChibiChat?.reactToAction(g,attacker,defender,'audit');render();scheduleAuditAI();
+}
+function auditResponseType(){const a=g.audit;if(!a)return null;return WiredSharedActions.responseChoice('audit',a.chain,true).nextCard}
+function scheduleAuditAI(){if(!g?.audit)return;const a=g.audit;if(a.stage==='counter'&&a.responder===1){window.setTimeout(()=>{
+ if(!g?.audit||g.audit!==a||a.stage!=='counter'||a.responder!==1)return;
+ const type=auditResponseType(),p=g.players[1],i=p.hand.indexOf(type);
+ const want=i>=0&&shouldAICounterAudit(a,type);
+ if(want)auditPlayCounter(1,i);else auditPass(1);
+ },500)}}
+function auditPlayCounter(side,handIndex){const a=g?.audit;if(!a||a.stage!=='counter'||a.responder!==side)return false;
+ const p=g.players[side],expected=auditResponseType();if(p.hand[handIndex]!==expected)return false;
+ p.hand.splice(handIndex,1);g.discard.push(expected);a.chain.push({side,type:expected});
+ if(side!==g.player)a.respondedOutside.add(side);
+ a.responder=1-side;msg(`${p.name} countered with ${d(expected).label}.`);render();scheduleAuditAI();return true;
+}
+function auditPass(side){const a=g?.audit;if(!a||a.stage!=='counter'||a.responder!==side)return;
+ const success=WiredSharedActions.eventSucceeded('audit',a.chain.length-1);
+ msg(`${g.players[side].name} passed: AUDIT ${success?'proceeds':'is blocked'}.`);
+ if(!success){finishAudit(false);return}
+ a.stage='select';a.selected=[];render();
+ if(a.attacker===1)window.setTimeout(()=>{
+  if(g.audit!==a||a.stage!=='select')return;
+  const target=g.players[a.defender];const chosen=target.equipment.filter(n=>n.type==='computer').sort((x,y)=>Number(online(target,y))-Number(online(target,x))).slice(0,a.required);
+  a.selected=chosen.map(n=>n.id);confirmAuditSelection();
+ },650)
+}
+function toggleAuditComputer(id){const a=g?.audit;if(!a||a.stage!=='select'||a.attacker!==0)return;
+ const target=g.players[a.defender];if(!target.equipment.some(n=>n.id===id&&n.type==='computer'))return;
+ if(a.selected.includes(id))a.selected=a.selected.filter(n=>n!==id);
+ else if(a.selected.length<a.required)a.selected.push(id);
+ render();
+}
+function confirmAuditSelection(){const a=g?.audit;if(!a||a.stage!=='select'||a.selected.length!==a.required)return;
+ const defender=g.players[a.defender];for(const id of a.selected){const idx=defender.equipment.findIndex(n=>n.id===id&&n.type==='computer');if(idx>=0){g.discard.push(...defender.equipment[idx].issues);defender.equipment.splice(idx,1);defender.hand.push('computer')}}
+ msg(`${g.players[a.attacker].name} completed AUDIT: ${a.selected.length} computers returned to ${defender.name}'s hand.`);
+ finishAudit(true);
+}
+function finishAudit(success){const a=g.audit;if(!a)return;if(success)WiredDynamic.audit(g);
+  const refillHuman=a.respondedOutside.has(0);
+  for(const side of a.respondedOutside)if(side!==0)draw(g.players[side],6);
+ g.audit=null;const dialog=document.getElementById('auditmodal');if(dialog.open)dialog.close();
+  eventToast(success?'AUDIT SUCCESSFUL':'AUDIT BLOCKED',window.WiredThemedAnnouncements.withFlavor(success?'auditSuccess':'auditBlocked',success?'Selected Computers returned to the defender’s hand.':'Audit blocked; no Computers returned.'));
+  const proceed=()=>{render();if(g.player===1&&!g.ended)window.setTimeout(runAITurn,300)};
+  if(refillHuman)revealHumanRefill(g.players[0],6,proceed);else proceed();
+}
+function renderAuditModal(){const a=g.audit,dialog=document.getElementById('auditmodal');if(!a){if(dialog.open)dialog.close();return}
+ window.WiredEncounter?.event(dialog,g,a,'audit');
+ if(!dialog.open)dialog.showModal();
+ document.getElementById('audithead').textContent=`${g.players[a.attacker].name} → ${g.players[a.defender].name} · ${a.required} computer(s) at risk`;
+ const stack=`<div class="audit-stack">${a.chain.map((x,i)=>`<div class="stack-card"><img src="${art(x.type)}" alt=""><span>${i===0?'AUDIT':esc(d(x.type).label)}<br><small>${x.side===0?'YOU':'AI'}</small></span></div>`).join('')}</div>`;
+ const body=document.getElementById('auditbody');
+ if(a.stage==='counter'){
+  const type=auditResponseType(),side=a.responder,player=g.players[side],available=player.hand.indexOf(type)>=0;
+  body.innerHTML=`<p>${a.chain.length===1?'Audit played. Defender may counter with HACKED.':'Counter chain continues. HACKED and SECURED alternate.'} The last uncountered response determines whether Audit succeeds.</p>${stack}<div class="line"></div><p><b>${side===0?'YOUR RESPONSE':'AI RESPONSE'}</b> · ${esc(d(type).label)} can ${type==='hacked'?'block Audit':'restore Audit'}.</p>${side===0?`<div class="audit-buttons"><button class="primary" ${available?'':'disabled'} onclick="auditPlayCounter(0,g.players[0].hand.indexOf('${type}'))"><img src="${art(type)}" alt="">Play ${esc(d(type).label)} (free response)</button><button onclick="auditPass(0)">Pass / stop countering</button></div>`:'<p class="muted">AI is deciding whether to counter…</p>'}<small>Response cards do not spend a MOVE. A responder playing outside their turn draws back to six after the event.</small>`;
+ }else{
+  const defender=g.players[a.defender],computers=defender.equipment.filter(n=>n.type==='computer');
+  body.innerHTML=`<p><b>${a.attacker===0?'Choose the AI computers to return.':'AI is choosing your computers.'}</b> Select exactly ${a.required} of ${computers.length}. The returned computers go to the defender's hand, not the discard pile.</p>${stack}<p>Selected: <b>${a.selected.length} / ${a.required}</b></p><div class="audit-choices">${computers.map(n=>`<button class="${a.selected.includes(n.id)?'checked':''}" ${a.attacker===0?`onclick="toggleAuditComputer(${n.id})"`:'disabled'}><img src="${art('computer')}" alt="Computer"><span>#${n.id} ${online(defender,n)?'● Online':'○ Offline'}</span></button>`).join('')}</div><div class="audit-buttons">${a.attacker===0?`<button class="primary" ${a.selected.length===a.required?'':'disabled'} onclick="confirmAuditSelection()">Return selected computers</button>`:'<span class="muted">AI resolving Audit…</span>'}</div>`;
+ }
+}
+function renderEventZone(){const h=g.hunter;if(h){document.getElementById('eventzone').innerHTML=`<img src="${art('hunter')}" alt="Head Hunter"><b>HEAD HUNTER EVENT</b><small>${h.chain.length} cards in counter chain · ${d(h.targetType).label} targeted</small>`;return;}const a=g.audit;document.getElementById('eventzone').innerHTML=a?`<img src="${art('audit')}" alt="Audit"><b>AUDIT EVENT</b><small>${a.stage==='counter'?'Counter chain: '+a.chain.map(x=>d(x.type).label).join(' → '):'Selecting '+a.required+' computers to return'}</small>`:'<b>EVENT AREA</b><small>Audit / counter stack appears here during resolution</small>'}
+// v0.16 Unified mouse/pointer drag: no action is committed before a confirmed drop.
+// Uses hit testing plus a small snap radius. Click-to-place remains supported.
+let handPointer=null,suppressHandClick=false,activeDropTarget=null;
+const DROP_SNAP_PIXELS=22;
+function showCardPeek(e,index){
+ if(handPointer?.moving||!g||!me().hand[index])return;
+ const peek=document.getElementById('card-peek');peek.src=art(me().hand[index]);
+ peek.classList.add('visible');positionPeek(e.clientX,e.clientY);
+}
+function positionPeek(x,y){const peek=document.getElementById('card-peek');if(!peek?.classList.contains('visible'))return;
+ const w=175,h=280;peek.style.left=Math.max(8,Math.min(innerWidth-w-8,x+22))+'px';
+ peek.style.top=Math.max(8,Math.min(innerHeight-h-8,y-h-16))+'px';}
+function moveCardPeek(e){positionPeek(e.clientX,e.clientY)}
+function hideCardPeek(){document.getElementById('card-peek')?.classList.remove('visible')}
+function classifyDrop(el,s){
+ if(!el||!s)return null;
+ const trash=el.closest?.('#dropzone');if(trash)return {kind:'discard',el:trash};
+ if(s.mode==='hunt'){
+  const slot=el.closest?.('#zones1 .slot.filled');
+  if(slot&&available(false))return {kind:'hunter',el:slot};
+ }
+ const node=el.closest?.('.node-svg');
+ if(node){const m=/selectBoardNode\((\d+),(\d+)\)/.exec(node.getAttribute('onclick')||'');
+  if(m){const side=+m[1],id=+m[2];
+   if(s.mode==='audit-ready'&&side===1&&available(false)&&them().equipment.some(n=>n.type==='computer'))return {kind:'audit',el:node};
+   if(isLegalNodeTarget(side,equip(g.players[side],id),s)&&available(d(s.type).kind==='equipment',s.type))return {kind:'node',side,id,el:node};
+  }
+ }
+ if(s.mode==='audit-ready'&&available(false)&&them().equipment.some(n=>n.type==='computer')&&(el.closest?.('.network-side.rival')||el.closest?.('#eventzone')))
+  return {kind:'audit',el:el.closest('.network-side.rival')||el.closest('#eventzone')};
+ if(['class-ready','replace-class'].includes(s.mode)&&available(false)){
+  const filled=el.closest?.('#zones0 .slot.filled');
+  if(filled){const m=/selectBoardClass\((\d+),(\d+)\)/.exec(filled.getAttribute('onclick')||'');
+   if(m&&Number(m[1])===0)return {kind:'replace-class',id:Number(m[2]),el:filled};}
+  if(s.mode==='class-ready'){const zone=el.closest?.('#zones0 .slot-strip');if(zone)return {kind:'classification',el:zone};}
+ }
+ if(['place','place-switch'].includes(s.mode)&&available(true,s.type)){
+  const zone=el.closest?.('.network-side.yours');if(zone)return {kind:'board',el:zone};
+ }
+ return null;
+}
+function findDropTarget(x,y,s,snap=true){
+ const hit=document.elementFromPoint(x,y);let exact=classifyDrop(hit,s);
+ // Do not snap a drop across a distinct, invalid interactive card or other board.
+ if(exact||!snap||hit?.closest?.('.node-svg,button,.network-side.rival,#zones1'))return exact;
+ let best=null,dist=DROP_SNAP_PIXELS+1;
+ const candidates=['#dropzone','#zones0 .slot.filled','#zones0 .slot-strip','#zones1 .slot.filled', '.node-svg'];
+ for(const candidate of document.querySelectorAll(candidates.join(','))){
+  const t=classifyDrop(candidate,s);if(!t)continue;
+  const r=candidate.getBoundingClientRect(),dx=Math.max(r.left-x,0,x-r.right),dy=Math.max(r.top-y,0,y-r.bottom),d=Math.hypot(dx,dy);
+  if(d<dist){best=t;dist=d;}
+ }
+ return best;
+}
+function clearDragTargets(){
+ document.querySelectorAll('.pointer-valid,.hunt-legal,.drop-zone-valid,.drag-snap,.pointer-source').forEach(e=>e.classList.remove('pointer-valid','hunt-legal','drop-zone-valid','drag-snap','pointer-source'));
+ const a=document.getElementById('drag-avatar');a?.classList.remove('drag-valid','drag-invalid');activeDropTarget=null;
+}
+function paintDropTarget(t){
+ clearDragTargets();activeDropTarget=t;
+ const a=document.getElementById('drag-avatar');a?.classList.add(t?'drag-valid':'drag-invalid');
+ if(!t)return;
+ if(t.kind==='node')t.el.classList.add('pointer-valid');
+ else if(t.kind==='hunter')t.el.classList.add('hunt-legal');
+ else if(t.kind==='replace-class')t.el.classList.add('drop-zone-valid');
+ else if(t.kind==='discard')t.el.classList.add('over','drag-snap');
+ else if(['board','classification','audit'].includes(t.kind))t.el.classList.add('drop-zone-valid');
+}
+function handPointerDown(e,index){
+ if(e.button!==0||!g||g.player!==0||g.audit||g.hunter||g.ended||!me().hand[index])return;
+ handPointer={index,x:e.clientX,y:e.clientY,moving:false,pointerId:e.pointerId};
+ hideCardPeek();
+}
+function handPointerMove(e){
+ const drag=handPointer;if(!drag||e.pointerId!==drag.pointerId)return;
+ if(!drag.moving&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<7)return;
+ if(!drag.moving){drag.moving=true;document.body.classList.add('drag-active');}
+ const type=me().hand[drag.index];if(!type){cancelHandDrag();return;}
+ showDragAvatar(art(type),e.clientX,e.clientY);
+ const s=handSelection(drag.index),target=findDropTarget(e.clientX,e.clientY,s);
+ paintDropTarget(target);
+ document.querySelectorAll('#hand .card')[drag.index]?.classList.add('pointer-source');
+}
+function cancelHandDrag(){
+ handPointer=null;hideDragAvatar();clearDragTargets();document.body.classList.remove('drag-active');
+}
+function performDrop(target,index){
+ const s=handSelection(index);if(!s||!target)return false;
+ if(target.kind==='discard')return discardHandIndex(index);
+ if(target.kind==='node'){
+  selection=s;const before=me().hand.length;selectBoardNode(target.side,target.id);
+  return me().hand.length<before||!!autoStep||!!g.audit;
+ }
+ if(target.kind==='board'){
+  selection=s;return s.mode==='place-switch'?commitSwitch():s.mode==='place'?commitFloating():false;
+ }
+ if(target.kind==='classification'){selection=s;return commitClass()}
+ if(target.kind==='replace-class'){selection=s;return commitClass(target.id)}
+ if(target.kind==='audit'){selection=s;return commitAudit()}
+ if(target.kind==='hunter'){
+  const onclick=target.el.getAttribute('onclick')||'',m=/selectBoardClass\((\d+),(\d+)\)/.exec(onclick);
+  if(!m||+m[1]!==1)return false;
+  selection=s;view='enemy';chooseClass(+m[2]);return !!g.hunter;
+ }
+ return false;
+}
+function handPointerUp(e){
+ const drag=handPointer;if(!drag||e.pointerId!==drag.pointerId)return;
+ const target=drag.moving?findDropTarget(e.clientX,e.clientY,handSelection(drag.index)):null;
+ const release=window.WiredPhysical?.releasePoint(document.getElementById("drag-avatar"));const wasMoving=drag.moving;cancelHandDrag();
+ if(!wasMoving)return; // normal click selects card
+ suppressHandClick=true;setTimeout(()=>suppressHandClick=false,90);
+ const t=me().hand[drag.index];if(target?.kind==='node'&&['hacked','outage','newhire','secured','powered','trained','helpdesk'].includes(t))window.WiredPhysical?.manualDrop(t,target.id);
+ if(target&&['node','board'].includes(target.kind)&&d(t).kind==='equipment')window.WiredPhysical?.equipmentDrop(t,null,release);
+ const ok=performDrop(target,drag.index);window.WiredPhysical?.clearManual();
+ if(!ok)gentleHint('Placement cancelled — no move or card spent. Try a highlighted target.');
+}
+document.addEventListener('pointermove',handPointerMove,true);
+document.addEventListener('pointerup',handPointerUp,true);
+document.addEventListener('pointercancel',cancelHandDrag,true);
+// Dragging is transaction-like: only validated destinations call useCard/myMove.
+// A failed drop, outside drop, Escape, or cancelled drag changes no game state.
+function dragCard(e,index){
+ if(!g||g.audit||g.player!==0||g.ended||index<0||index>=me().hand.length||!available(d(me().hand[index]).kind==='equipment')){e.preventDefault();return}
+ draggingCard=index;e.currentTarget.classList.add('dragging');showDragAvatar(art(me().hand[index]),e.clientX,e.clientY);
+ e.dataTransfer.setData('text/plain',`wired-card:${index}`);e.dataTransfer.effectAllowed='move';
+ const img=e.currentTarget.querySelector('.card-art');
+ if(img){try{const blank=new Image();blank.src='data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=';e.dataTransfer.setDragImage(blank,0,0)}catch(_){}}
+ document.body.classList.add('is-dragging');
+ document.querySelectorAll('.node-svg').forEach(el=>{
+  const match=/selectBoardNode\((\d+),(\d+)\)/.exec(el.getAttribute('onclick')||'');
+  if(match && isLegalNodeTarget(+match[1],equip(g.players[+match[1]],+match[2]),handSelection(index)))el.classList.add('drag-legal');
+ });
+ document.getElementById('svg0').classList.toggle('board-ready',d(me().hand[index]).kind==='equipment');document.getElementById('svg1').classList.toggle('audit-board-ready',me().hand[index]==='audit');
+ document.getElementById('eventzone').classList.toggle('event-ready',me().hand[index]==='audit');
+ document.querySelector('#zones0 .slot-strip')?.classList.toggle('class-ready',d(me().hand[index]).kind==='classification'&&!['hunter','seal'].includes(me().hand[index]));
+}
+function dragEnd(e){hideDragAvatar();draggingCard=null;document.body.classList.remove('is-dragging');document.querySelectorAll('.drag-legal,.dragging,.over,.board-ready,.audit-board-ready,.event-ready,.class-ready').forEach(x=>x.classList.remove('drag-legal','dragging','over','board-ready','event-ready','class-ready'));if(['place-switch','place'].includes(selection?.mode))document.getElementById('svg0').classList.add('board-ready');if(selection?.mode==='audit-ready')document.getElementById('svg1').classList.add('audit-board-ready')}
+function dropIndex(e){const raw=e.dataTransfer.getData('text/plain'),m=/^wired-card:(\d+)$/.exec(raw);const i=m?Number(m[1]):-1;return i===draggingCard&&i>=0&&i<g.players[0].hand.length?i:-1}
+function allowDrop(e){if(g&&!g.audit&&g.player===0&&draggingCard!==null){e.preventDefault();e.dataTransfer.dropEffect='move';e.currentTarget.classList.add('over')}}
+function allowNodeDrop(e,side,nodeId){if(draggingCard===null)return;const n=equip(g.players[side],nodeId);if(isLegalNodeTarget(side,n,handSelection(draggingCard))){e.preventDefault();e.stopPropagation();e.dataTransfer.dropEffect='move'}}
+function allowBoardDrop(e,side=0){if(draggingCard!==null&&(side===0&&d(me().hand[draggingCard]).kind==='equipment'||side===1&&me().hand[draggingCard]==='audit')){e.preventDefault();e.dataTransfer.dropEffect='move'}}
+function allowClassDrop(e,side){if(side===0&&draggingCard!==null){const t=me().hand[draggingCard];if(d(t).kind==='classification'&&!['hunter','seal'].includes(t)){e.preventDefault();e.dataTransfer.dropEffect='move'}}}
+function allowEventDrop(e){if(draggingCard!==null&&me().hand[draggingCard]==='audit'&&them().equipment.some(n=>n.type==='computer')){e.preventDefault();e.dataTransfer.dropEffect='move'}}
+function dropDiscard(e){e.preventDefault();e.stopPropagation();e.currentTarget.classList.remove('over');const i=dropIndex(e);if(i>=0)discardHandIndex(i)}
+function dropOnBoard(e,side=0){e.preventDefault();if(e.target.closest('.node-svg'))return;const i=dropIndex(e);if(i<0)return;selection=handSelection(i);if(side===1){if(selection.mode==='audit-ready')commitAudit();else gentleHint('Not a valid drop — no move spent.');return}if(selection.mode==='place-switch')commitSwitch();else if(selection.mode==='place')commitFloating();else gentleHint('Not a valid drop — no move spent.')}
+function dropNode(e,side,nodeId){e.preventDefault();e.stopPropagation();const i=dropIndex(e);if(i<0)return;const s=handSelection(i),n=equip(g.players[side],nodeId);if(side===1&&s.mode==='audit-ready'){selection=s;commitAudit();return;}if(!isLegalNodeTarget(side,n,s)){gentleHint('Invalid drop — card and moves unchanged.');return}selection=s;selectBoardNode(side,nodeId)}
+function dropClassification(e,side){e.preventDefault();e.stopPropagation();const i=dropIndex(e);if(i<0||side!==0)return;const s=handSelection(i);if(s?.mode==='class-ready'){selection=s;commitClass()}else if(s?.mode==='replace-class'){selection=s;
+ const slot=e.target.closest('.slot.filled'),m=/selectBoardClass\((\d+),(\d+)\)/.exec(slot?.getAttribute('onclick')||'');
+ if(m&&+m[1]===0)commitClass(+m[2]);else{render();gentleHint('Choose which existing employee to replace; nothing spent yet.')}}}
+function dropEvent(e){e.preventDefault();e.stopPropagation();const i=dropIndex(e);if(i<0||me().hand[i]!=='audit')return;selection=handSelection(i);commitAudit()}
+// Capture-level drop routing works even when an SVG image or an issue overlay is beneath the cursor.
+for(const side of [0,1]){
+ const svg=document.getElementById('svg'+side);
+ svg.addEventListener('dragover',e=>{
+  if(draggingCard===null)return;
+  const node=e.target.closest?.('.node-svg');
+  if(!node)return;
+  const m=/selectBoardNode\((\d+),(\d+)\)/.exec(node.getAttribute('onclick')||'');
+  if(!m)return;
+  if(isLegalNodeTarget(side,equip(g.players[side],Number(m[2])),handSelection(draggingCard))){e.preventDefault();e.dataTransfer.dropEffect='move';}
+ },true);
+ svg.addEventListener('drop',e=>{
+  if(draggingCard===null)return;
+  const node=e.target.closest?.('.node-svg');if(!node)return;
+  const m=/selectBoardNode\((\d+),(\d+)\)/.exec(node.getAttribute('onclick')||'');if(!m)return;
+  e.preventDefault();e.stopImmediatePropagation();dropNode(e,side,Number(m[2]));
+ },true);
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&g&&!g.audit&&!g.ended){cancelSelection();gentleHint('Cancelled — no card or move spent.')}});
+function checkWin(p){
+ if(p.score<WiredDynamic.threshold(g))return false;
+ g.ended=true;render();
+ const winner=p===g.players[0]?0:1;
+ if(new URLSearchParams(location.search).has('evolution')){parent.postMessage({type:'evolution-result',token:new URLSearchParams(location.search).get('evolution'),won:winner===0,scores:g.players.map(x=>x.score)},location.origin);}
+ window.WiredMusic?.finish();window.WiredAudio?.play(winner===0?"victory":"defeat");
+ document.getElementById('handofftitle').textContent=winner===0?'🏆 VICTORY':'☠ YOU LOST';
+ document.getElementById('handoff').classList.toggle('botnet-loss',winner===1);document.getElementById('handoff').classList.toggle('botnet-win',winner===0);document.getElementById('botnet-match-stats').open=false;
+ document.getElementById('handoffbody').textContent=winner===0?'Your network reached the winning threshold.':g.players[1].name+' reached the winning threshold.';
+ document.getElementById('result-scores').innerHTML=g.players.map((who,i)=>`<div class="results-score ${winner===i?'won':''}"><small>${i===0?'YOUR COMPANY':esc(g.players[1].name.toUpperCase())}${winner===i?' · WINNER':''}</small><strong>${who.score} <span class="bitcoin-icon" role="img" aria-label="Bitcoin"></span></strong><span>${esc(who.name)}</span></div>`).join('');
+ const totalMoves=g.stats.reduce((n,x)=>n+x.moves,0),totalEquipment=g.players.reduce((n,x)=>n+x.equipment.length,0);
+ const metrics=[[''+totalMoves,'Total moves'],[''+g.stats[0].moves,'Your moves'],[''+g.stats[1].moves,'AI moves'],[''+totalEquipment,'Equipment in play'],[''+g.players[0].equipment.length,'Your equipment'],[''+g.players[1].equipment.length,'AI equipment'],[''+g.stats[0].equipmentPlayed,'Equipment you placed'],[''+g.stats[1].equipmentPlayed,'Equipment AI placed'],[''+(g.stats[1].fieldTechMoves||0),'AI Field Tech bonus moves'],[''+(g.stats[1].maxTurnMoves||0),'AI most moves in one turn'],[''+Math.ceil(g.turn/2),'Rounds reached']];
+ document.getElementById('result-metrics').innerHTML=metrics.map(([value,label])=>`<div class="results-metric"><b>${value}</b><small>${label}</small></div>`).join('');
+ if(!new URLSearchParams(location.search).has('evolution'))window.WiredProgression?.complete(g,g.wiredProgressionId,'solo',soloDifficultyLevel(),winner===0,document.getElementById('result-scores'));
+ document.getElementById('handoff').showModal();if(winner===1){WiredVictory.stop();WiredDefeat.play();}else{WiredDefeat.stop();WiredVictory.play();}return true;
+}
+function rematchNow(){WiredVictory.stop();WiredDefeat.stop();document.getElementById('handoff').close();startGame()}
+
+// Each candidate represents a legal card play or equipment relocation.
+function aiOptions(){
+  const ai=g.players[1],human=g.players[0],actions=[];
+  const active=mineCount(ai),enemyActive=mineCount(human);
+  const hand=ai.hand;
+  const add=(data,score)=>actions.push({...data,score:score+Math.random()*0.12});
+  for(let i=0;i<hand.length;i++){
+    const t=hand[i],kind=d(t).kind;
+    if(kind==='equipment'){
+      if(!(g.moves>0||(fieldBonusRemaining(ai)>0)))continue;
+      if(t==='switch')add({kind:'place',i,t,parent:null},ai.equipment.some(n=>n.type==='switch'&&!n.issues.length)?0.28:4.8);
+      else {add({kind:'place',i,t,parent:null},t==='computer'?0.4:0.9);for(const parent of ai.equipment){
+        if(!validParent(t,parent,ai))continue;
+        if(t==='computer')add({kind:'place',i,t,parent:parent.id},online(ai,parent)?6.5:0.6);
+        else add({kind:'place',i,t,parent:parent.id},online(ai,parent)?(ai.equipment.some(n=>n.type==='computer'&&n.parent===parent.id)?1.8:3.3):0.5);
+      }}
+    }else if(kind==='classification'){
+      if(g.moves<1)continue;
+      if(['hunter','seal'].includes(t)){if(!human.classes.length)continue;for(const c of human.classes)if(!WiredDynamic.protectedPair(g,human,c))add({kind:'hunt',i,t,node:c.id},3.8+(c.type==='fieldtech'?1.2:0));continue}if(ai.classes.some(c=>c.type===t))continue;
+      const replace=ai.classes.length>=2?ai.classes.find(c=>c.type!=='fieldtech')||ai.classes[0]:null;
+      const value=({fieldtech:4.6,security:3.1,facilities:2.8,supervisor:2.6})[t];
+      add({kind:'class',i,t,replace:replace?.id},value-(replace?1.2:0));
+    }else if(g.moves>0){
+      if(t==='audit'){if(human.equipment.some(n=>n.type==='computer'))add({kind:'audit',i,t},4+enemyActive*0.7);continue}
+      if(['hacked','outage','newhire'].includes(t)){
+        const shield=WiredSharedCore.CLASS_BLOCKS[t];
+        if(has(human,shield))continue;
+        for(const n of human.equipment){
+          const before=enemyActive;n.issues.push(t);const after=mineCount(human);n.issues.pop();
+          add({kind:'attack',i,t,node:n.id},0.8+(before-after)*2.4+(n.type==='switch'?0.6:0)+(n.issues.length?0.15:1.5));
+        }
+      }else{
+        for(const n of ai.equipment){
+          if(!n.issues.length)continue;
+          const matching={secured:'hacked',powered:'outage',trained:'newhire'}[t];
+          if(t!=='helpdesk'&&!n.issues.includes(matching))continue;
+          const before=active,backup=n.issues.slice();
+          if(t==='helpdesk')n.issues=[];else n.issues.splice(n.issues.indexOf(matching),1);
+          const after=mineCount(ai);n.issues=backup;
+          add({kind:'repair',i,t,node:n.id},1.5+(after-before)*3.3);
+        }
+      }
+    }
+  }
+  if(g.moves>0||(fieldBonusRemaining(ai)>0)){
+    for(const moving of ai.equipment.filter(n=>n.type!=='switch')){
+      const base=mineCount(ai),old=moving.parent;
+      for(const target of ai.equipment){
+        if(target.id===old||!validParent(moving.type,target,ai))continue;
+        moving.parent=target.id;const next=mineCount(ai);moving.parent=old;
+        if(next>base)add({kind:'move',from:moving.id,to:target.id},2+(next-base)*3.5);
+      }
+    }
+  }
+  return actions;
+}
+function performAI(a){
+  const ai=g.players[1],human=g.players[0];
+  // Never mutate the live game unless this move can be paid for.
+  // A Field Tech bonus is equipment-only, once for each active Field Tech per AI turn.
+  const equipmentAction=a.kind==='place'||a.kind==='move';
+  if(!(g.moves>0||(equipmentAction&&fieldBonusRemaining(ai)>0)))return false;
+  if(g.player!==1||g.ended)return false;
+  if(a.kind==='move'){
+    const n=equip(ai,a.from);n.parent=a.to;myMove(true);
+    msg(`🤖 ${ai.name} reconnected ${d(n.type).label} #${n.id}.`);window.WiredChibiChat?.commentOnAction(g,1,'relocate');return true;
+  }
+  if(window.EvoLeader?.blockedAI(a))return false;const t=ai.hand.splice(a.i,1)[0];
+  if(a.kind==='place'){
+    const created={id:id(),type:t,parent:a.parent,issues:[]};
+    ai.equipment.push(created);g.stats[1].equipmentPlayed++;
+    const connected=WiredStrategy.freeAuto(ai,created);
+    myMove(true);
+    if(connected.length)msg(`🤖 Auto-connected ${connected.length} floating equipment card(s) for free.`);
+    msg(`🤖 ${ai.name} placed ${d(t).label}.`);window.WiredChibiChat?.commentOnAction(g,1,'build');
+  }else if(a.kind==='class'){
+    if(a.replace){const index=ai.classes.findIndex(c=>c.id===a.replace);if(index>=0){g.discard.push(ai.classes[index].type);ai.classes.splice(index,1)}}
+    ai.classes.push({id:id(),type:t});onHire(t,ai);myMove(false);
+    msg(`🤖 ${ai.name} hired ${d(t).label}.`);window.WiredChibiChat?.commentOnAction(g,1,'hire');
+  }else if(a.kind==='audit'){
+    myMove(false);startAudit(1);
+  }else if(a.kind==='hunt'){
+    myMove(false);beginHunter(1,a.node,t==='seal');
+  }else if(a.kind==='attack'){
+    equip(human,a.node).issues.push(t);myMove(false);
+    msg(`🤖 ${ai.name} attacked your ${d(equip(human,a.node).type).label} #${a.node} with ${d(t).label}.`);
+    WiredFX.playAction(t,0,a.node,'ai');window.WiredChibiChat?.reactToAction(g,1,0,t);
+  }else if(a.kind==='repair'){
+    const n=equip(ai,a.node);if(t==='helpdesk'){g.discard.push(...n.issues);n.issues=[];}
+    else {const removed=n.issues.splice(n.issues.indexOf(({secured:'hacked',powered:'outage',trained:'newhire'})[t]),1);g.discard.push(...removed);}
+    myMove(false);msg(`🤖 ${ai.name} repaired ${d(n.type).label} #${n.id}.`);WiredFX.playAction(t,1,n.id,'ai');window.WiredChibiChat?.commentOnAction(g,1,'repair');
+  }
+  if((d(t).kind==='action'&&!['hacked','newhire','outage'].includes(t))||t==='hunter'||t==='seal')g.discard.push(t);
+  // Equipment cards stay on the network; employee cards stay in the employee zone.
+  return true;
+}
+// AI discard phase: never lock a six-card hand that cannot progress.
+// This is separate from the 3-move action budget, matching the human discard phase.
+function aiDiscardPhase(actionsTaken){
+  const ai=g.players[1],result=WiredAIDiscard.apply(g,1,soloDifficultyLevel(),actionsTaken);
+  if(result.discard.length)msg(`🤖 ${ai.name} discarded ${result.discard.length} card${result.discard.length===1?'':'s'} to refresh its hand.`);
+  return result.discard.length;
+}
+// Competitive planner: searches full three-move sequences and replans after each
+// real action. The planner receives only public board state plus the AI hand.
+function soloDifficultyLevel(){const d=Number(new URLSearchParams(location.search).get("difficulty"));return Number.isInteger(d)&&d>=1&&d<=5?d:3;}
+function soloDifficulty(){return [0,2,3,4,5,5][soloDifficultyLevel()];}
+function soloPlanningSettings(){const profile=WiredAIBalance.profile(soloDifficultyLevel());return [profile.soloWidth,profile.soloDepth];}
+function runAITurn(){
+  if(!g||g.evoOpening||g.audit||g.hunter||g.dynamic?.pending||g.ended||g.player!==1)return;
+  const ai=g.players[1];
+  let actionsTaken=0;
+  let repeats=new Set();
+  // Exactly three regular moves are available, plus one per Field Tech
+  // equipment-only bonus move. Each active Field Tech supplies one bonus. The same limit is enforced on every action.
+  for(let n=0;n<5&&!g.audit&&!g.hunter&&(g.moves>0||(fieldBonusRemaining(ai)>0));n++){
+    const snapshot=WiredStrategy.publicSnapshot(g,idSeq+1);
+    const level=soloDifficulty();
+    if(soloDifficultyLevel()===5)snapshot.cardKnowledge=WiredTactics.count(g,1);
+    const result=WiredStrategy.decide(snapshot,...soloPlanningSettings(),soloDifficultyLevel());
+    const chosen=result.action;
+    if(!chosen)break;
+    // Search actions are validated against the live legal action generator.
+    const legal=WiredStrategy.options(snapshot,soloDifficultyLevel());
+    if(!legal.some(x=>JSON.stringify(x)===JSON.stringify(chosen)))break;
+    const signature=JSON.stringify(chosen);
+    if(repeats.has(signature)&&chosen.kind==='move')break;
+    repeats.add(signature);
+    if(!performAI(chosen))break;
+    actionsTaken++;
+    if(!g.audit&&!g.hunter){g.nextId=idSeq+1;WiredDynamic.check(g);WiredDynamic.auto(g,i=>i===1);idSeq=g.nextId-1;if(g.dynamic.pending){render();return}}
+  }
+  if(g.audit||g.hunter||g.dynamic.pending)return;
+  g.stats[1].maxTurnMoves=Math.max(g.stats[1].maxTurnMoves||0,actionsTaken);
+  // Discarding and auto-connections are free, not counted as moves.
+  aiDiscardPhase(actionsTaken);
+  draw(ai,6);const gain=WiredDynamic.score(g,1,mineCount(ai));ai.score+=gain;
+  msg(`🤖 ${ai.name} mined ${gain} Bitcoin; total ${ai.score}.`);
+  if(gain>0)WiredFX.score(1,gain);
+  if(checkWin(ai))return;
+  g.player=0;g.turn++;g.moves=3;g.players[0].fieldUsed=0;
+  selection=null;view='self';render();
+}
+function returnEvolutionMap(){const token=new URLSearchParams(location.search).get('evolution');if(!token||!g?.ended||parent===window)return;parent.postMessage({type:'evolution-return-map',token},location.origin);}
+function closeHandoff(){WiredDefeat.stop();WiredVictory.stop();document.getElementById('handoff').close()}
+function showRules(){document.getElementById('rules').showModal()}
+document.getElementById('connectmodal').addEventListener('cancel',event=>{event.preventDefault();finishAutoConnect(true)});document.getElementById('auditmodal').addEventListener('cancel',event=>event.preventDefault());document.getElementById('huntermodal').addEventListener('cancel',event=>event.preventDefault());
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&handPointer){cancelHandDrag();suppressHandClick=true;setTimeout(()=>suppressHandClick=false,100);}});
+// When Start Game was pressed on the launcher, use those choices and begin at the dice roll.
+(function startFromMenuOrShowNames(){
+ const params=new URLSearchParams(location.search);
+ if(params.get('from')!=='menu'){newGame();return;}
+ const company=params.get('name'),opponent=params.get('rival');
+ if(company)document.getElementById('name0').value=company.slice(0,26);
+ if(opponent)document.getElementById('name1').value=opponent.slice(0,26);
+ else document.getElementById('name1').value=WiredAIRosters.first(WiredAIRosters.currentStyle());
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',startGame,{once:true});else startGame();
+})();
+</script><script src="wired-theme-music.js"></script><script src="wired-v09930-internet.js"></script><script src="wired-guide-data.js"></script><script src="wired-guide.js"></script><script src="wired-decision-actions.js"></script><script src="wired-hf49.js"></script><script src="evolution-leader.js"></script><script>if(new URLSearchParams(location.search).has("evolution") && parent!==window){document.documentElement.classList.add("board-contract");const b=document.getElementById("evo-return-map");if(b)b.textContent="Return to Adventure Board";}</script></body></html>

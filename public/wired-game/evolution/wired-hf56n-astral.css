@@ -1,0 +1,2 @@
+/* HF56n: replace only the marked battlefield cloud ribbons with source-derived cloud-free material. */
+html[data-wired-page][data-wired-style="astral"]:is(html,#hf56k0):is(html,#hf56k1):is(html,#hf56k2):is(html,#hf56k3):is(html,#hf56k4):is(html,#hf56k5):is(html,#hf56k6):is(html,#hf56k7):is(html,#hf56k8):is(html,#hf56k9):is(html,#hf56k10):is(html,#hf56k11):is(html,#hf56k12) :is(.battle-zone,.gallery-feature-network,.network-body,.inspect-network,.inspect-player-network,.network-svg,.network){background-image:url("assets/ui/materials/hf56n-battlefield.webp")!important;}

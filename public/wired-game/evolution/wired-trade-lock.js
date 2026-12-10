@@ -1,0 +1,16 @@
+/* Presentation only: the existing engines remain the authority on trade eligibility. */
+(function(root){'use strict';
+ const THRESHOLD=20;
+ function createTracker(){let key,trigger=null,announced=false;return {
+  update(match,players,target=25){if(match!==key){key=match;trigger=null;announced=false;}const locked=players.some(p=>p.score>=THRESHOLD);if(locked&&!trigger){const p=players.find(p=>p.score>=THRESHOLD);trigger={name:p.name,score:p.score,target};}return {locked,trigger,announced};},
+  acknowledge(){announced=true;}
+ };}
+ if(typeof module==='object'&&module.exports){module.exports={createTracker,THRESHOLD};return;}
+ const tracker=createTracker();let current=null,matchKey,dialog=null,timer=null;
+ function otherDialog(){return [...document.querySelectorAll('dialog[open]')].some(d=>d!==dialog)||!!document.querySelector('#lan-modal:not(.hidden),#lan-results:not(.hidden),#wired-shield-announcement:not([hidden])');}
+ function ensure(){if(dialog)return dialog;dialog=document.createElement('dialog');dialog.id='wired-trade-lock-notice';dialog.setAttribute('aria-labelledby','wired-trade-lock-title');dialog.innerHTML='<div class="wtl-kicker">WIRED · FINAL STAGE OF THE MATCH</div><span class="wtl-lock" aria-hidden="true">🔒</span><h2 id="wired-trade-lock-title">TRADING LOCKED</h2><div class="wtl-trigger"><strong id="wtl-name"></strong><b id="wtl-score"></b></div><p>A company has reached 20 BTC. Trading is now disabled for all companies for the remainder of the match.</p><button type="button" data-wired-action="confirm" autofocus>UNDERSTOOD</button>';dialog.querySelector('button').onclick=()=>dialog.close();dialog.addEventListener('cancel',e=>{e.preventDefault();dialog.close()});document.body.append(dialog);return dialog;}
+ function show(){if(!current?.locked||current.ended||current.blocked||otherDialog())return false;const d=ensure();if(d.open)return true;d.querySelector('#wtl-name').textContent=current.trigger.name;d.querySelector('#wtl-score').textContent=current.trigger.score+' / '+current.trigger.target+' BTC';d.showModal();tracker.acknowledge();current.announced=true;return true;}
+ function schedule(){if(!current?.locked||current.announced||current.ended||current.blocked||!current.myTurn){clearTimeout(timer);timer=null;return;}if(timer!==null)return;timer=setTimeout(()=>{timer=null;if(current?.myTurn&&!show())schedule()},180);}
+ function update({match,players,target,ended,blocked,myTurn,button,available,reason}){if(match!==matchKey){matchKey=match;if(dialog?.open)dialog.close();}current={...tracker.update(match,players,target),ended,blocked,myTurn};if((ended||blocked||!current.locked)&&dialog?.open)dialog.close();if(button){if(!button.dataset.normalTradeLabel)button.dataset.normalTradeLabel=button.textContent;const label=current.locked?'🔒 TRADE LOCKED':button.dataset.normalTradeLabel;if(button.textContent!==label)button.textContent=label;button.classList.toggle('wired-trade-locked',current.locked);button.disabled=current.locked?!!ended:!available;button.title=current.locked?'Trading locked: '+current.trigger.name+' reached 20 BTC. Click for details.':reason||'Trade anytime before End Turn · costs no moves';}schedule();}
+ root.WiredTradeLock={update,explain(){if(!current?.locked)return false;show();return true;}};
+})(globalThis);
