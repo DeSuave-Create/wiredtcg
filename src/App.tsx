@@ -23,6 +23,7 @@ const InternetInstructions = lazy(() => import("./pages/InternetInstructions"));
 const AIInstructions = lazy(() => import("./pages/AIInstructions"));
 const BotnetInstructions = lazy(() => import("./pages/BotnetInstructions"));
 const Simulation = lazy(() => import("./pages/SimulationRedirect"));
+const PlayRedirect = lazy(() => import("./pages/PlayRedirect"));
 const SimulationLog = lazy(() => import("./pages/SimulationLog"));
 const AdminProducts = lazy(() => import("./pages/AdminProducts"));
 const AdminArtwork = lazy(() => import("./pages/AdminArtwork"));
@@ -54,6 +55,7 @@ const App = () => (
               <Route path="/ai-instructions" element={<AIInstructions />} />
               <Route path="/botnet-instructions" element={<BotnetInstructions />} />
               <Route path="/simulation" element={<Simulation />} />
+              <Route path="/play/*" element={<PlayRedirect />} />
               <Route path="/simulation-log" element={<SimulationLog />} />
               <Route path="/admin/products" element={<AdminProducts />} />
               <Route path="/admin/artwork" element={<AdminArtwork />} />

@@ -16,7 +16,7 @@
   return ['classic','scifi','tron','space','fantasy','astral'].includes(s)?s:'classic';
  }
  function character(){
-  const param=new URLSearchParams(location.search).get('character');
+  const param=(window.WiredMatchConfig?window.WiredMatchConfig.params():new URLSearchParams(location.search)).get('character');
   if(Object.prototype.hasOwnProperty.call(labels,param))return param;
   let stored='analyst';try{stored=localStorage.getItem('wired.playerCharacter')}catch(_){}
   return Object.prototype.hasOwnProperty.call(labels,stored)?stored:'analyst';

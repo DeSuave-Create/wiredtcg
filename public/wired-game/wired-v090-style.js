@@ -9,7 +9,7 @@
  const saved=()=>{try{return valid(localStorage.getItem(STYLE_KEY))}catch(_){return 'classic'}};
  const persist=s=>{try{localStorage.setItem(STYLE_KEY,s)}catch(_){}};
  const reduced=()=>window.matchMedia?.('(prefers-reduced-motion: reduce)').matches||false;
- const requested=new URLSearchParams(location.search).get('style');
+ const requested=(window.WiredMatchConfig?window.WiredMatchConfig.params():new URLSearchParams(location.search)).get('style');
  let style=requested?valid(requested):saved(),pending=style,dialog=null,lastSnap=null,pulseTimer=null;
  if(requested)persist(style);
  const characterAsset=name=>{

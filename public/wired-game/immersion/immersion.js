@@ -1,6 +1,6 @@
 /* Phase 5 shared reveal gate. Loaded before page initialization. */
 (()=>{'use strict';const root=document.documentElement;if(!root.hasAttribute('data-immersion'))return;
-const query=new URLSearchParams(location.search),kind=root.dataset.immersion;let generation=0,veil,matchTimer,ctx;const cache=new Map(),pending=new WeakMap();let report={reveals:0,missing:[],timeouts:0};
+const query=(window.WiredMatchConfig?window.WiredMatchConfig.params():new URLSearchParams(location.search)),kind=root.dataset.immersion;let generation=0,veil,matchTimer,ctx;const cache=new Map(),pending=new WeakMap();let report={reveals:0,missing:[],timeouts:0};
 const frame=()=>new Promise(resolve=>requestAnimationFrame(resolve)),frames=async()=>{await frame();await frame()};
 const reduced=()=>root.dataset.immersionMotion==='off'||matchMedia('(prefers-reduced-motion: reduce)').matches;
 function preference(){try{return JSON.parse(localStorage.getItem('wired.setup.atmospheric.preview.v1')||'{}').immersion!==false}catch{return true}}

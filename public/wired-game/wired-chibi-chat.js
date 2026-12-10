@@ -308,7 +308,7 @@
  function observerLine(history,kind){const pool=observerLines[kind];if(!pool)return null;const n=history[kind]||0;history[kind]=n+1;return pool[n%pool.length];}
  function ai(s,i){return i>0&&!!s.players[i]&&s.players[i].human!==true;}
  function style(){return document.documentElement.dataset.wiredStyle||'classic';}
- function difficulty(s){return s.aiLevel||Number(new URLSearchParams(location.search).get('difficulty'))||3;}
+ function difficulty(s){return s.aiLevel||Number((window.WiredMatchConfig?window.WiredMatchConfig.params():new URLSearchParams(location.search)).get('difficulty'))||3;}
  function contextual(s,i,role,kind,rival,extra={}){return C.reaction(context,{seat:i,role,kind,rival:s.players[rival]?.name,character:root.WiredV091?.aiCharacter(i),style:style(),level:difficulty(s),...extra});}
  function speak(s,i,kind,text,observer=false,extra={}){if(text&&ai(s,i))enqueue({i,kind,text,observer,at:Date.now(),...extra});}
  function commentOnAction(s,actor,kind,target=null,after=null){

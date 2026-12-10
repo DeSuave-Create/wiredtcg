@@ -4,7 +4,7 @@ const read=(key)=>{try{return JSON.parse(localStorage.getItem(key))}catch(_){ret
 let settings=D.normalize(read(KEY)||{mode:'adaptive'}),mode='solo',dialog=null,configDialog=null,houseDialog=null,lastSerial=null,lastMatch=null,presentationToken=0;const $=id=>document.getElementById(id);
 function save(){try{localStorage.setItem(KEY,JSON.stringify(settings))}catch(_){}}
 function lockMatch(){try{settings.recent=D.normalize(read(KEY)||settings).recent;sessionStorage.setItem(SESSION,JSON.stringify(settings))}catch(_){}}
-function matchSettings(){try{const p=new URLSearchParams(location.search).get('dynamic');if(p!==null){if(p.startsWith('{'))return D.normalize(JSON.parse(p));return D.normalize({enabled:!!p,events:Object.fromEntries(D.ids.map(k=>[k,p.split(',').includes(k)]))});}const raw=sessionStorage.getItem(SESSION);if(raw)return D.normalize(JSON.parse(raw))}catch(_){}return D.normalize(null)}
+function matchSettings(){try{const p=(window.WiredMatchConfig?window.WiredMatchConfig.params():new URLSearchParams(location.search)).get('dynamic');if(p!==null){if(p.startsWith('{'))return D.normalize(JSON.parse(p));return D.normalize({enabled:!!p,events:Object.fromEntries(D.ids.map(k=>[k,p.split(',').includes(k)]))});}const raw=sessionStorage.getItem(SESSION);if(raw)return D.normalize(JSON.parse(raw))}catch(_){}return D.normalize(null)}
 function selectionParam(){return JSON.stringify(settings)}
 const keysFor=cfg=>cfg.mode==='adaptive'?D.ids:D.ids.filter(k=>!D.catalog[k].kind);
 function descriptionFor(cfg,k){return cfg.mode==='adaptive'&&k==='btcCrash'?'Every company earns one less BTC at its next score only (minimum zero).':D.catalog[k].description;}

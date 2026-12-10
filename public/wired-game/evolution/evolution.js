@@ -9,7 +9,7 @@ const gear=[{n:'Firewall',def:2,cost:3},{n:'Server',atk:3,cost:4},{n:'Recovery K
 const rewardFor=(diff,mode,ai)=>Math.ceil(rewards[diff-1]*(mode==='ffa'?1+ai*.25:1));
 const rows=[[[195,145],[195,188],[225,222],[460,222],[655,222],[790,222],[930,222]],[[950,254],[950,330],[950,396],[921,433],[720,433],[530,433],[390,433],[194,433]],[[170,466],[170,550],[170,614],[202,643],[430,643],[625,643],[790,643],[930,643]],[[950,675],[950,735],[950,797],[922,823],[720,823],[530,823],[390,823],[194,823]],[[170,856],[170,920],[170,970],[202,1000],[430,1000],[625,1000],[790,1000],[930,1000]]];const points=rows.flat(),lengths=[0];for(let i=1;i<points.length;i++)lengths.push(lengths.at(-1)+Math.hypot(points[i][0]-points[i-1][0],points[i][1]-points[i-1][1]));$('route').setAttribute('d',points.map((p,i)=>`${i?'L':'M'}${p.join(' ')}`).join(' '));
 let s={round:1,day:1,lives:5,btc:15,stage:'setup',leader:0,support:0,team:[],mastery:0,synergy:0,stats:0,diff:2,quality:0,mode:"solo",ai:3},id=0,dist=0,anim=0,token=null,pending=null,busy=false;
-const store=window.EvolutionStore, params=new URLSearchParams(location.search), requested=params.get('save');
+const store=window.EvolutionStore, params=(window.WiredMatchConfig?window.WiredMatchConfig.params():new URLSearchParams(location.search)), requested=params.get('save');
 let saveId=requested||store.uid(), saved= requested&&store.get(requested), speed=[1,2,4].includes(store.data.settings.speed)?store.data.settings.speed:1;
 if(!store.profile()||(requested&&!saved)){location.replace('../evolution-menu.html');return;}
 if(saved){s=clone(saved.state);id=saved.nextId||0;if(s.stage==='night'&&s.companies)s.fighters=s.companies[0].units;}

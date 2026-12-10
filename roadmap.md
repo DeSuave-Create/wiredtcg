@@ -17,5 +17,12 @@
 
 # Temporary QA redemption code
 - [x] Accept WIRED-QA-ALLSTYLES in the Redeem Code window on testing hosts only.
-- [ ] Enable the same six-style QA code on wiredtcg.com and verify live redemption.
+- [x] Enable the same six-style QA code on wiredtcg.com and verify live redemption.
 - [ ] Remove the QA code when the owner finishes testing. Waits on the owner.
+
+# Clean game addresses
+- [x] Audit address parameters used by the game's menus and match screens.
+- [x] Move match settings into a per-tab settings service; keep legacy addresses working.
+- [x] Add /play, /play/classic(/solo|/ffa), /play/evolution(/adventure|/lab) entry addresses.
+- [x] Test Solo, FFA, Evolution resume, Combat Laboratory, embedded battles, refresh, Back/Forward and direct visits in the preview.
+- [ ] Publish and check the new addresses on wiredtcg.com. Waits on the owner asking to publish.

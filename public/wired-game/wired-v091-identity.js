@@ -10,7 +10,7 @@
  const reserve=['fieldtech','supervisor','hunter','seal','analyst','facilities','security','vendor'];
  const valid=id=>Object.prototype.hasOwnProperty.call(characters,id);
  const key='wired.playerCharacter';
- const query=new URLSearchParams(location.search).get('character');
+ const query=(window.WiredMatchConfig?window.WiredMatchConfig.params():new URLSearchParams(location.search)).get('character');
  const permitted=id=>valid(id)&&window.WiredProgression?.hasCharacter(id)!==false;
  let selected=permitted(query)?query:window.WiredProgression?.profile?'fieldtech':'analyst';
  let explicit=permitted(query),currentMatch=null,aiCharacters=[],prev=null;

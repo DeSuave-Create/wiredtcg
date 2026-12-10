@@ -64,7 +64,7 @@
     params.set('name',document.getElementById('wired-v0985-ffa-company')?.value?.trim()||'Company Alpha');
     params.set('ai',document.getElementById('wired-v0985-ai-count')?.value||'5');
    }
-   const url=(current==='solo'?'index.html':'ffa.html')+'?'+params.toString();
+   const url=(window.WiredMatchConfig?window.WiredMatchConfig.stash((current==='solo'?'index.html':'ffa.html')+'?'+params.toString()):(current==='solo'?'index.html':'ffa.html')+'?'+params.toString());
    if(window.WiredMotion)await window.WiredMotion.navigate(url);else location.href=url;
    return true;
   }finally{if(start)start.disabled=false}
@@ -112,7 +112,7 @@
  function select(char,direction,source){if(!valid.has(char))return;if(window.WiredProgression?.hasCharacter(char)===false){window.WiredProgression.open('characters',char);return;}if(char===selected)return;const dir=direction??(people.findIndex(p=>p[0]===char)>people.findIndex(p=>p[0]===selected)?1:-1);const commit=()=>{selected=char;paint();save();window.WiredAudio?.play('character-select',style)};if(window.WiredCharacterTransition)window.WiredCharacterTransition.slide(commit,dir,source);else commit();}
  async function enter(mode){if(mode!=='solo'&&mode!=='ffa')return;
   await Promise.race([save(),new Promise(ok=>setTimeout(ok,650))]);
-  location.href=(mode==='solo'?'index.html':'ffa.html')+'?character='+encodeURIComponent(selected);
+  location.href=(window.WiredMatchConfig?window.WiredMatchConfig.stash((mode==='solo'?'index.html':'ffa.html')+'?character='+encodeURIComponent(selected)):(mode==='solo'?'index.html':'ffa.html')+'?character='+encodeURIComponent(selected));
  }
  function boot(){
   const root=document.getElementById('wired-v091-launch-cards');if(!root)return;

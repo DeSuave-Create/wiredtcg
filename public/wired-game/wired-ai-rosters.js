@@ -14,7 +14,7 @@
  const names=(style,count=5)=>rosters[normalize(style)].slice(0,Math.max(0,Math.min(5,Number(count)||0)));
  const first=style=>rosters[normalize(style)][0];
  const currentStyle=()=>{let s=null;try{s=globalThis.WiredV090?.getStyle?.()}catch(_){}
-  if(!s){try{s=new URLSearchParams(globalThis.location?.search||'').get('style')}catch(_){}}
+  if(!s){try{s=(globalThis.WiredMatchConfig?globalThis.WiredMatchConfig.params():new URLSearchParams(globalThis.location?.search||'')).get('style')}catch(_){}}
   if(!s){try{s=globalThis.localStorage?.getItem('wired.characterStyle')}catch(_){}}
   return normalize(s);};
  return Object.freeze({names,first,currentStyle,normalize});
