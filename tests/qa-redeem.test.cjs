@@ -32,16 +32,16 @@ test('QA code keeps tokens, characters, achievements progress and stats, and gra
   assert.equal(twice.profile.developerMode,false);
 });
 
-test('QA code is accepted on every Lovable preview address',()=>{
-  for(const host of ['localhost','preview--wired-tcg.lovable.app','01a84b36-38b5-44f5-84e8-d310aea37c80.lovableproject.com',PREVIEW]){
+test('QA code is accepted on Lovable preview and the owner-approved live sites',()=>{
+  for(const host of ['localhost','preview--wired-tcg.lovable.app','01a84b36-38b5-44f5-84e8-d310aea37c80.lovableproject.com',PREVIEW,'wiredtcg.com','www.wiredtcg.com','wired-tcg.lovable.app']){
     const {e}=engine(host);
     assert.equal(e.view().qaRedeem,true);
     assert.equal(e.transact({kind:'redeem',code:'WIRED-QA-ALLSTYLES'}).profile.unlockedStyles.length,6);
   }
 });
 
-test('QA code is rejected outside the testing environment',()=>{
-  for(const host of ['wiredtcg.com','www.wiredtcg.com','wired-tcg.lovable.app','preview.lovable.app.evil.com','lovableproject.com.evil.com',undefined]){
+test('QA code is rejected on unrelated and spoofed hosts',()=>{
+  for(const host of ['example.com','wiredtcg.com.evil.com','preview.lovable.app.evil.com','lovableproject.com.evil.com',undefined]){
     const {e,storage}=engine(host);
     assert.throws(()=>e.transact({kind:'redeem',code:'WIRED-QA-ALLSTYLES'}));
     assert.equal(storage.getItem(KEY),null);

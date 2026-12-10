@@ -17,4 +17,5 @@
 
 # Temporary QA redemption code
 - [x] Accept WIRED-QA-ALLSTYLES in the Redeem Code window on testing hosts only.
+- [ ] Enable the same six-style QA code on wiredtcg.com and verify live redemption.
 - [ ] Remove the QA code when the owner finishes testing. Waits on the owner.

@@ -23,9 +23,9 @@ const NAMEPLATES=Object.freeze(Object.fromEntries([
 ].map(([style,names])=>[style,names.map((name,i)=>({id:`${style}-${i+1}`,name,price:[0,300,750][i]}))])));
 const dateKey=(d=new Date())=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 function fresh(){return {schemaVersion:1,tokens:0,ownedCharacters:['fieldtech'],unlockedStyles:['classic'],styleProgress:{classic:1,scifi:0,tron:0,space:0,fantasy:0,astral:0},daily:{date:'',completed:[],claimed:[]},stats:{matches:0,wins:0,losses:0,totalEarned:0},entitlements:{developer:false,founder:false},developerMode:false,receipts:{},redeemed:[]};}
-/* Temporary QA code: accepted only on testing hosts (local and Lovable preview), never on the published site. */
+/* Temporary QA code: accepted on local, Lovable preview, and the owner's published WIRED sites. */
 const QA_CODE='WIRED-QA-ALLSTYLES',QA_MESSAGE='QA Access Granted \u2014 All 6 Styles Unlocked.';
-function qaHost(){try{const h=String(location.hostname).toLowerCase();return h==='localhost'||h==='127.0.0.1'||/^[a-z0-9-]*preview--[a-z0-9-]+\.lovable\.app$/.test(h)||h.endsWith('.lovableproject.com');}catch{return false;}}
+function qaHost(){try{const h=String(location.hostname).toLowerCase();return h==='localhost'||h==='127.0.0.1'||/^[a-z0-9-]*preview--[a-z0-9-]+\.lovable\.app$/.test(h)||h.endsWith('.lovableproject.com')||h==='wiredtcg.com'||h==='www.wiredtcg.com'||h==='wired-tcg.lovable.app';}catch{return false;}}
 function createProgression({storage=localStorage,now=()=>new Date(),qaEnabled=qaHost()}={}){
  const key='wired.web.progression.v1',developerHash=null;
  function read(){const raw=storage.getItem(key);if(raw===null)return fresh();const p=JSON.parse(raw);if(p.schemaVersion!==1||!Number.isSafeInteger(p.tokens)||p.tokens<0)throw Error('Invalid browser progression; existing data was not overwritten.');return p;}
