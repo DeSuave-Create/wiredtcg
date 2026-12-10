@@ -14,3 +14,7 @@
 - [x] Test Classic FFA.
 - [x] Test Evolution profile creation, board play, embedded battles, save and resume.
 - [x] Make the site's Simulation link open the new game full-window.
+
+# Temporary QA redemption code
+- [x] Accept WIRED-QA-ALLSTYLES in the Redeem Code window on testing hosts only.
+- [ ] Remove the QA code when the owner finishes testing. Waits on the owner.
