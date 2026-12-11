@@ -2,6 +2,14 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <script>
+      // Simulation opens the standalone WIRED game. Leave before the site's own code downloads,
+      // so the game starts loading at once. Keep in step with SimulationRedirect.tsx / PlayRedirect.tsx.
+      (function () {
+        var p = location.pathname.replace(/\/+$/, "").toLowerCase();
+        if (p === "/simulation" || p === "/play") location.replace("/wired-game/game-selection.html");
+      })();
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Wired: The Card Game</title>
     <link rel="icon" href="/wire-logo-official.png" type="image/png" />

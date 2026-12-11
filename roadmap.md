@@ -26,3 +26,10 @@
 - [x] Add /play, /play/classic(/solo|/ffa), /play/evolution(/adventure|/lab) entry addresses.
 - [x] Test Solo, FFA, Evolution resume, Combat Laboratory, embedded battles, refresh, Back/Forward and direct visits in the preview.
 - [ ] Publish and check the new addresses on wiredtcg.com. Waits on the owner asking to publish.
+
+# Battlefield redesign and Simulation speed
+- [x] Build the approved Battle / Planning layout into Classic Free-for-All as a removable layer (wide screens).
+- [x] Make /simulation and /play leave the site shell before its code downloads.
+- [ ] Solo (1v1) and Evolution battle screens still use the original layout. Waits on the owner asking.
+- [ ] Game files are re-downloaded on every visit because hosting sends no cache headers. Cannot be changed from the project.
+- [ ] Publish. Waits on the owner asking.
