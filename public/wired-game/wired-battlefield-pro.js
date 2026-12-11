@@ -1,15 +1,15 @@
-/* WIRED professional battlefield layer (Classic Free-for-All, wide screens).
+/* WIRED professional battlefield layer (Classic Free-for-All and Solo vs AI, wide screens).
    Presentation only: it never changes rules, AI, scoring, saves or card data.
    It rearranges existing elements the same way wired-hf49.js does and adds a
    read-only network overview per opponent built from the live match state.
    To restore the previous battlefield, remove the wired-battlefield-pro.css
-   <link> and this <script> from ffa.html. */
+   <link> and this <script> from ffa.html (Free-for-All) or index.html (Solo). */
 (()=>{'use strict';
- const root=document.documentElement;if(root.dataset.wiredPage!=='ffa')return;
+ const root=document.documentElement,page=root.dataset.wiredPage;if(page!=='ffa'&&page!=='solo')return;
  const KEY='wired.battlefieldView',$=id=>document.getElementById(id),q=s=>document.querySelector(s);
  // The game's own focused layout takes over below 1500px; leave it untouched there.
  const wide=window.matchMedia('(min-width:1500px) and (min-height:700px)');
- let on=false,view='battle',dock=null,toggle=null;
+ let on=false,view='battle',dock=null,toggle=null,status=null,settings=null,sweep=null;
  try{if(localStorage.getItem(KEY)==='planning')view='planning'}catch(_){}
 
  const stateOf=(p,n)=>game.online(p,n)?'online':n.parent==null?'floating':'offline';
@@ -35,14 +35,28 @@
    head.append(nav);
   }
  }
+ // Top bar summary, as in the approved preview: turn, whose turn, target, cards left and the colour key.
+ function headerStatus(){
+  if(!on||!status||!game)return;
+  const who=game.ended?'MATCH COMPLETE':game.current===0?'YOUR TURN':html(game.players[game.current].name.toUpperCase())+"'S TURN";
+  status.innerHTML=`<span>TURN <b>${game.turn}</b></span><i>·</i><span class="bfpro-who${game.current===0&&!game.ended?' is-you':''}"><b>${who}</b></span><i>·</i><span>FIRST TO <b>${game.target} BTC</b></span><i>·</i><span><b>${game.deck.length}</b> CARDS LEFT</span><span class="bfpro-key"><em class="online">ONLINE</em><em class="offline">OFFLINE</em><em class="floating">FLOATING</em><em class="disabled">! DISABLED</em></span>`;
+ }
+ // Style, speed, sound and New Game stay one click away inside SETTINGS; the buttons themselves are the game's own.
+ const keepOut=el=>el===toggle||el===settings||el.id==='match-meta'||el.matches('[data-wired-guide],.wired-header-back');
+ function sweepSettings(){
+  const header=q('.ffa-header-right'),panel=settings?.querySelector('.bfpro-settings-panel');if(!header||!panel)return;
+  [...header.children].filter(el=>!keepOut(el)).forEach(el=>panel.append(el));
+ }
  function dockClasses(){
   if(!on||!dock)return;
   const fresh=q('#player-board .class-dock');
   if(fresh)dock.replaceChildren(fresh);
  }
 
+ if(page==='ffa'){
  // Wrap the game's own renderers; the originals always run first and unchanged.
- const baseGallery=renderGallery,basePlayer=renderPlayer,baseDrop=findDrop;
+ const baseGallery=renderGallery,basePlayer=renderPlayer,baseDrop=findDrop,baseRender=render;
+ render=function(){const r=baseRender.apply(this,arguments);headerStatus();return r};
  renderGallery=function(){const r=baseGallery.apply(this,arguments);decorateGallery();return r};
  renderPlayer=function(){const r=basePlayer.apply(this,arguments);dockClasses();return r};
  // Classification slots keep working as drop targets after moving beside the hand.
@@ -50,6 +64,7 @@
   if(on){const slot=document.elementFromPoint(x,y)?.closest('#bfpro-dock .class-slot:not(.audit-slot)');if(slot)return {type:'classification',node:null,slot:Number(slot.dataset.slot)}}
   return baseDrop.apply(this,arguments);
  };
+ }
 
  function setView(next){
   view=next==='planning'?'planning':'battle';root.dataset.bfproView=view;
@@ -57,24 +72,59 @@
   toggle?.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===view)));
   window.WiredResponsive?.afterRender?.();
  }
+ function enableSolo(){
+  // One opponent, so no opponent list or view switch: the hand runs the full width,
+  // your Classifications sit beside your character and the discard pile joins the centre column.
+  const row=q('.handbar .hand-row'),info=q('#board>.hf49-info'),zones=$('zones0'),drop=$('dropzone'),actions=q('.hand-row>.hand-actions');
+  if(!row||!info||!zones||!drop||!actions)return;
+  on=true;root.dataset.bfpro='on';
+  row.insertBefore(zones,actions);info.append(drop);
+ }
+ function disableSolo(){
+  on=false;delete root.dataset.bfpro;
+  const row=q('.handbar .hand-row'),side=q('.network-side.yours'),zones=$('zones0'),drop=$('dropzone'),hand=$('hand');
+  if(side&&zones)side.append(zones);
+  if(row&&drop&&hand)hand.after(drop);
+ }
+ function closeSettings(e){
+  const panel=settings?.querySelector('.bfpro-settings-panel');if(!panel||panel.hidden)return;
+  if(e.type==='keydown'?e.key!=='Escape':settings.contains(e.target))return;
+  panel.hidden=true;settings.firstChild.setAttribute('aria-expanded','false');
+ }
  function enable(){
+  if(page==='solo')return enableSolo();
   const stage=q('.gallery-stage'),spine=q('.neutral'),hand=q('.handbar'),header=q('.ffa-header-right');
   const log=$('wired-activity-panel'),discard=q('.handbar .ffa-hand-discard');
   if(!stage||!spine||!hand||!header||!log||!discard)return;
   on=true;root.dataset.bfpro='on';
   stage.append(log);spine.append(discard);
-  dock=document.createElement('div');dock.id='bfpro-dock';hand.insertBefore(dock,hand.querySelector(".hand-controls"));
+  const content=q('.handbar .hand-content');
+  dock=document.createElement('div');dock.id='bfpro-dock';(content||hand).append(dock);
+  status=document.createElement('div');status.className='bfpro-status';q('.ffa-header-center')?.append(status);
+  settings=document.createElement('div');settings.className='bfpro-settings';
+  settings.innerHTML='<button type="button" class="bfpro-settings-open" aria-haspopup="true" aria-expanded="false">⚙ SETTINGS</button><div class="bfpro-settings-panel" hidden></div>';
+  const opener=settings.firstChild,panel=settings.lastChild;
+  opener.addEventListener('click',()=>{panel.hidden=!panel.hidden;opener.setAttribute('aria-expanded',String(!panel.hidden))});
+  document.addEventListener('pointerdown',closeSettings,true);document.addEventListener('keydown',closeSettings);
   toggle=document.createElement('div');toggle.className='bfpro-view';toggle.setAttribute('role','group');toggle.setAttribute('aria-label','Battlefield view');
   [['battle','BATTLE','More room for both battlefields'],['planning','PLANNING','Show every opponent network at a glance']].forEach(([id,text,title])=>{const b=document.createElement('button');b.type='button';b.dataset.view=id;b.textContent=text;b.title=title;b.addEventListener('click',()=>setView(id));toggle.append(b)});
-  header.prepend(toggle);setView(view);
+  header.prepend(toggle);header.insertBefore(settings,header.querySelector('.wired-header-back'));
+  sweepSettings();sweep=new MutationObserver(sweepSettings);sweep.observe(header,{childList:true});
+  setView(view);
   if(game)render();
  }
  function disable(){
+  if(page==='solo')return disableSolo();
   on=false;delete root.dataset.bfpro;delete root.dataset.bfproView;
   const spine=q('.neutral'),hand=q('.handbar'),log=$('wired-activity-panel'),discard=q('.neutral .ffa-hand-discard');
   if(spine&&log)spine.append(log);
   if(hand&&discard)hand.insertBefore(discard,hand.querySelector('.hand-controls'));
   document.querySelectorAll('.bfpro-net,.bfpro-step').forEach(n=>n.remove());
+  sweep?.disconnect();sweep=null;
+  const header=q('.ffa-header-right'),guide=header?.querySelector('[data-wired-guide]');
+  if(header&&settings)[...settings.querySelectorAll('.bfpro-settings-panel>*')].forEach(el=>header.insertBefore(el,guide||null));
+  document.removeEventListener('pointerdown',closeSettings,true);document.removeEventListener('keydown',closeSettings);
+  settings?.remove();settings=null;status?.remove();status=null;
   dock?.remove();dock=null;toggle?.remove();toggle=null;
   if(game)render();
  }

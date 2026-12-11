@@ -33,3 +33,5 @@
 - [ ] Solo (1v1) and Evolution battle screens still use the original layout. Waits on the owner asking.
 - [ ] Game files are re-downloaded on every visit because hosting sends no cache headers. Cannot be changed from the project.
 - [ ] Publish. Waits on the owner asking.
+- [x] Match Free-for-All to the approved previews: chibis on the far left, card sizes and positions, top buttons as in the previews (owner feedback 04:20).
+- [x] Solo vs AI gets the same layout (owner answer: FFA and Solo for now).
