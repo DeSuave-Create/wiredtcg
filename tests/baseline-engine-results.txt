@@ -1,0 +1,265 @@
+TAP version 13
+# Subtest: board geometry and sets
+ok 1 - board geometry and sets
+  ---
+  duration_ms: 3.028991
+  type: 'test'
+  ...
+# Subtest: all legal movement stops at base
+ok 2 - all legal movement stops at base
+  ---
+  duration_ms: 19.324831
+  type: 'test'
+  ...
+# Subtest: duplicates level up, capacity, rejection and payment atomic
+ok 3 - duplicates level up, capacity, rejection and payment atomic
+  ---
+  duration_ms: 0.810155
+  type: 'test'
+  ...
+# Subtest: claim only full groups and no duplicate claims
+ok 4 - claim only full groups and no duplicate claims
+  ---
+  duration_ms: 0.437182
+  type: 'test'
+  ...
+# Subtest: all protocols activate and terminate with finite values
+ok 5 - all protocols activate and terminate with finite values
+  ---
+  duration_ms: 8.648892
+  type: 'test'
+  ...
+# Subtest: all five leaders and four supports have functional differences
+ok 6 - all five leaders and four supports have functional differences
+  ---
+  duration_ms: 2.557839
+  type: 'test'
+  ...
+# Subtest: sub-core modifiers attach and modify damage
+ok 7 - sub-core modifiers attach and modify damage
+  ---
+  duration_ms: 0.587939
+  type: 'test'
+  ...
+# Subtest: wired result only once, no classic state access
+ok 8 - wired result only once, no classic state access
+  ---
+  duration_ms: 0.137127
+  type: 'test'
+  ...
+# Subtest: boss gate, permanent rewards and defeat xp exactly once
+ok 9 - boss gate, permanent rewards and defeat xp exactly once
+  ---
+  duration_ms: 0.817537
+  type: 'test'
+  ...
+# Subtest: each protocol has a concrete first activation effect
+ok 10 - each protocol has a concrete first activation effect
+  ---
+  duration_ms: 1.555463
+  type: 'test'
+  ...
+# Subtest: full slots still offer existing nonmaxed ability upgrades at Base
+ok 11 - full slots still offer existing nonmaxed ability upgrades at Base
+  ---
+  duration_ms: 0.453957
+  type: 'test'
+  ...
+# Subtest: planned dice movement resumes at exact position without duplicate BTC
+ok 12 - planned dice movement resumes at exact position without duplicate BTC
+  ---
+  duration_ms: 0.492615
+  type: 'test'
+  ...
+# Subtest: incompatible Sub-Cores cannot attach; detach works
+ok 13 - incompatible Sub-Cores cannot attach; detach works
+  ---
+  duration_ms: 0.286714
+  type: 'test'
+  ...
+# Subtest: invalid merchant types and prices do not consume currency
+ok 14 - invalid merchant types and prices do not consume currency
+  ---
+  duration_ms: 0.183358
+  type: 'test'
+  ...
+# Subtest: defeated enemy cannot trigger additional effects
+ok 15 - defeated enemy cannot trigger additional effects
+  ---
+  duration_ms: 0.192031
+  type: 'test'
+  ...
+# Subtest: combat settlement survives serialized checkpoint
+ok 16 - combat settlement survives serialized checkpoint
+  ---
+  duration_ms: 0.435008
+  type: 'test'
+  ...
+# Subtest: reject fights on non-enemy or owned tiles and nonboolean SOLO result
+ok 17 - reject fights on non-enemy or owned tiles and nonboolean SOLO result
+  ---
+  duration_ms: 0.206792
+  type: 'test'
+  ...
+# Subtest: eligible duplicates still work at full slots
+ok 18 - eligible duplicates still work at full slots
+  ---
+  duration_ms: 0.237138
+  type: 'test'
+  ...
+# Subtest: support promotion is paid once per completed lap and old saves default to Common
+ok 19 - support promotion is paid once per completed lap and old saves default to Common
+  ---
+  duration_ms: 0.258281
+  type: 'test'
+  ...
+# Subtest: all support rarity effects scale as described
+ok 20 - all support rarity effects scale as described
+  ---
+  duration_ms: 0.670594
+  type: 'test'
+  ...
+# Subtest: Leader mastery milestones change real combat or statistics for every Leader
+ok 21 - Leader mastery milestones change real combat or statistics for every Leader
+  ---
+  duration_ms: 1.849087
+  type: 'test'
+  ...
+# Subtest: all 12 protocol modifiers have measurable compatible effects
+ok 22 - all 12 protocol modifiers have measurable compatible effects
+  ---
+  duration_ms: 4.799078
+  type: 'test'
+  ...
+# Subtest: Extended Lock with max cooldown reduction leaves windows for enemy actions
+ok 23 - Extended Lock with max cooldown reduction leaves windows for enemy actions
+  ---
+  duration_ms: 0.893902
+  type: 'test'
+  ...
+# Subtest: Core Equipment has a separate single slot and duplicate leveling
+ok 24 - Core Equipment has a separate single slot and duplicate leveling
+  ---
+  duration_ms: 0.297409
+  type: 'test'
+  ...
+# Subtest: all four Core Equipment effects activate
+ok 25 - all four Core Equipment effects activate
+  ---
+  duration_ms: 1.240517
+  type: 'test'
+  ...
+# Subtest: full loadout replacement is explicit, charges once, detaches old modifiers, and cannot replace duplicates
+ok 26 - full loadout replacement is explicit, charges once, detaches old modifiers, and cannot replace duplicates
+  ---
+  duration_ms: 0.7073
+  type: 'test'
+  ...
+# Subtest: Chrono cannot permanently lock the enemy with Extended Lock
+ok 27 - Chrono cannot permanently lock the enemy with Extended Lock
+  ---
+  duration_ms: 1.683166
+  type: 'test'
+  ...
+# Subtest: combat telemetry matches actual HP and Shield changes including overkill
+ok 28 - combat telemetry matches actual HP and Shield changes including overkill
+  ---
+  duration_ms: 1.272755
+  type: 'test'
+  ...
+# Subtest: boss dossier uses identical stats to a started battle, without changing state
+ok 29 - boss dossier uses identical stats to a started battle, without changing state
+  ---
+  duration_ms: 1.267767
+  type: 'test'
+  ...
+# Subtest: reward selection upgrades only owned nonmaxed items and cannot duplicate after resume
+ok 30 - reward selection upgrades only owned nonmaxed items and cannot duplicate after resume
+  ---
+  duration_ms: 0.431252
+  type: 'test'
+  ...
+# Subtest: reward BTC uses lap amount and maximum skill level is enforced
+ok 31 - reward BTC uses lap amount and maximum skill level is enforced
+  ---
+  duration_ms: 0.153322
+  type: 'test'
+  ...
+# Subtest: pending reward survives serialization and can upgrade skill
+ok 32 - pending reward survives serialization and can upgrade skill
+  ---
+  duration_ms: 0.293865
+  type: 'test'
+  ...
+# guardian {"count":1000,"wins":1000,"rounds":8.948,"hp":15.052}
+# architect {"count":1000,"wins":1000,"rounds":6.733,"hp":15.323}
+# overlord {"count":1000,"wins":405,"rounds":11.981,"hp":1.662}
+# Subtest: all five Leaders have distinct bounded profiles, total 15, existing base stats unchanged
+ok 33 - all five Leaders have distinct bounded profiles, total 15, existing base stats unchanged
+  ---
+  duration_ms: 3.877965
+  type: 'test'
+  ...
+# Subtest: independent attributes affect actual combat power and speed; Lab training clamps
+ok 34 - independent attributes affect actual combat power and speed; Lab training clamps
+  ---
+  duration_ms: 10.745935
+  type: 'test'
+  ...
+# Subtest: all twelve skill costs are finite and level increases are bounded
+ok 35 - all twelve skill costs are finite and level increases are bounded
+  ---
+  duration_ms: 0.465564
+  type: 'test'
+  ...
+# Subtest: insufficient Mana does not cast, consume cooldown, or stop basic attacks; deferred skill gets priority
+ok 36 - insufficient Mana does not cast, consume cooldown, or stop basic attacks; deferred skill gets priority
+  ---
+  duration_ms: 2.537608
+  type: 'test'
+  ...
+# Subtest: Mana changes replay exactly; serialized seeded combat is identical
+ok 37 - Mana changes replay exactly; serialized seeded combat is identical
+  ---
+  duration_ms: 3.739746
+  type: 'test'
+  ...
+# Subtest: legacy run migration is additive and idempotent; in-flight legacy battle stays legacy
+ok 38 - legacy run migration is additive and idempotent; in-flight legacy battle stays legacy
+  ---
+  duration_ms: 2.394082
+  type: 'test'
+  ...
+# Subtest: no Mana means no spend on free basic attacks or damage-over-time ticks; every encounter starts full
+ok 39 - no Mana means no spend on free basic attacks or damage-over-time ticks; every encounter starts full
+  ---
+  duration_ms: 0.810136
+  type: 'test'
+  ...
+# Subtest: new lab rules are reproducible, legacy remains explicitly available, boss simulations terminate
+ok 40 - new lab rules are reproducible, legacy remains explicitly available, boss simulations terminate
+  ---
+  duration_ms: 599.5995
+  type: 'test'
+  ...
+# Subtest: fresh company travels three legal laps and wins final boss; settle exactly once (legacy)
+ok 41 - fresh company travels three legal laps and wins final boss; settle exactly once (legacy)
+  ---
+  duration_ms: 15.847461
+  type: 'test'
+  ...
+# Subtest: fresh company travels three legal laps and wins final boss; settle exactly once (Buildcraft)
+ok 42 - fresh company travels three legal laps and wins final boss; settle exactly once (Buildcraft)
+  ---
+  duration_ms: 5.946705
+  type: 'test'
+  ...
+1..42
+# tests 42
+# suites 0
+# pass 42
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 722.926069

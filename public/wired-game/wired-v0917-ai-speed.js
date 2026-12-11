@@ -22,7 +22,7 @@
  }
  function sync(){
   const b=root.document?.getElementById('wired-ai-speed');if(!b)return;
-  b.textContent='⚡ AI '+speed+'×';
+  b.textContent='AI SPEED '+speed+'×';
   b.dataset.speed=String(speed);
   b.setAttribute('aria-label','AI action speed '+speed+' times; click to change');
   b.setAttribute('aria-valuetext',speed+' times');

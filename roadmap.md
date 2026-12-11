@@ -35,3 +35,9 @@
 - [ ] Publish. Waits on the owner asking.
 - [x] Match Free-for-All to the approved previews: chibis on the far left, card sizes and positions, top buttons as in the previews (owner feedback 04:20).
 - [x] Solo vs AI gets the same layout (owner answer: FFA and Solo for now).
+
+# WIRED v0.5.0g owner-supplied update
+- [x] Replace the browser game with the owner's v0.5.0g archive and its built-in interface.
+- [x] Carry forward only the site's clean-address integration, Evolution asset-path fix and approved temporary QA unlock.
+- [x] Test game selection, Classic Solo and FFA, Evolution profile creation, board play, save and resume; all 22 automated tests pass.
+- [ ] Publish and verify wiredtcg.com/simulation after the preview passes.

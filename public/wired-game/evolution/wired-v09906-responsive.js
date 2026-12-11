@@ -46,7 +46,7 @@
    const svg=viewport.querySelector(':scope > svg.battle-svg');
    if(!svg)return;
    const bar=controls(parent,id);
-   if(!isCompact()){
+   if(document.documentElement.dataset.dUi||!isCompact()){
      svg.style.removeProperty('width');svg.style.removeProperty('height');
      viewport.style.removeProperty('overflow');viewport.style.removeProperty('cursor');
      return;

@@ -1,10 +1,9 @@
 /* WIRED v0.59 Free-for-All browser interface. Uses genuine WIRED card images.
- * Compact AI previews are read-only; expanded inspection shows the complete tree. */
+ * The gallery and roster both display the complete network tree. */
 'use strict';
-let game=null,selectedHand=null,inspectIndex=1,selectedAudit=[],aiTimer=null,aiScheduleEpoch=0;
+let game=null,selectedHand=null,selectedAudit=[],aiTimer=null,aiScheduleEpoch=0;
 let pendingAINames=null,pendingAIStyle='classic';
 let dragState=null, suppressHandClickUntil=0;
-let compactTier=0, compactTierTimer=null; // Legacy List data is kept only for compatibility.
 // v0.85 presentation-only view state. The FFA game and AI turn engine are untouched.
 let opponentView='gallery', galleryFocusIndex=1, galleryLastManualChoice=0; // Gallery is the only visible FFA opponent view.
 // v0.86: presentation-only target lock. Never change the real engine target,
@@ -38,14 +37,13 @@ function syncGalleryTargetLock(){
 
 let auditFailedShowing=false;
 let finishedResultPresented=false;
-const compactTierNames=['SWITCHES','CABLES','COMPUTERS'];
 const $=id=>document.getElementById(id);
 const html=s=>String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 const art=t=>'assets/cards/'+t+'.webp';
 let hf52WarningTimer;const notify=t=>{const n=$('notification');n.textContent=t;clearTimeout(hf52WarningTimer);n.classList.toggle('hf52-warning',/^⚠/.test(t));if(n.classList.contains('hf52-warning'))hf52WarningTimer=setTimeout(()=>n.classList.remove('hf52-warning'),3500);};
 const cardImg=(t,alt='')=>`<img src="${art(t)}" alt="${html(alt||t)}">`;
 const icons=['🟢','🔴','🔵','🟣','🟠','🟡'];
-function closeDialog(id){const d=$(id);if(!d)return;if(id==='inspect-modal'){d.hidden=true;return}if(d.open)d.close()}
+function closeDialog(id){const d=$(id);if(!d)return;if(d.open)d.close()}
 function showGuide(){$('guide-modal').showModal()}
 function setupFromUrl(){const params=new URLSearchParams(location.search);const ai=Number(params.get('ai'));if([1,2,3,4,5].includes(ai))$('ai-count').value=String(ai);if(params.get('from')==='menu'){const name=params.get('name');if(name)$('company').value=name.slice(0,28);document.addEventListener('DOMContentLoaded',()=>startMatch(),{once:true});return;}$('setup').showModal()}
 function startMatch(){window.WiredMusic?.resumeMatch();
@@ -56,7 +54,7 @@ function startMatch(){window.WiredMusic?.resumeMatch();
  if(window.WiredFirstRoll){window.WiredFirstRoll.show([company,...rivals.slice(0,count)],first=>beginMatch(first),()=>{if(new URLSearchParams(location.search).has('evolution')){parent.postMessage({type:'evolution-forfeit',token:new URLSearchParams(location.search).get('evolution')},location.origin);return;}if(new URLSearchParams(location.search).get('from')==='menu'){if(window.WiredMotion)window.WiredMotion.navigate('launcher.html');else location.href='launcher.html';}else $('setup').showModal()});return;}
  beginMatch(0);
 }
-function beginMatch(firstPlayer=0){aiScheduleEpoch++;window.WiredTurnTransition?.cancel();window.WiredPhysical?.reset();window.WiredDrawReveal?.hide();window.WiredFFASoloParity?.reset();if(aiTimer)clearTimeout(aiTimer);if(compactTierTimer)clearInterval(compactTierTimer);compactTier=0;galleryFocusIndex=1;galleryLastManualChoice=0;galleryTargetLock=null;game=new WiredFFA.Game(Number($('ai-count').value),{name:$('company').value.trim()||'Company Alpha',firstPlayer,style:pendingAIStyle,aiNames:pendingAINames,difficulty:Number(new URLSearchParams(location.search).get("difficulty")),dynamic:WiredDynamicUI.matchSettings()});game.wiredProgressionId=window.WiredProgression?.newMatch();selectedHand=null;closeDialog('setup');closeDialog('finish-modal');closeDialog('inspect-modal');closeDialog('target-modal');closeDialog('event-modal');closeDialog('audit-failed-modal');closeDialog('wired-trade-modal');closeDialog('wired-final-round-modal');auditFailedShowing=false;finishedResultPresented=false;window.WiredDefeat?.stop();window.WiredVictory?.stop();render();document.documentElement.removeAttribute('data-wired-opening');notify(game.players[firstPlayer].name+' won the dice roll and goes first.');if(game.current!==0)advanceAI(900)}
+function beginMatch(firstPlayer=0){aiScheduleEpoch++;window.WiredTurnTransition?.cancel();window.WiredPhysical?.reset();window.WiredDrawReveal?.hide();window.WiredFFASoloParity?.reset();if(aiTimer)clearTimeout(aiTimer);galleryFocusIndex=1;galleryLastManualChoice=0;galleryTargetLock=null;game=new WiredFFA.Game(Number($('ai-count').value),{name:$('company').value.trim()||'Company Alpha',firstPlayer,style:pendingAIStyle,aiNames:pendingAINames,difficulty:Number(new URLSearchParams(location.search).get("difficulty")),dynamic:WiredDynamicUI.matchSettings()});game.wiredProgressionId=window.WiredProgression?.newMatch();selectedHand=null;closeDialog('setup');closeDialog('finish-modal');closeDialog('target-modal');closeDialog('event-modal');closeDialog('audit-failed-modal');closeDialog('wired-trade-modal');closeDialog('wired-final-round-modal');auditFailedShowing=false;finishedResultPresented=false;window.WiredDefeat?.stop();window.WiredVictory?.stop();render();window.WiredUnifiedUI?.reveal();notify(game.players[firstPlayer].name+' won the dice roll and goes first.');if(game.current!==0)advanceAI(900)}
 function line(x1,y1,x2,y2,dead,node){return `<path ${node?`data-wp-child="${node.id}" data-wp-parent="${node.parent}"`:""} class="connection${dead?' dead':''}" d="M${x1} ${y1} Q${x1} ${(y1+y2)/2}, ${(x1+x2)/2} ${(y1+y2)/2} T${x2} ${y2}"/>`}
 function layoutNetwork(p){
  const geometry=WiredFFALayout.layoutNetwork(p);
@@ -98,32 +96,12 @@ function currentLeaderIndices(){if(!game)return [];const best=Math.max(...game.p
 function isScoreLeader(i){return currentLeaderIndices().includes(i)}
 function renderPlayer(){const p=game.players[0];$('player-board').classList.toggle('prismatic-leader',isScoreLeader(0));$('player-board').classList.toggle('wired-current-turn',game.current===0&&!game.ended);document.querySelector('.hand-content')?.classList.toggle('wired-human-leader',isScoreLeader(0));$('player-board').innerHTML=`<div class="board-head"><div><small>● YOU — PLAYER 1</small><b>${html(p.name)}</b><small>${game.mining(p)} mining Computer(s)</small></div><div class="score">${p.score}<small> / ${game.target} 🟠</small></div></div><div class="board-sub">◆ YOUR NETWORK <span style="float:right">+${game.mining(p)} BTC / turn</span></div><div class="battle-zone" id="human-network">${p.equipment.length?netSvg(p):'<div class="empty-connection">SELECT A CARD TO BUILD YOUR NETWORK</div>'}</div>${classCards(p)}`;
  $('human-network').querySelectorAll('.card').forEach(el=>el.addEventListener('click',()=>{if(Date.now()>suppressHandClickUntil)clickHumanNode(Number(el.dataset.node))}));}
-function miniCards(p,tier=compactTier){
- // Rotate compact opponent cards through infrastructure in network order.
- // Do not change the real board; the expanded inspection still shows every card.
- const groups=[
-  p.equipment.filter(n=>n.type==='switch'),
-  p.equipment.filter(n=>n.type==='cable2'||n.type==='cable3'),
-  p.equipment.filter(n=>n.type==='computer')
- ];
- if(!p.equipment.length)return '<div class="empty-connection">No equipment yet</div>';
- // Avoid a blank panel for early-game networks without every equipment tier.
- const next=[tier,(tier+1)%3,(tier+2)%3].find(i=>groups[i].length);
- const chosen=groups[next],visible=chosen.slice(0,7);
- return `<div class="mini-stage-label" aria-live="off">${compactTierNames[next]} <span>${chosen.length} total · rotating preview</span></div><div class="mini-cards">${visible.map(n=>`<div class="mini-equipment ${game.online(p,n)?'powered':''}" data-node="${n.id}" title="${html(game.label(n.type))} #${n.id} — ${game.online(p,n)?'Online':n.parent==null?'Floating':'Offline'}${n.issues.length?' | DEBUFFS: '+html(n.issues.map(t=>game.label(t)).join(', ')):''}">${cardImg(n.type)}${miniIssues(n)}<i class="${game.online(p,n)?'live':n.parent==null?'float':'dead'}"></i></div>`).join('')}${chosen.length>7?`<div class="mini-more">+${chosen.length-7}<small>more</small></div>`:''}</div>`;
-}
-function updateCompactAIPreviews(){
- if(!game)return;
- $('ai-boards').querySelectorAll('.ai-board').forEach(board=>{
-  const player=game.players[Number(board.dataset.ai)];
-  const preview=board.querySelector('.mini-network');
-  // Freeze the preview while pointer is over an opponent card panel.
-  if(player&&preview&&!board.matches(':hover'))preview.innerHTML=miniCards(player);
- });
+function miniCards(p){
+ return `<div class="mini-cards">${p.equipment.map(n=>`<div class="mini-equipment ${game.online(p,n)?'powered':''}" data-node="${n.id}" title="${html(game.label(n.type))}">${cardImg(n.type)}${miniIssues(n)}<i class="${game.online(p,n)?'live':n.parent==null?'float':'dead'}"></i></div>`).join('')}</div>`;
 }
 function renderAIs(){const count=game.players.length-1;const leaders=currentLeaderIndices();$('ai-boards').style.gridTemplateRows=`repeat(${count},minmax(0,1fr))`;
- $('ai-boards').innerHTML=WiredFFA.opponentTurnOrder(game).map(i=>{const p=game.players[i],k=i-1;return `<div class="ai-board ${leaders.includes(k+1)?'prismatic-leader':''}" style="--accent:#f35466" role="button" tabindex="0" data-ai="${k+1}" aria-label="Expand ${html(p.name)} battlefield"><div class="ai-head"><div><strong>${icons[k+1]} ${html(p.name)}</strong> <small>· ${game.mining(p)} mining</small></div><div class="score">${p.score}<small> / ${game.target} BTC</small></div></div><div class="mini-network">${miniCards(p)}</div>${classCards(p,true)}<span class="expand-hint">⤢ CLICK TO EXPAND</span></div>`}).join('');
- $('ai-boards').querySelectorAll('.ai-board').forEach(el=>{el.onclick=()=>{if(Date.now()>suppressHandClickUntil)openInspect(Number(el.dataset.ai))};el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openInspect(Number(el.dataset.ai))}}});
+ $('ai-boards').innerHTML=WiredFFA.opponentTurnOrder(game).map(i=>{const p=game.players[i],k=i-1;return `<div class="ai-board ${leaders.includes(k+1)?'prismatic-leader':''}" style="--accent:#f35466" role="button" tabindex="0" data-ai="${k+1}" aria-label="View ${html(p.name)} battlefield"><div class="ai-head"><div><strong>${icons[k+1]} ${html(p.name)}</strong> <small>· ${game.mining(p)} mining</small></div><div class="score">${p.score}<small> / ${game.target} BTC</small></div></div><div class="mini-network">${miniCards(p)}</div>${classCards(p,true)}<span class="expand-hint">⤢ CLICK TO EXPAND</span></div>`}).join('');
+ $('ai-boards').querySelectorAll('.ai-board').forEach(el=>{el.onclick=()=>{if(Date.now()>suppressHandClickUntil)selectGalleryOpponent(Number(el.dataset.ai))};el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();selectGalleryOpponent(Number(el.dataset.ai))}}});
 }
 // Opponent Gallery is a presentation of the existing Game.players network state.
 // Only these renderers decide what is visible: never mutate equipment or scoring.
@@ -158,8 +136,7 @@ function focusActiveAIOpponent(){
  if(galleryFocusIndex===i)return window.WiredTurnTransition?.wait()||Promise.resolve();
  if(window.WiredPhysical?.remaining()>0)return Promise.resolve();
  const renderNext=()=>{galleryFocusIndex=i;renderGallery();window.WiredV091?.decorateFFA(game,galleryFocusIndex);};
- // Expanded inspection stays under the player's control; no hidden slide behind it.
- if(!$('inspect-modal').hidden||!window.WiredTurnTransition){renderNext();return Promise.resolve();}
+ if(!window.WiredTurnTransition){renderNext();return Promise.resolve();}
  return window.WiredTurnTransition.slide($('gallery-featured'),renderNext);
 }
 function galleryClassCard(c,ai){
@@ -169,8 +146,10 @@ function galleryClassCard(c,ai){
 function galleryNetwork(p){
  return p.equipment.length?netSvg(p):'<div class="empty-connection">No equipment yet</div>';
 }
+let rosterMarkupCache=null, rosterMatch=null;
 function renderGallery(){
  if(!game||opponentView!=='gallery')return;
+ const networks=new Map();const network=p=>{if(!networks.has(p))networks.set(p,galleryNetwork(p));return networks.get(p);};
  const count=game.players.length-1;
  if(galleryFocusIndex<1||galleryFocusIndex>count)galleryFocusIndex=1;
  const active=game.players[galleryFocusIndex],leaders=currentLeaderIndices();
@@ -178,19 +157,20 @@ function renderGallery(){
  $('gallery-featured').classList.remove('is-score-leader');
  $('gallery-featured').innerHTML=`
   <div class="gallery-feature-head"><strong><span class="gallery-ai-dot"></span> ${html(active.name)}</strong><span>${game.mining(active)} mining</span><b>${active.score}<small> /${game.target} BTC</small></b></div>
-  <div class="gallery-feature-network" aria-label="${html(active.name)} complete network">${galleryNetwork(active)}</div>
+  <div class="gallery-feature-network" aria-label="${html(active.name)} complete network">${network(active)}</div>
   <div class="gallery-feature-bottom"><div class="gallery-class-section"><small>CLASSIFICATIONS — ${active.classes.length}/2</small><div class="gallery-feature-classes">${Array.from({length:2},(_,k)=>galleryClassCard(active.classes[k],galleryFocusIndex)).join('')}</div></div>
-  <button class="gallery-expand" type="button" onclick="openInspect(${galleryFocusIndex})">⤢ EXPAND FULL BOARD</button></div>`;
+  </div>`;
  $('gallery-thumbnails').innerHTML=WiredFFA.opponentTurnOrder(game).map(i=>{
   const p=game.players[i];if(i===galleryFocusIndex)return '';
-  return `<button type="button" class="gallery-thumbnail" data-ai="${i}" aria-label="Show ${html(p.name)} in the large Gallery panel" onclick="selectGalleryOpponent(${i})"><span class="gallery-thumb-head"><strong>${html(p.name)}</strong><b>${p.score} <small>BTC</small></b></span><span class="gallery-thumb-network">${galleryNetwork(p)}</span><span class="gallery-thumb-hint">SELECT TO VIEW</span></button>`;
+  return `<button type="button" class="gallery-thumbnail" data-ai="${i}" aria-label="Show ${html(p.name)} in the large Gallery panel" onclick="selectGalleryOpponent(${i})"><span class="gallery-thumb-head"><strong>${html(p.name)}</strong><b>${p.score} <small>BTC</small></b></span><span class="gallery-thumb-network">${network(p)}</span><span class="gallery-thumb-hint">SELECT TO VIEW</span></button>`;
  }).join('');
  $('gallery-scoreboard').style.setProperty('--opponent-count',count);
- $('gallery-scoreboard').innerHTML='<div class="wired-turn-order-banner">TURN ORDER</div>'+WiredFFA.opponentTurnOrder(game).map(i=>{
+ const rosterMarkup='<div class="wired-turn-order-banner">TURN ORDER</div>'+WiredFFA.opponentTurnOrder(game).map(i=>{
   const p=game.players[i];
-  return `<div class="gallery-summary${i===galleryFocusIndex?' gallery-active':''}${leaders.includes(i)?' gallery-leader':''}${game.current===i&&!game.ended?' is-current-ai':''}" data-ai="${i}" title="${html(p.name)} · ${p.score} / ${game.target} BTC" role="button" tabindex="0" aria-pressed="${i===galleryFocusIndex}" aria-label="Show ${html(p.name)}; ${p.score} Bitcoin" onclick="selectGalleryOpponent(${i})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectGalleryOpponent(${i})}"><div class="gallery-summary-head"><strong><span class="wired-turn-order" title="Turn order ${WiredFFA.turnPosition(game,i)}">${WiredFFA.turnPosition(game,i)}</span> ${html(p.name)}</strong><b>${p.score}<small> /${game.target} BTC</small></b></div>${window.WiredRepUI?.label(game,i)||''}<div class="gallery-summary-caption">CLASSIFICATIONS · ${p.classes.length}/2</div><div class="gallery-summary-classes">${Array.from({length:2},(_,n)=>galleryClassCard(p.classes[n],i)).join('')}</div></div>`;
+  return `<div class="gallery-summary${i===galleryFocusIndex?' gallery-active':''}${leaders.includes(i)?' gallery-leader':''}${game.current===i&&!game.ended?' is-current-ai':''}" data-ai="${i}" title="${html(p.name)} · ${p.score} / ${game.target} BTC" role="button" tabindex="0" aria-pressed="${i===galleryFocusIndex}" aria-label="Show ${html(p.name)}; ${p.score} Bitcoin" onclick="selectGalleryOpponent(${i})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectGalleryOpponent(${i})}"><div class="gallery-summary-head"><strong><span class="wired-turn-order" title="Turn order ${WiredFFA.turnPosition(game,i)}">${WiredFFA.turnPosition(game,i)}</span> ${html(p.name)}</strong><b>${p.score}<small> /${game.target} BTC</small></b></div><div class="gallery-summary-caption">CLASSIFICATIONS · ${p.classes.length}/2</div><div class="gallery-summary-classes">${Array.from({length:2},(_,n)=>galleryClassCard(p.classes[n],i)).join('')}</div><div class="d-chat-slot" aria-label="Opponent dialogue and relationship">${window.WiredRepUI?.label(game,i)||''}</div><div class="d-mini"><div class="d-mini-network">${network(p)}</div><span class="d-mini-count">${p.equipment.length} cards</span></div></div>`;
  }).join('');
- // Gallery uses the SAME SVG card renderer and actual node IDs as expanded AI.
+ if(rosterMatch!==game||rosterMarkupCache!==rosterMarkup){$('gallery-scoreboard').innerHTML=rosterMarkup;rosterMatch=game;rosterMarkupCache=rosterMarkup;}
+ // Gallery uses the full SVG card renderer and actual node IDs.
  // A selected attack can be dropped directly onto a card in the featured board.
  $('gallery-featured').querySelectorAll('.gallery-feature-network .battle-svg .card').forEach(card=>{
   card.addEventListener('click',event=>{
@@ -202,11 +182,10 @@ function renderGallery(){
      directAttack(selectedHand,type,galleryFocusIndex,node);return;
     }
    }
-   openInspect(galleryFocusIndex);
   });
  });
  $('gallery-scoreboard').querySelectorAll('.gallery-summary .gallery-class-item').forEach(card=>{
-  card.addEventListener('click',event=>{
+  card.onclick=event=>{
    event.stopPropagation();
    const ai=Number(card.dataset.ai),node=Number(card.dataset.classNode);
    if(selectedHand!==null&&isActionReady()){
@@ -216,7 +195,7 @@ function renderGallery(){
     }
    }
    selectGalleryOpponent(ai);
-  });
+  };
  });
  $('gallery-featured').querySelectorAll('.gallery-feature-classes .gallery-class-item').forEach(card=>{
   card.addEventListener('click',event=>{
@@ -227,10 +206,10 @@ function renderGallery(){
      handleHandDrop(selectedHand,{type:'ai-class',ai:galleryFocusIndex,node:Number(card.dataset.classNode)});return;
     }
    }
-   openInspect(galleryFocusIndex);
   });
  });
  window.WiredResponsive?.afterRender();
+ window.WiredUnifiedUI?.sync(game);
 }
 function renderDeckRemaining(){
  const total=game.deck.length;
@@ -248,9 +227,8 @@ function renderHand(){const p=game.players[0];
  $('end-turn').disabled=game.current!==0||game.ended||!!game.event||!!game.pendingTrade;
  
 }
-function render(){if(!game)return;game.checkDynamic();syncGalleryTargetLock();window.WiredFFASoloParity?.before();renderPlayer();renderAIs();renderGallery();renderHand();renderDeckRemaining();window.WiredActivityLog?.render(game);window.WiredHF49?.render(game.players,0,game.current,game.turn,game.target,game.deck.length,game.ended,game.finalRound);$('current-turn').className='turn'+(game.current===0?'':' ai');$('current-turn').innerHTML=`TURN ${game.turn}<b>${game.current===0?'YOUR TURN':html(game.players[game.current].name)+' TURN'}</b>`;
+function render(){if(!game)return;game.checkDynamic();syncGalleryTargetLock();window.WiredFFASoloParity?.before();renderPlayer();renderAIs();renderGallery();renderHand();renderDeckRemaining();window.WiredActivityLog?.render(game);window.WiredHF49?.render(game.players,0,game.current,game.turn,game.target,game.deck.length,game.ended,game.finalRound);window.WiredUnifiedUI?.sync(game);$('current-turn').className='turn'+(game.current===0?'':' ai');$('current-turn').innerHTML=`TURN ${game.turn}<b>${game.ended?'MATCH COMPLETE':game.current===0?'YOUR TURN':html(game.players[game.current].name)+' TURN'}</b>`;
  $('match-meta').textContent=game.finalRound?`${game.players.length} PLAYERS · FINAL ROUND · ${game.finalRound.remaining.length} FINAL TURNS LEFT`:`${game.players.length} PLAYERS · ROUND ${game.round} · FIRST TO ${game.target} BTC`;
- if(!$('inspect-modal').hidden)renderInspect();
  if(game.messages.length){
   notify(game.messages[0]);
   $('notification').classList.toggle('audit-blocked',game.messages[0]==='YOUR AUDIT HAS BEEN BLOCKED');
@@ -650,20 +628,6 @@ function showEvent(){
  if(flavorKey)$('event-help').textContent=window.WiredThemedAnnouncements.withFlavor(flavorKey,$('event-help').textContent);
  if(!$('event-modal').open)$('event-modal').showModal();if(!game.event)closeDialog('event-modal')
 }
-function openInspect(i){if(!game||i<1||i>=game.players.length)return;window.WiredPhysical?.completePresentation();inspectIndex=i;$('inspect-modal').hidden=false;renderInspect()}
-function closeInspect(){window.WiredPhysical?.completePresentation();$('inspect-modal').hidden=true}
-function stepInspect(delta){if(!game)return;window.WiredPhysical?.completePresentation();const order=WiredFFA.opponentTurnOrder(game),count=order.length;inspectIndex=order[(order.indexOf(inspectIndex)+delta+count)%count];renderInspect()}
-function renderInspect(){if(!game||$('inspect-modal').hidden)return;
- const p=game.players[inspectIndex],me=game.players[0];
- $('inspect-name').innerHTML=`<small>EXPANDED VIEW</small> ${icons[inspectIndex]} ${html(p.name)} · <span style="color:#7effb2">${p.score} / ${game.target} BTC</span>`;
- $('inspect-network').dataset.wiredSide=String(inspectIndex);
- $('inspect-network').innerHTML=`<div class="inspect-network-title">${html(p.name)} · FULL NETWORK <span>DROP ATTACK CARDS ON EQUIPMENT</span></div>`+(p.equipment.length?netSvg(p):'<div class="empty-connection">This AI has no equipment yet.</div>');
- $('inspect-player-network').innerHTML=me.equipment.length?netSvg(me):'<div class="empty-connection">DROP EQUIPMENT HERE TO BUILD</div>';
- $('inspect-player-classes').innerHTML=`<strong>YOUR CLASSIFICATIONS</strong><div class="inspect-class-slots">${Array.from({length:2},(_,i)=>`<div class="class-slot" data-slot="${i}"${WiredAttackStatus.pairAttrs(WiredDynamic.protectedPair(game,me,me.classes[i]))}>${me.classes[i]?cardImg(me.classes[i].type):'+ EMPTY'}</div>`).join('')}</div>`;
- $('inspect-player-network').querySelectorAll('.card').forEach(el=>el.addEventListener('click',()=>{if(Date.now()>suppressHandClickUntil)clickHumanNode(Number(el.dataset.node))}));
- const types=p.equipment.reduce((a,n)=>(a[n.type]=(a[n.type]||0)+1,a),{});
- $('inspect-info').innerHTML=`<b>AI EQUIPMENT</b><p>${p.equipment.length} in play · ${game.mining(p)} online Computers · ${p.hand.length} private cards</p><p>Switches: ${types.switch||0}<br>Cables: ${(types.cable2||0)+(types.cable3||0)}<br>Computers: ${types.computer||0}</p><b>CLASSIFICATIONS · ${p.classes.length}/2</b><div class="inspect-foe-classes">${Array.from({length:2},(_,i)=>p.classes[i]?`<div class="inspect-foe-class"${WiredAttackStatus.pairAttrs(WiredDynamic.protectedPair(game,p,p.classes[i]))} data-class-node="${p.classes[i].id}">${cardImg(p.classes[i].type)}</div>`:'<div class="class-slot">+ EMPTY</div>').join('')}</div><p class="inspect-interaction-help">Click or drag from your pinned hand below. Use PREV / NEXT to switch opponents.</p>`;
-}
 // v0.74 — final results presentation, using unchanged Solo animation assets.
 // Important: this function does not change winner determination or scoring.
 function showResult(){
@@ -697,22 +661,21 @@ function rematch(){
  window.WiredDefeat?.stop();window.WiredVictory?.stop();
  closeDialog('finish-modal');$('setup').showModal();
 }
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('inspect-modal').hidden)closeInspect()});
+
 // Native pointer-based card drag/drop for mouse and touch/pen. Browsers must not
 // capture images with their native image dragging or rerender during a gesture.
 function isActionReady(){return !!(game&&game.current===0&&!game.dynamic?.pending&&!game.event&&!game.ended&&!game.pendingDraw)}
 function dragOrigin(target){
  const hand=target.closest('#handcards .hand-card');
  if(hand)return {kind:'hand',index:Number(hand.dataset.handIndex),element:hand};
- const node=target.closest('#human-network .card,#inspect-player-network .card');
+ const node=target.closest('#human-network .card');
  if(node)return {kind:'equipment',id:Number(node.dataset.node),element:node};
  return null;
 }
 function findDrop(x,y){
  const target=document.elementFromPoint(x,y);if(!target)return {type:'none'};
  if(target.closest('.discard'))return {type:'discard'};
- const expanded=target.closest('#inspect-modal');if(expanded){if(target.closest('#inspect-player-network,#inspect-player-classes')){const node=target.closest('#inspect-player-network .card');const slot=target.closest('#inspect-player-classes .class-slot');return {type:slot?'classification':'human',node:node?Number(node.dataset.node):null,slot:slot?Number(slot.dataset.slot):null};}if(target.closest('#inspect-network')){const node=target.closest('#inspect-network .card');return {type:'ai',ai:inspectIndex,node:node?Number(node.dataset.node):null};}const cls=target.closest('.inspect-foe-class');if(cls)return {type:'ai-class',ai:inspectIndex,node:Number(cls.dataset.classNode)};return {type:'none'}}
- const human=target.closest('#player-board');
+ const human=target.closest('#player-board,.d-class-host');
  if(human){
   const card=target.closest('#human-network .card');
   const classSlot=target.closest('.class-slot:not(.audit-slot)');
@@ -810,7 +773,7 @@ function pointerMove(e){
  d.ghost.style.left=e.clientX+'px';d.ghost.style.top=e.clientY+'px';
  document.querySelectorAll('.drop-target').forEach(el=>el.classList.remove('drop-target'));
  const hit=document.elementFromPoint(e.clientX,e.clientY);
- const candidate=hit?.closest('.ai-board,#player-board,.discard,#inspect-network,#inspect-player-network,#inspect-player-classes,.inspect-foe-class,#gallery-featured,.gallery-thumbnail,.gallery-summary');if(candidate)candidate.classList.add('drop-target');
+ const candidate=hit?.closest('.ai-board,#player-board,.d-class-host,.discard,#gallery-featured,.gallery-thumbnail,.gallery-summary');if(candidate)candidate.classList.add('drop-target');
 }
 function pointerEnd(e){
  const d=dragState;if(!d||d.pointer!==e.pointerId)return;

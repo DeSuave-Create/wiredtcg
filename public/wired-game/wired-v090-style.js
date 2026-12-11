@@ -10,7 +10,7 @@
  const persist=s=>{try{localStorage.setItem(STYLE_KEY,s)}catch(_){}};
  const reduced=()=>window.matchMedia?.('(prefers-reduced-motion: reduce)').matches||false;
  const requested=(window.WiredMatchConfig?window.WiredMatchConfig.params():new URLSearchParams(location.search)).get('style');
- let style=requested?valid(requested):saved(),pending=style,dialog=null,lastSnap=null,pulseTimer=null;
+ let style=requested?valid(requested):valid(window.WiredInitialAppearance?.style||saved()),pending=style,dialog=null,lastSnap=null,pulseTimer=null;
  if(requested)persist(style);
  const characterAsset=name=>{
   if(!characterNames.includes(name))return 'assets/characters/security.webp';
@@ -57,7 +57,7 @@
   try{
    const r=await window.WiredWeb.request('/__wired/appearance',{cache:'no-store'});if(!r.ok)return;
    const result=await r.json();
-   if(!requested&&!userHasChosenStyle&&!dialog?.open&&!['tron','space','fantasy','astral'].includes(style)&&['classic','scifi','tron','space','fantasy','astral'].includes(result.style)){
+   if(!requested&&!window.WiredInitialAppearance?.style&&!userHasChosenStyle&&!dialog?.open&&!['tron','space','fantasy','astral'].includes(style)&&['classic','scifi','tron','space','fantasy','astral'].includes(result.style)){
     preview(result.style);persist(style);
    }
   }catch(_){}

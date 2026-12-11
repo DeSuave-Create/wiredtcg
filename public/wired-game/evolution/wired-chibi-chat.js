@@ -354,6 +354,13 @@
  function layout(){
   const occupied=[];
   for(const [i,item] of scheduler.active){const bubble=item.bubble,portrait=portraitFor(i);if(!portrait){bubble.hidden=true;continue;}bubble.hidden=false;
+   const slot=portrait.closest('.gallery-summary')?.querySelector('.d-chat-slot');
+   if(slot){const r=slot.getBoundingClientRect();if(r.width<8||r.height<8){bubble.hidden=true;continue;}
+    if(bubble.parentElement!==slot)slot.append(bubble);bubble.dataset.roster='true';bubble.style.setProperty('--d-chat-w',Math.max(1,r.width-2)+'px');bubble.style.setProperty('--d-chat-h',Math.max(1,r.height-2)+'px');
+    bubble.style.left='1px';bubble.style.top=(1+Math.max(0,(r.height-bubble.offsetHeight-2)/2))+'px';bubble.title=item.event.text;
+    bubble.style.opacity=String(Math.max(0,1-Math.max(0,item.elapsed-item.duration)/FADE_MS));continue;}
+   if(bubble.parentElement!==document.body)document.body.append(bubble);
+   delete bubble.dataset.roster;
    const r=portrait.getBoundingClientRect(),w=bubble.offsetWidth,h=bubble.offsetHeight;
    const pos=bubblePosition(r,w,h,occupied,innerWidth,innerHeight,document.documentElement.dataset.hf49==='true');
    if(!pos){bubble.hidden=true;continue;}

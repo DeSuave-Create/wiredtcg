@@ -12,7 +12,7 @@
   const style=root.dataset.wiredStyle;
   if(!style||!d.getElementById('wired-v091-launch-cards')?.children.length){fail();return;}
   const scene=new w.Image();scene.src=`assets/ui/style-tile-${style}.webp`;
-  const images=[scene,...d.querySelectorAll('#wired-showcase-img,.wired-v091-launch-choice img')];
+  const images=[scene,...d.querySelectorAll('#wired-showcase-img,.wired-v091-launch-choice img,[data-style-option] img')];
   // Decode visible menu artwork; allow slow/broken images to degrade without trapping users.
   let timer;await Promise.race([Promise.all(images.map(decode)),new Promise(r=>{timer=w.setTimeout(r,2200);})]);w.clearTimeout(timer);
   completed=true;w.clearTimeout(watchdog);root.dataset.menuBoot='ready';

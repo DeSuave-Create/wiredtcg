@@ -16,14 +16,12 @@
   const solo=[...document.querySelectorAll(`#svg${side} .node-svg`)].find(x=>(x.getAttribute('onclick')||'').includes(`,${id})`));
   const fallback=document.querySelector(`[data-wired-target="equip"][data-side="${side}"][data-id="${id}"]`);
   const lan=document.querySelector(`${typeof state!=='undefined'&&state?.seat===side?'#myBoard':'#enemyBoard'} .svg-node[data-equip-id="${id}"]`);
-  const expanded=document.getElementById('inspect-modal');
-  const expandedNode=expanded&&!expanded.hidden?(side===0?document.querySelector(`#inspect-player-network .card[data-node="${id}"]`):document.querySelector(`#inspect-network .card[data-node="${id}"]`)):null;
   const gallery=document.querySelector(`#opponents-area[data-view="gallery"] #gallery-featured[data-ai="${side}"] .card[data-node="${id}"]`);
   const thumbnail=document.querySelector(`#opponents-area[data-view="gallery"] .gallery-thumbnail[data-ai="${side}"] .card[data-node="${id}"]`);
   const player=side===0?document.querySelector(`#human-network .card[data-node="${id}"]`):null;
   const list=side>0?document.querySelector(`#opponents-area[data-view="list"] .ai-board[data-ai="${side}"] .mini-equipment[data-node="${id}"]`):null;
   const area=side>0?document.querySelector(`#opponents-area[data-view="gallery"] .gallery-summary[data-ai="${side}"]`):null;
-  return [expandedNode,gallery,thumbnail,player,list,solo,fallback,lan,area].map(visibleRect).find(Boolean)||null;
+  return [gallery,thumbnail,player,list,solo,fallback,lan,area].map(visibleRect).find(Boolean)||null;
  }
  function scoreRect(side){const solo=document.querySelector(`#score${side} .big`);if(solo)return visibleRect(solo);
   const isMe=typeof state!=='undefined'&&state&&state.seat===side;

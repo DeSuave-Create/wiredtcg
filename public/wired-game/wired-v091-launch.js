@@ -95,12 +95,12 @@
   root.querySelectorAll('button').forEach(btn=>{
    btn.setAttribute('aria-pressed',String(btn.dataset.character===selected));
    btn.setAttribute('aria-label',people.find(([id])=>id===btn.dataset.character)?.[1]||btn.dataset.character);
-   const img=btn.querySelector('img');const src=`assets/characters/${style==='classic'?'':style+'/'}${btn.dataset.character}.webp`;
+   const img=btn.querySelector('img');const src=`assets/menu-characters/${style}/${btn.dataset.character}.webp`;
    if(img?.getAttribute('src')!==src)img.src=src;
   });
   const label=document.getElementById('wired-v091-picked');if(label)label.textContent=(people.find(([id])=>id===selected)?.[1]||'Analyst').toUpperCase()+' SELECTED';
   const name=people.find(([id])=>id===selected)?.[1]||'Head Hunter';
-  const hero=document.getElementById('wired-showcase-img');if(hero){const src=`assets/characters/${style==='classic'?'':style+'/'}${selected}.webp`;if(hero.getAttribute('src')!==src)hero.src=src;hero.alt=name;hero.dataset.character=selected;}
+  const hero=document.getElementById('wired-showcase-img');if(hero){const src=`assets/menu-characters/${style}/${selected}.webp`;if(hero.getAttribute('src')!==src)hero.src=src;hero.alt=name;hero.dataset.character=selected;}
   const heroName=document.getElementById('wired-showcase-name');if(heroName)heroName.textContent=name.toUpperCase();
   updateModePicker();
  }
@@ -118,7 +118,7 @@
   const root=document.getElementById('wired-v091-launch-cards');if(!root)return;
   for(const [id,name] of people){
    const b=document.createElement('button');b.type='button';b.className='wired-v091-launch-choice';b.dataset.character=id;b.setAttribute('aria-label','Play as '+name);b.onclick=()=>select(id,undefined,'thumbnail');
-   const img=document.createElement('img');img.alt='';img.src=`assets/characters/${style==='classic'?'':style+'/'}${id}.webp`;img.loading='eager';
+   const img=document.createElement('img');img.alt='';img.src=`assets/menu-characters/${style}/${id}.webp`;img.loading='eager';
    const text=document.createElement('span');text.textContent=name;b.append(img,text);root.append(b);
   }
   document.querySelectorAll('[data-style-option]').forEach(btn=>{
@@ -141,7 +141,7 @@
   const name=people.find(([id])=>id===selected)[1];
   document.documentElement.dataset.wiredStyle=style;
   const hero=content.querySelector('#wired-showcase-img');
-  hero.src=`assets/characters/${style==='classic'?'':style+'/'}${selected}.webp`;
+  hero.src=`assets/menu-characters/${style}/${selected}.webp`;
   hero.alt=name;hero.dataset.character=selected;
   content.querySelector('#wired-showcase-name').textContent=name.toUpperCase();
   content.querySelector('#wired-v091-picked').textContent=name.toUpperCase()+' SELECTED';

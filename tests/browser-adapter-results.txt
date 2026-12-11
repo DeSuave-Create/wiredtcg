@@ -1,0 +1,69 @@
+TAP version 13
+# SyntaxError: Unexpected token 'i', "invalid" is not valid JSON
+#     at JSON.parse (<anonymous>)
+#     at get (evalmachine.<anonymous>:4:97)
+#     at Object.campaign (evalmachine.<anonymous>:7:58)
+#     at request (evalmachine.<anonymous>:6:55)
+#     at evalmachine.<anonymous>:7:32
+#     at evalmachine.<anonymous>:14:3
+#     at Script.runInContext (node:vm:149:12)
+#     at Object.runInContext (node:vm:301:6)
+#     at TestContext.<anonymous> (/tmp/wired-lovable/tests/web-runtime.test.cjs:12:134)
+#     at Test.runInAsyncScope (node:async_hooks:214:14)
+# Subtest: fresh browser profile matches desktop defaults
+ok 1 - fresh browser profile matches desktop defaults
+  ---
+  duration_ms: 20.992324
+  type: 'test'
+  ...
+# Subtest: all original public progression transactions match desktop rules
+ok 2 - all original public progression transactions match desktop rules
+  ---
+  duration_ms: 12.512935
+  type: 'test'
+  ...
+# Subtest: profile, rewards, appearance persist and are independent between browsers
+ok 3 - profile, rewards, appearance persist and are independent between browsers
+  ---
+  duration_ms: 4.90665
+  type: 'test'
+  ...
+# Subtest: desktop private privileges and LAN routes cannot be enabled
+ok 4 - desktop private privileges and LAN routes cannot be enabled
+  ---
+  duration_ms: 2.767717
+  type: 'test'
+  ...
+# Subtest: campaign creates profile and retains real Buildcraft checkpoint across reloads
+ok 5 - campaign creates profile and retains real Buildcraft checkpoint across reloads
+  ---
+  duration_ms: 7.695921
+  type: 'test'
+  ...
+# Subtest: corrupt campaign data is not overwritten
+ok 6 - corrupt campaign data is not overwritten
+  ---
+  duration_ms: 1.961814
+  type: 'test'
+  ...
+# Subtest: failed storage write does not report successful progression
+ok 7 - failed storage write does not report successful progression
+  ---
+  duration_ms: 1.323757
+  type: 'test'
+  ...
+# Subtest: all main pages have local runtime, board shares campaign, LAN buttons disabled
+ok 8 - all main pages have local runtime, board shares campaign, LAN buttons disabled
+  ---
+  duration_ms: 2.406309
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 127.220436

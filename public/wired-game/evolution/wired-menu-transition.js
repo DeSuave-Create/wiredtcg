@@ -14,7 +14,7 @@ function install(w){
  const d=w.document,root=d.documentElement,cache=new Map();let layers,front=0,controller,commitStyle,animation;
  const reduced=()=>w.WiredMotion?.mode()==='reduced'||w.matchMedia('(prefers-reduced-motion: reduce)').matches;
  function load(url){if(!cache.has(url)){const image=new w.Image();image.src=url;cache.set(url,Promise.resolve().then(()=>image.decode()).catch(()=>null));}return cache.get(url);}
- function prepare(s){return Promise.all([load(scene(s)),...CHARACTERS.map(c=>load(`assets/characters/${s==='classic'?'':s+'/'}${c}.webp`))]);}
+ function prepare(s){return Promise.all([load(scene(s)),...CHARACTERS.map(c=>load(`assets/menu-characters/${s}/${c}.webp`))]);}
  function init(initial,commit){
   if(controller)return;commitStyle=commit;
   const layer=d.createElement('div');layer.id='wired-menu-scenes';layer.setAttribute('aria-hidden','true');
@@ -31,7 +31,8 @@ function install(w){
   });
   w.matchMedia('(prefers-reduced-motion: reduce)').addEventListener?.('change',()=>{if(reduced()&&animation)animation.finish();});
   new w.MutationObserver(()=>{if(reduced()&&animation)animation.finish();}).observe(root,{attributes:true,attributeFilter:['data-wired-motion']});
-  STYLES.forEach(s=>load(scene(s)));
+  // Fetch the active scene first. Other scenes are fetched only when selected.
+  load(scene(initial));
  }
  return {init,request:s=>controller?.request(s)||Promise.resolve(),whenIdle:()=>controller?.whenIdle()||Promise.resolve()};
 }

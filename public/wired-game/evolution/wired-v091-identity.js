@@ -85,7 +85,7 @@
   }
  }
  function mountPlayer(mode){
-  const root=mode==='ffa'?document.querySelector('.hand-content'):document.querySelector('.hand-row');
+  const root=document.querySelector('.d-profile')||(mode==='ffa'?document.querySelector('.hand-content'):document.querySelector('.hand-row'));
   const stand=attach(root,selected,'human',0);
   if(stand)stand.title='Your character — '+characters[selected];
  }
@@ -105,7 +105,7 @@
    ensureMatch(g,1);mountPlayer('solo');
    attach(document.getElementById('score0'),selected,'human',0);
    attach(document.getElementById('score1'),aiCharacters[0]||'security','ai',1);
-   syncMotion(g,g.log,'solo');
+   syncMotion(g,g.log,'solo');window.WiredUnifiedUI?.sync(g);
   }catch(_){/* Solo loading/new-match transition; no engine mutation */}
  }
  function updateArt(){
